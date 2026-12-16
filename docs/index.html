@@ -85,6 +85,15 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p>None of these actions cancels a running task. To stop one reply, use <strong>Stop the reply (Esc)</strong> in the composer. For a <a href="api.html#widget-jobs">widget job</a>, cancel that job and check its status. Reserve <a href="api.html#stop">emergency Stop</a> for stopping work across the node.</p>
 <p class="note"><strong>Planned workspace.</strong> Our goal is one Clark in one continuous workspace, with voice as the primary way to give instructions. You could describe a tool, edit it on the canvas, save it and reuse it with different data, all with chat closed. Chat would keep all its features, including slash commands. You could also do the same work by typing and using on-screen controls without a microphone.</p>
 
+<h3 id="voice-files">Ask about files by voice (preview pending integration)</h3>
+<p>Attach up to eight files in the composer. Wait for every upload to finish and check the filenames. For example, add two screenshots, choose <strong>Ask by voice about 2 files</strong> beside their names and say “Compare these screenshots.” Your model provider may receive the file contents. The regular <strong>Speak by voice</strong> button leaves files out. Your typed draft stays in the composer either way.</p>
+<p>Clark attaches the files in the order shown to the first spoken request that needs an answer. A command like “open the inbox” or a reply to a pending question leaves them waiting. Pointing at a file or asking for recent screenshots from another app doesn’t select them.</p>
+<ul>
+  <li>To withdraw the selection before asking, choose <strong>End</strong>. The files stay in the composer. Muting the microphone only pauses recording.</li>
+  <li>The selection expires two minutes after Clark authenticates the voice session. If the selection has expired, an uploaded file has changed or you’ve lost access when you ask, Clark ends the session without retrying the request as text alone. Check the files and try again.</li>
+  <li>When you see <strong>Attached once</strong>, Clark has saved your message with the files in the conversation and cleared those files from the composer. Check the reply to see whether Clark could read them and complete the task.</li>
+</ul>
+
 <h2 id="open-standards">Built on open standards</h2>
 <p>Apps, scripts and AI tools can reach the same Clark through these open interfaces without a custom SDK.</p>
 <ul class="surface-list">
