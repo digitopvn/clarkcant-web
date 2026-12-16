@@ -76,8 +76,18 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 </div>
 <p>Các trang còn lại dành cho lúc bạn cần chính xác route, frame và cờ dòng lệnh.</p>
 
+<h2 id="voice-controls">Trò chuyện với Clark bằng giọng nói</h2>
+<p>Bạn có thể gõ tin nhắn mà không cần cấp quyền dùng micro. Khi đã cấu hình nhà cung cấp dịch vụ giọng nói, hãy chọn <strong>Nói bằng giọng nói</strong> trong ô soạn tin và cho phép dùng micro. Thử nói “mở hộp thư”.</p>
+<ul>
+  <li><strong>Tắt micro</strong> tạm dừng thu âm. Chọn <strong>Bật micro</strong> để nói tiếp trong cùng phiên.</li>
+  <li><strong>Kết thúc</strong> đóng phiên giọng nói và ngừng sử dụng micro.</li>
+  <li>Nếu phiên bản bạn dùng hỗ trợ ngắt lời, bạn có thể lên tiếng khi Clark đang nói. Khi dịch vụ giọng nói nhận ra bạn ngắt lời, Clark dừng phát câu trả lời, bỏ phần âm thanh còn chờ phát và tiếp tục lắng nghe.</li>
+</ul>
+<p>Các thao tác này không hủy tác vụ đang chạy. Để dừng một câu trả lời, chọn <strong>Dừng trả lời (Esc)</strong> trong ô soạn tin. Với <a href="api.html#widget-jobs">tác vụ của widget</a>, hãy hủy đúng tác vụ đó và kiểm tra trạng thái. Chỉ dùng <a href="api.html#stop">Dừng khẩn cấp</a> khi cần dừng công việc trên toàn bộ node.</p>
+<p class="note"><strong>Định hướng phát triển.</strong> Mục tiêu là một Clark trong một không gian làm việc liền mạch, với giọng nói là cách chính để giao việc. Bạn sẽ có thể mô tả một công cụ, chỉnh sửa ngay trên vùng làm việc, lưu lại và dùng với dữ liệu khác mà không cần mở khung chat. Khung chat vẫn sẽ có đủ chức năng, kể cả lệnh gạch chéo. Bạn cũng có thể làm những việc đó bằng cách gõ văn bản và dùng các nút điều khiển trên màn hình mà không cần micro.</p>
+
 <h2 id="open-standards">Xây trên chuẩn mở</h2>
-<p>ClarkCant là một cuộc trò chuyện với một Clark. Cùng một Clark đó có thể được gọi qua những giao diện mở, phổ biến, nên mọi ứng dụng bên thứ ba, script hay công cụ AI đều điều khiển được mà không cần SDK riêng:</p>
+<p>Ứng dụng, script và công cụ AI có thể kết nối với cùng một Clark qua các giao diện mở sau mà không cần SDK riêng.</p>
 <ul class="surface-list">
   <li><a href="api.html"><b>HTTP/JSON + SSE</b><span>REST API mô tả bằng OpenAPI 3.1, câu trả lời được stream bằng Server-Sent Events.</span></a></li>
   <li><a href="mcp.html"><b>MCP</b><span>Model Context Protocol qua Streamable HTTP, kèm cầu nối stdio cho các công cụ AI trên máy tính.</span></a></li>
