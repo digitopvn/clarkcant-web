@@ -87,7 +87,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 
 <h3 id="voice-files">Ask about files by voice (preview)</h3>
 <p>To try this preview, build ClarkCant from source with the <a href="https://github.com/digitopvn/clarkcant/pull/806">voice attachment update</a> and the <a href="https://github.com/digitopvn/clarkcant/pull/812">file preview and ordering update</a>.</p>
-<p>Pick, paste or drop up to eight files into the composer. For supported images, Clark creates thumbnails on your device while the originals upload.</p>
+<p>Pick, paste or drop up to eight files into the composer. For supported images, Clark creates still thumbnails on your device and uploads the originals unchanged.</p>
 <p>With two or more files, use the arrows beside a filename to move it earlier or later, even during upload. Changing the order doesn’t upload the files again. Use the × button to remove a file from the selection. Click or tap these buttons, or press <kbd>Tab</kbd> to reach one and <kbd>Enter</kbd> or <kbd>Space</kbd> to activate it.</p>
 <p>Wait for every upload to finish and check the filenames. Both typed messages and <strong>Ask by voice</strong> use the order shown. For example, add two screenshots, put the earlier one first, choose <strong>Ask by voice about 2 files</strong> and say “Compare these screenshots.” The model provider that answers your request may receive the contents of the selected files. The regular <strong>Speak by voice</strong> button leaves files out. Your typed draft stays in the composer either way.</p>
 <p>Clark attaches the files in the order shown to the first spoken request it sends to the conversation model. A command like “open the inbox” or a reply to a pending question leaves them waiting. Pointing at a file or asking for recent screenshots from another app doesn’t select them.</p>
@@ -95,6 +95,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li>To withdraw the selection before asking, choose <strong>End</strong>. The files stay in the composer. <strong>Turn mic off</strong> pauses microphone input and keeps the selection.</li>
   <li>The selection expires two minutes after Clark authenticates the voice session. If the selection has expired, an uploaded file has changed or you’ve lost access when Clark processes your request, Clark ends the session without retrying the request as text alone. Check the files and try again.</li>
   <li>When you see <strong>Attached once</strong>, Clark has saved your message with the files in the conversation and cleared those files from the composer. Check the reply to see whether Clark could read them and complete the task.</li>
+  <li>In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/813">attachment checks</a>, Clark verifies the stored copy against your upload each time it reads the file. If that copy is missing or has changed, attach the version you want and ask again.</li>
 </ul>
 
 <h2 id="open-standards">Built on open standards</h2>
