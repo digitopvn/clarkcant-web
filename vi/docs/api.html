@@ -427,9 +427,18 @@ api.lifecycle.onDispose(unbind);</code></pre>
 <p>Lần cài không ai quyết định sẽ hết hạn sau mười phút. Không cài gì, và một thông báo nói rõ điều đó. Mọi kết quả (đã hỏi, đã cài, đã từ chối, hết hạn, bị từ chối, thất bại) được ghi vào luồng sự kiện <code>package.install-approval</code>. Nút Cập nhật trên thông báo và nút Cài trong marketplace đều dẫn tới mục chờ này và nói nơi để quyết định.</p>
 <p>Trước khi bạn cài, thẻ thư mục gói và câu hỏi cài đặt liệt kê những gì gói chạm tới bên ngoài vùng cách ly (xem <a href="#package-reach">những gì một gói chạm tới</a>). Một artifact có manifest khai báo phạm vi khác với những gì trang gói đã hiện sẽ bị từ chối với <code>409 DECLARED_REACH_MISMATCH</code> trước khi có bất cứ điều gì được ghi lại.</p>
 
+<h2 id="voice-playback">Báo khi đã phát hết âm thanh</h2>
+<p>Dịch vụ giọng nói có thể chuyển sang nghe khi loa vẫn đang phát. Trong các bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/810">bản cập nhật lệnh dừng bằng giọng nói</a>, ứng dụng có thể báo khi hàng đợi âm thanh đã hết. Ứng dụng gửi thông báo tùy chọn này qua <a href="websocket.html#other-sockets">socket <code>/voice</code> đã xác thực</a>.</p>
+<ol>
+  <li>Chỉ gửi thông báo nếu thông điệp <code>ready</code> của node có <code>playbackVersion: 1</code>. Đếm mọi khung âm thanh nhị phân nhận được từ node trên socket này, bắt đầu từ một.</li>
+  <li>Khi nhận <code>playback-interrupted</code>, ngừng phát câu trả lời hiện tại và bỏ phần âm thanh còn chờ phát, kể cả các khung giải mã xong sau đó. Tiếp tục đếm qua các lần ngắt.</li>
+  <li>Đợi giải mã xong và phát hết âm thanh rồi gửi tổng số khung trong trường <code>through</code>. Ví dụ, sau hai khung, hãy gửi <code>{"type":"playback-drained","version":1,"through":2}</code>.</li>
+</ol>
+<p>Node chỉ chấp nhận thông báo khi phiên bản khớp và <code>through</code> bằng đúng số khung âm thanh node đã gửi trên socket đó. Thông báo này chỉ cập nhật trạng thái phát âm thanh. Nó không thể trả lời câu hỏi, chấp thuận hay từ chối yêu cầu phê duyệt hoặc hủy tác vụ.</p>
+
 <h2 id="cancel-work">Hủy một công việc</h2>
 <p>Gọi <code>GET /work</code> trên node đang chạy công việc. Dùng chính xác <code>workId</code> trong danh sách để thay cho <code>{id}</code> khi gọi <code>POST /work/{id}/cancel</code> trên cùng node. Cả hai đều là route nội bộ của ứng dụng trên node, nằm ngoài phạm vi API ổn định mà <code>GET /openapi.json</code> mô tả.</p>
-<p class="note"><strong>Bản thử nghiệm từ mã nguồn đang chờ hợp nhất.</strong> Các kết quả dưới đây áp dụng cho bản dựng có <a href="https://github.com/digitopvn/clarkcant/pull/809">bản cập nhật về hủy công việc</a>. Với bản cũ hơn, hãy kiểm tra trạng thái tác vụ trước khi báo rằng công việc đã dừng.</p>
+<p class="note">Các kết quả dưới đây áp dụng cho bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/809">bản cập nhật về hủy công việc</a>. Với bản cũ hơn, hãy kiểm tra trạng thái tác vụ trước khi báo rằng công việc đã dừng.</p>
 <p>Khi yêu cầu thành công, node trả về <code>200 { workId, outcome }</code>. Hãy kiểm tra <code>outcome</code> trước khi thông báo kết quả cho người dùng.</p>
 <ul>
   <li><code>requested</code> nghĩa là bên thực thi đã tiếp nhận yêu cầu. Công việc có thể vẫn đang chạy. Hãy tải lại danh sách công việc hoặc kiểm tra trạng thái tác vụ để xác nhận.</li>

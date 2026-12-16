@@ -427,9 +427,18 @@ api.lifecycle.onDispose(unbind);</code></pre>
 <p>An install nobody decides expires after ten minutes. Nothing is installed, and a notice says so. Every outcome (asked, installed, denied, expired, refused, failed) is recorded on the <code>package.install-approval</code> event stream. A notice's Update and the marketplace's Install both lead to the waiting item and say where to decide it.</p>
 <p>Before you install, the directory card and the install question list what the package reaches outside its sandbox (see <a href="#package-reach">what a package reaches</a>). An artifact whose manifest declares other reach than its listing showed is refused with <code>409 DECLARED_REACH_MISMATCH</code> before anything is recorded.</p>
 
+<h2 id="voice-playback">Report when voice playback finishes</h2>
+<p>Voice providers can switch back to listening while audio is still playing. In source builds with the <a href="https://github.com/digitopvn/clarkcant/pull/810">spoken stop update</a>, the app can report when its audio queue is empty. This optional acknowledgment uses the authenticated <a href="websocket.html#other-sockets"><code>/voice</code> app socket</a>.</p>
+<ol>
+  <li>Send reports only if the node’s <code>ready</code> message includes <code>playbackVersion: 1</code>. Count every binary audio frame received from the node on this socket, starting at one.</li>
+  <li>On <code>playback-interrupted</code>, silence the current reply and discard its queued audio, including frames that finish decoding later. Keep counting across interruptions.</li>
+  <li>Wait for both decoding and playback to finish. Send the total frame count as <code>through</code>. For example, after two frames send <code>{"type":"playback-drained","version":1,"through":2}</code>.</li>
+</ol>
+<p>The node accepts the report only when the version matches and <code>through</code> equals the exact number of audio frames it has sent on that socket. The report only updates playback status. It cannot answer a question, grant or deny approval, or cancel a task.</p>
+
 <h2 id="cancel-work">Cancel one item of work</h2>
 <p>Call <code>GET /work</code> on the node running the work. Use the exact <code>workId</code> from the list as <code>{id}</code> in <code>POST /work/{id}/cancel</code> on that node. Both are internal application routes on the node, outside the stable API described by <code>GET /openapi.json</code>.</p>
-<p class="note"><strong>Source preview pending merge.</strong> The outcomes below apply to builds with the <a href="https://github.com/digitopvn/clarkcant/pull/809">cancellation update</a>. On older builds, check the task status before reporting that work stopped.</p>
+<p class="note">The outcomes below apply to source builds with the <a href="https://github.com/digitopvn/clarkcant/pull/809">cancellation update</a>. On older builds, check the task status before reporting that work stopped.</p>
 <p>On success, the node returns <code>200 { workId, outcome }</code>. Check <code>outcome</code> before telling the user what happened.</p>
 <ul>
   <li><code>requested</code> means the owner accepted the request. Work may still be running. Refresh the work list or check the task status for confirmation.</li>
