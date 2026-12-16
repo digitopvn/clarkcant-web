@@ -106,6 +106,16 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p><strong>Did Clark miss the project name?</strong> In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/820">spoken corrections</a>, wait for Clark’s reply, then repeat the full request. For example, say “Add those same images to the Atlas README.” Make this your next sentence on the same voice connection, within the original two minutes.</p>
 <p>Clark can reuse the PNGs once, in the same order, without another upload or a second <strong>Attached once</strong> notice. This won’t work if you’ve sent another message, a question or approval card needs your response, or the first request already created a README task. Check the original request and any task report before selecting the images again.</p>
 
+<h2 id="project-homepage">Test a public homepage capture</h2>
+<p>This optional developer check runs from the root of a ClarkCant source checkout that includes the script below. You’ll need the GitHub CLI (<code>gh</code>) and Chromium with its sandbox enabled.</p>
+<p>Replace <code>&lt;checkout&gt;</code> with the path to a clean Git checkout with a tracked <code>README.md</code> at its root. The script indexes this checkout in memory. Replace <code>&lt;owner/repo&gt;</code> with the exact name of the public GitHub repository that matches its <code>origin</code> remote. The homepage URL listed on GitHub must use HTTPS and point to the site root (<code>/</code>).</p>
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Copied" data-failed-label="Select and copy">Copy</button>
+<pre><code>node tools/probe-project-website.mjs "&lt;checkout&gt;" "&lt;owner/repo&gt;" --observe-homepage --capture</code></pre>
+</div>
+<p>For this run only, <code>--observe-homepage</code> allows the browser to inspect the homepage and <code>--capture</code> allows a screenshot. Both are required. The browser skips login and dashboards. JavaScript is disabled, so some content may be missing.</p>
+<p>On success, the JSON report includes the Git revision, image dimensions, byte counts and SHA-256 hashes before and after optimization, output format and elapsed time. The script never saves or shares the screenshot and leaves the README unchanged.</p>
+
 <h2 id="open-standards">Built on open standards</h2>
 <p>Apps, scripts and AI tools can reach the same Clark through these open interfaces without a custom SDK.</p>
 <ul class="surface-list">
