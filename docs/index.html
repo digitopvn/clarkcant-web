@@ -75,8 +75,18 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 </div>
 <p>The rest of these pages are for when you want the exact routes, frames and flags.</p>
 
+<h2 id="voice-controls">Talking to Clark</h2>
+<p>You can type in chat without microphone access. With a voice provider configured, choose <strong>Speak by voice</strong> in the composer and allow microphone access. Try saying “open the inbox”.</p>
+<ul>
+  <li><strong>Turn mic off</strong> pauses microphone input. Choose <strong>Turn mic on</strong> to resume in the same session.</li>
+  <li><strong>End</strong> closes the voice session and releases the microphone.</li>
+  <li>In builds that support it, you can interrupt Clark by speaking (barge-in). When the provider detects the interruption, Clark stops playback, clears the queued audio for that reply and keeps listening.</li>
+</ul>
+<p>None of these actions cancels a running task. To stop one reply, use <strong>Stop the reply (Esc)</strong> in the composer. For a <a href="api.html#widget-jobs">widget job</a>, cancel that job and check its status. Reserve <a href="api.html#stop">emergency Stop</a> for stopping work across the node.</p>
+<p class="note"><strong>Planned workspace.</strong> Our goal is one Clark in one continuous workspace, with voice as the primary way to give instructions. You could describe a tool, edit it on the canvas, save it and reuse it with different data, all with chat closed. Chat would keep all its features, including slash commands. You could also do the same work by typing and using on-screen controls without a microphone.</p>
+
 <h2 id="open-standards">Built on open standards</h2>
-<p>ClarkCant is one conversation with one Clark. The same Clark is reachable through ordinary, open interfaces, so any third-party app, script or AI tool can drive it without a custom SDK:</p>
+<p>Apps, scripts and AI tools can reach the same Clark through these open interfaces without a custom SDK.</p>
 <ul class="surface-list">
   <li><a href="api.html"><b>HTTP/JSON + SSE</b><span>A REST API described by OpenAPI 3.1, with replies streamed as Server-Sent Events.</span></a></li>
   <li><a href="mcp.html"><b>MCP</b><span>Model Context Protocol over Streamable HTTP, plus a stdio bridge for desktop AI tools.</span></a></li>
