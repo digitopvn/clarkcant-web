@@ -107,6 +107,16 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p><strong>Clark chưa nghe rõ tên dự án?</strong> Với bản dựng từ mã nguồn có tính năng <a href="https://github.com/digitopvn/clarkcant/pull/820">sửa yêu cầu bằng giọng nói</a>, hãy đợi Clark trả lời rồi nói lại cả câu. Ví dụ, hãy nói “Thêm mấy ảnh vừa rồi vào README của Atlas.” Bạn cần nói câu này ngay ở lượt kế tiếp trên cùng kết nối giọng nói, trong thời hạn hai phút ban đầu.</p>
 <p>Clark có thể dùng lại các ảnh PNG một lần, theo đúng thứ tự, mà không tải lại ảnh hay hiện thêm thông báo <strong>Đã đính kèm một lần</strong>. Clark không thể dùng lại ảnh nếu bạn đã gửi tin nhắn khác, nếu có thẻ câu hỏi hoặc thẻ phê duyệt đang chờ bạn trả lời, hoặc nếu yêu cầu đầu tiên đã tạo tác vụ README. Trước khi chọn lại ảnh, hãy kiểm tra yêu cầu ban đầu và báo cáo tác vụ nếu có.</p>
 
+<h2 id="project-homepage">Thử chụp trang chủ công khai</h2>
+<p>Đây là bước kiểm tra tùy chọn dành cho nhà phát triển. Hãy chạy lệnh từ thư mục gốc của bản mã nguồn ClarkCant có chứa tập lệnh dưới đây. Bạn cần GitHub CLI (<code>gh</code>) và Chromium có bật chế độ cách ly.</p>
+<p>Thay <code>&lt;checkout&gt;</code> bằng đường dẫn đến thư mục làm việc Git sạch có tệp <code>README.md</code> được Git theo dõi ở thư mục gốc. Tập lệnh lập chỉ mục cho thư mục này trong bộ nhớ. Thay <code>&lt;owner/repo&gt;</code> bằng tên chính xác của kho GitHub công khai mà remote <code>origin</code> trỏ tới. Địa chỉ trang chủ khai báo trên GitHub phải dùng HTTPS và trỏ đến đường dẫn gốc (<code>/</code>) của trang web.</p>
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Đã chép" data-failed-label="Hãy chọn và chép">Sao chép</button>
+<pre><code>node tools/probe-project-website.mjs "&lt;checkout&gt;" "&lt;owner/repo&gt;" --observe-homepage --capture</code></pre>
+</div>
+<p>Cờ <code>--observe-homepage</code> cho phép trình duyệt quan sát trang chủ, còn <code>--capture</code> cho phép chụp ảnh. Cần có cả hai cờ và mỗi quyền chỉ có hiệu lực trong lần chạy này. Trình duyệt không đăng nhập hay mở bảng điều khiển. Một số nội dung có thể không hiển thị vì JavaScript bị tắt.</p>
+<p>Khi thành công, báo cáo JSON cho biết mã commit, kích thước ảnh, số byte và mã băm SHA-256 trước và sau khi tối ưu, định dạng ảnh đầu ra và thời gian thực hiện. Tập lệnh không lưu hay chia sẻ ảnh chụp và giữ nguyên README.</p>
+
 <h2 id="open-standards">Xây trên chuẩn mở</h2>
 <p>Ứng dụng, script và công cụ AI có thể kết nối với cùng một Clark qua các giao diện mở sau mà không cần SDK riêng.</p>
 <ul class="surface-list">
