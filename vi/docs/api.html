@@ -430,7 +430,7 @@ api.lifecycle.onDispose(unbind);</code></pre>
 <h2 id="voice-playback">Báo khi đã phát hết âm thanh</h2>
 <p>Dịch vụ giọng nói có thể chuyển sang nghe khi loa vẫn đang phát. Trong các bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/810">bản cập nhật lệnh dừng bằng giọng nói</a>, ứng dụng có thể báo khi hàng đợi âm thanh đã hết. Ứng dụng gửi thông báo tùy chọn này qua <a href="websocket.html#other-sockets">socket <code>/voice</code> đã xác thực</a>.</p>
 <ol>
-  <li>Chỉ gửi thông báo nếu thông điệp <code>ready</code> của node có <code>playbackVersion: 1</code>. Đếm mọi khung âm thanh nhị phân nhận được từ node trên socket này, bắt đầu từ một.</li>
+  <li>Gửi <code>playbackVersion: 1</code> trong thông điệp <code>auth</code>. Chỉ gửi thông báo nếu thông điệp <code>ready</code> của node có cùng phiên bản. Đếm mọi khung âm thanh nhị phân nhận được từ node trên socket này, bắt đầu từ một.</li>
   <li>Khi nhận <code>playback-interrupted</code>, ngừng phát câu trả lời hiện tại và bỏ phần âm thanh còn chờ phát, kể cả các khung giải mã xong sau đó. Tiếp tục đếm qua các lần ngắt.</li>
   <li>Đợi giải mã xong và phát hết âm thanh rồi gửi tổng số khung trong trường <code>through</code>. Ví dụ, sau hai khung, hãy gửi <code>{"type":"playback-drained","version":1,"through":2}</code>.</li>
 </ol>

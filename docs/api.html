@@ -430,7 +430,7 @@ api.lifecycle.onDispose(unbind);</code></pre>
 <h2 id="voice-playback">Report when voice playback finishes</h2>
 <p>Voice providers can switch back to listening while audio is still playing. In source builds with the <a href="https://github.com/digitopvn/clarkcant/pull/810">spoken stop update</a>, the app can report when its audio queue is empty. This optional acknowledgment uses the authenticated <a href="websocket.html#other-sockets"><code>/voice</code> app socket</a>.</p>
 <ol>
-  <li>Send reports only if the node’s <code>ready</code> message includes <code>playbackVersion: 1</code>. Count every binary audio frame received from the node on this socket, starting at one.</li>
+  <li>Include <code>playbackVersion: 1</code> in your <code>auth</code> message. Send reports only if the node’s <code>ready</code> message advertises the same version. Count every binary audio frame received from the node on this socket, starting at one.</li>
   <li>On <code>playback-interrupted</code>, silence the current reply and discard its queued audio, including frames that finish decoding later. Keep counting across interruptions.</li>
   <li>Wait for both decoding and playback to finish. Send the total frame count as <code>through</code>. For example, after two frames send <code>{"type":"playback-drained","version":1,"through":2}</code>.</li>
 </ol>
