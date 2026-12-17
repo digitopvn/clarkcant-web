@@ -222,6 +222,7 @@ for (;;) {
 </div>
 
 <h2 id="waiting-approvals">Yêu cầu duyệt do task đang chạy tạo ra</h2>
+<p>Với tác vụ cục bộ có <code>task-summary-card.gitObservations</code>, người dùng đã đăng nhập có thể gửi nguyên một phần tử đến <code>POST /tasks/{taskId}/diff-status</code>. Kết quả <code>current</code> hoặc <code>stale</code> đi kèm <code>headSha</code>, <code>digest</code> và <code>observedAt</code>. Nếu không còn xác minh được lần chạy hoặc quyền truy cập, phản hồi chỉ có trường <code>status</code> mang giá trị <code>unavailable</code>. Việc đối chiếu không trả về nội dung sửa đổi hay đường dẫn cục bộ và không cấp quyền phê duyệt. Máy khách tự động nhận <code>403</code>.</p>
 <p><code>GET /inbox</code> có các yêu cầu duyệt đang chờ do task đang chạy tạo ra. Quyết định bằng <code>POST /tasks/{taskId}/approvals/{approvalId}/decide</code> với <code>{ "decision": "granted" | "denied", "digest": "&lt;operationDigest shown in the inbox&gt;" }</code>, dùng đúng digest đã hiện trong hộp thư. Duyệt cho phép task chạy lại; <code>redispatched</code> cho biết node đã nhận lượt chạy đó hay chưa. Nếu chưa nhận, chưa có gì chạy và bạn có thể yêu cầu lại. Từ chối hoặc hết hạn sẽ kết thúc task. Đây là quyết định chỉ bạn được thực hiện: MCP, relay yêu cầu qua WebSocket và <code>clarkcant api</code> từ chối route bằng <code>403 PERSON_ONLY</code>, để AI client không tự duyệt thao tác của nó.</p>
 
 <h2 id="turn-origin">Ai đã yêu cầu: nguồn gốc của một lượt</h2>

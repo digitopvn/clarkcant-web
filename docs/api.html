@@ -222,6 +222,7 @@ for (;;) {
 </div>
 
 <h2 id="waiting-approvals">Approvals raised by a running task</h2>
+<p>For a local task with <code>task-summary-card.gitObservations</code>, the signed-in person can send one unchanged entry to <code>POST /tasks/{taskId}/diff-status</code>. A <code>current</code> or <code>stale</code> result includes <code>headSha</code>, <code>digest</code> and <code>observedAt</code>. If the run or access can no longer be verified, the only field is <code>status</code> with value <code>unavailable</code>. The check returns no patch or local path and grants no approval. Machine clients receive <code>403</code>.</p>
 <p><code>GET /inbox</code> includes waiting approvals raised by running tasks. Decide one with <code>POST /tasks/{taskId}/approvals/{approvalId}/decide</code> and <code>{ "decision": "granted" | "denied", "digest": "&lt;operationDigest shown in the inbox&gt;" }</code>. Granting authorizes the task to run again; <code>redispatched</code> says whether the node accepted that run. If it did not, nothing has run and you can ask again. Denial or expiry ends the task. This is a person-only decision: MCP, WebSocket request relays and <code>clarkcant api</code> refuse the route with <code>403 PERSON_ONLY</code>, so an AI client cannot approve its own action.</p>
 
 <h2 id="turn-origin">Who asked: a turn's origin</h2>
