@@ -134,6 +134,34 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p>Enter the expected account label in the terminal. Enter credentials only in the separate browser window. Its driver runs in a separate process under your OS account and may receive form data. It never forwards the form to the conversation. Check the account and type <code>READY</code> in the terminal to hand back control. If the account cannot be verified, the capture stops. The check depends on what the local server displays.</p>
 <p>The default is review and discard. To allow a local PNG, add <code>--save-in "EXISTING_DIRECTORY"</code> before starting. Choose a private local directory you control on a filesystem that supports hard links. Keep it in place and free of other writers until the save finishes. Drag over private details or enter pixel coordinates. Undo removes the last mask. Check every part of the image yourself. <strong>Save image</strong> appears after masking and saves the displayed version. Escape discards it. Nothing is attached automatically. Attaching the saved PNG to a message and sending it can share it with a model.</p>
 
+<h3 id="dashboard-review">Share a masked dashboard preview with a conversation</h3>
+<p>This local test is off by default in source builds that support <code>--dashboard-review</code>. Use a disposable account on a trusted service. The sign-in page and read-only dashboard must work without JavaScript at <code>http://127.0.0.1</code> on the same explicit port. Use different paths with no queries or fragments. The dashboard must have no elements inside shadow roots.</p>
+<p>Save a JSON file outside the project with exactly these six fields. Use the absolute path and GitHub repository of one indexed project that meets the <a href="#homepage-preview">public capture requirements</a>. Adjust the URLs and CSS selectors for the visible account label and signed-out indicator. Leave out account names and credentials.</p>
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Copied" data-failed-label="Select and copy">Copy</button>
+<pre><code>{
+  "projectDirectory": "/home/me/Atlas",
+  "repository": "example/atlas",
+  "signInUrl": "http://127.0.0.1:8123/login",
+  "documentUrl": "http://127.0.0.1:8123/reports",
+  "accountSelector": "header strong",
+  "signedOutSelector": "form[action='/login']"
+}</code></pre>
+</div>
+<p>From the ClarkCant source checkout, start the desktop app in an interactive terminal. Substitute the absolute path to your JSON file.</p>
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Copied" data-failed-label="Select and copy">Copy</button>
+<pre><code>corepack pnpm dev:desktop --dashboard-review "/absolute/path/to/review.json"</code></pre>
+</div>
+<ol>
+  <li>Ask for both pages together, as in “Take screenshots of the Atlas website and Atlas dashboard.” Replace Atlas with your project name. Clark offers a private review only after a successful public capture. Approving the public capture gives no access to the dashboard.</li>
+  <li>Check the project, conversation, task and machine in the terminal. Press Enter to decline or type <code>CAPTURE</code> to allow observation and capture of one private page. Enter the expected account label when prompted.</li>
+  <li>Sign in only in the separate browser window. Check the account, then type <code>READY</code> in the terminal to hand back control. If the label doesn’t match, capture stops.</li>
+  <li>In the offline preview, mask at least one area and check the whole image. Press Escape to discard it or choose <strong>Share preview with this conversation</strong>. Apps with access to that conversation can see only the masked PNG you approve.</li>
+</ol>
+<p>Only one review can run at a time. You have five minutes, including sign-in. <a href="api.html#stop">Emergency Stop</a> cancels a pending review along with other work on this machine. Muting Clark leaves it running.</p>
+<p>Clark keeps the separate dashboard preview in memory until the public preview expires, at most ten minutes after public capture. A restart or eviction from memory can clear it sooner. Sharing the preview doesn’t attach it, save a file or send it to a model. Attaching the image saves a copy on the machine running Clark. Sending the message may share it with the model. Numbered retakes apply only to the public pair.</p>
+
 <h2 id="project-homepage">Test a public homepage capture</h2>
 <p>This optional developer check runs from the root of a ClarkCant source checkout that includes the script below. You’ll need the GitHub CLI (<code>gh</code>) and Chromium with its sandbox enabled.</p>
 <p>Replace <code>&lt;checkout&gt;</code> with the path to a clean Git checkout with a tracked <code>README.md</code> at its root. The script indexes this checkout in memory. Replace <code>&lt;owner/repo&gt;</code> with the exact name of the public GitHub repository that matches its <code>origin</code> remote. The homepage URL listed on GitHub must use HTTPS and point to the site root (<code>/</code>).</p>
