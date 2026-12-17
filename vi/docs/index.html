@@ -136,6 +136,34 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p>Nhập tên tài khoản cần đối chiếu vào cửa sổ dòng lệnh. Chỉ nhập thông tin đăng nhập trong cửa sổ trình duyệt riêng. Trình điều khiển chạy trong tiến trình riêng dưới cùng tài khoản hệ điều hành và có thể nhận dữ liệu biểu mẫu. Trình điều khiển không chuyển biểu mẫu vào hội thoại. Kiểm tra tài khoản rồi gõ <code>XONG</code> ở dòng lệnh để trả quyền. Nếu không xác minh được tài khoản, quá trình chụp sẽ dừng. Kết quả đối chiếu phụ thuộc vào nội dung máy chủ cục bộ hiển thị.</p>
 <p>Mặc định bạn chỉ có thể xem rồi bỏ ảnh. Để cho phép lưu PNG trên máy, thêm <code>--save-in "THƯ_MỤC_CÓ_SẴN"</code> trước khi chạy. Chọn thư mục riêng do bạn kiểm soát trên hệ thống tệp cục bộ hỗ trợ liên kết cứng. Giữ nguyên vị trí thư mục và tránh để ứng dụng khác ghi vào đó trong lúc lưu. Kéo để che thông tin riêng tư hoặc nhập tọa độ theo điểm ảnh. Có thể bỏ che vùng cuối. Hãy tự kiểm tra toàn bộ ảnh. Nút <strong>Lưu ảnh</strong> xuất hiện sau khi che và chỉ lưu phiên bản đang xem. Phím Escape bỏ ảnh. Công cụ không tự đính kèm ảnh. Việc đính kèm và gửi ảnh PNG đã lưu có thể chia sẻ ảnh với mô hình.</p>
 
+<h3 id="dashboard-review">Chia sẻ ảnh bảng điều khiển đã che thông tin với cuộc trò chuyện</h3>
+<p>Trong bản dựng từ mã nguồn có tùy chọn <code>--dashboard-review</code>, tính năng thử nghiệm trên máy này mặc định tắt. Hãy chọn tài khoản dùng một lần trên dịch vụ đáng tin cậy. Trang đăng nhập và bảng điều khiển chỉ đọc phải hoạt động khi tắt JavaScript. Cả hai URL phải ghi rõ cùng một cổng tại <code>http://127.0.0.1</code>, có đường dẫn khác nhau và không chứa chuỗi truy vấn hay phần sau dấu thăng. Bảng điều khiển không được chứa phần tử bên trong Shadow DOM.</p>
+<p>Lưu tệp JSON bên ngoài thư mục dự án với đúng sáu trường dưới đây. Dùng đường dẫn tuyệt đối và tên kho GitHub của một dự án đã lập chỉ mục, đáp ứng <a href="#homepage-preview">điều kiện chụp trang công khai</a>. Thay các URL và bộ chọn CSS cho nhãn tài khoản đang hiển thị và dấu hiệu chưa đăng nhập. Không ghi tên tài khoản hay thông tin đăng nhập vào tệp.</p>
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Đã chép" data-failed-label="Hãy chọn và chép">Sao chép</button>
+<pre><code>{
+  "projectDirectory": "/home/me/Atlas",
+  "repository": "example/atlas",
+  "signInUrl": "http://127.0.0.1:8123/login",
+  "documentUrl": "http://127.0.0.1:8123/reports",
+  "accountSelector": "header strong",
+  "signedOutSelector": "form[action='/login']"
+}</code></pre>
+</div>
+<p>Mở cửa sổ dòng lệnh tương tác tại thư mục mã nguồn ClarkCant. Thay đường dẫn trong lệnh bằng đường dẫn tuyệt đối đến tệp JSON của bạn rồi khởi động ứng dụng máy tính.</p>
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Đã chép" data-failed-label="Hãy chọn và chép">Sao chép</button>
+<pre><code>corepack pnpm dev:desktop --dashboard-review "/absolute/path/to/review.json"</code></pre>
+</div>
+<ol>
+  <li>Yêu cầu chụp cả hai trang cùng lúc, chẳng hạn “Chụp vài ảnh của Atlas website và Atlas dashboard.” Thay Atlas bằng tên dự án của bạn. Clark chỉ đề nghị duyệt ảnh riêng tư sau khi chụp thành công trang công khai. Quyền chụp trang công khai không cho phép mở bảng điều khiển.</li>
+  <li>Kiểm tra dự án, cuộc trò chuyện, tác vụ và máy trong cửa sổ dòng lệnh. Nhấn Enter để từ chối hoặc gõ <code>CHỤP</code> để cho phép quan sát và chụp một trang riêng tư. Khi được hỏi, nhập nhãn tài khoản cần đối chiếu.</li>
+  <li>Chỉ đăng nhập trong cửa sổ trình duyệt riêng. Kiểm tra tài khoản rồi gõ <code>XONG</code> trong cửa sổ dòng lệnh để trả quyền điều khiển. Nếu nhãn không khớp, quá trình chụp sẽ dừng.</li>
+  <li>Trong bản xem trước ngoại tuyến, che ít nhất một vùng rồi kiểm tra toàn bộ ảnh. Nhấn Escape để bỏ ảnh hoặc chọn <strong>Chia sẻ bản xem trước với cuộc trò chuyện này</strong>. Các ứng dụng có quyền truy cập cuộc trò chuyện đó chỉ xem được bản PNG đã che mà bạn duyệt.</li>
+</ol>
+<p>Mỗi lần chỉ có thể duyệt một ảnh trong tối đa năm phút, kể cả thời gian đăng nhập. <a href="api.html#stop">Dừng khẩn cấp</a> sẽ hủy phiên đang duyệt và dừng các công việc khác trên máy này. Nếu bạn tắt tiếng Clark, phiên vẫn tiếp tục.</p>
+<p>Clark giữ bản xem trước riêng của bảng điều khiển trong bộ nhớ đến khi bản xem trước công khai hết hạn, tối đa mười phút từ lúc chụp trang công khai. Ảnh có thể mất sớm hơn khi Clark khởi động lại hoặc giải phóng bộ nhớ. Chia sẻ bản xem trước không tự đính kèm, lưu thành tệp hay gửi ảnh cho mô hình. Khi bạn đính kèm ảnh, máy chạy Clark lưu một bản sao. Khi bạn gửi tin nhắn, mô hình có thể thấy ảnh. Lệnh chụp lại theo số chỉ áp dụng cho cặp ảnh công khai.</p>
+
 <h2 id="project-homepage">Thử chụp trang chủ công khai</h2>
 <p>Đây là bước kiểm tra tùy chọn dành cho nhà phát triển. Hãy chạy lệnh từ thư mục gốc của bản mã nguồn ClarkCant có chứa tập lệnh dưới đây. Bạn cần GitHub CLI (<code>gh</code>) và Chromium có bật chế độ cách ly.</p>
 <p>Thay <code>&lt;checkout&gt;</code> bằng đường dẫn đến thư mục làm việc Git sạch có tệp <code>README.md</code> được Git theo dõi ở thư mục gốc. Tập lệnh lập chỉ mục cho thư mục này trong bộ nhớ. Thay <code>&lt;owner/repo&gt;</code> bằng tên chính xác của kho GitHub công khai mà remote <code>origin</code> trỏ tới. Địa chỉ trang chủ khai báo trên GitHub phải dùng HTTPS và trỏ đến đường dẫn gốc (<code>/</code>) của trang web.</p>
