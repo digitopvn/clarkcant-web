@@ -80,7 +80,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p>You can type in chat without microphone access. With a voice provider configured, choose <strong>Speak by voice</strong> in the composer and allow microphone access. Try saying “open the inbox”.</p>
 <ul>
   <li><strong>Turn mic off</strong> pauses microphone input. Choose <strong>Turn mic on</strong> to resume in the same session.</li>
-  <li><strong>End</strong> closes the voice session and releases the microphone.</li>
+  <li><strong>End</strong> closes the voice session and releases the microphone. You can also choose it while Clark is connecting. To try again, choose <strong>Speak by voice</strong> and wait until Clark is listening before you speak.</li>
   <li>In builds that support it, you can interrupt Clark by speaking (barge-in). When the provider detects the interruption, Clark stops playback, clears the queued audio for that reply and keeps listening.</li>
 </ul>
 <p>None of these actions cancels a running task. To stop one reply, use <strong>Stop the reply (Esc)</strong> in the composer. For a <a href="api.html#widget-jobs">widget job</a>, cancel that job and check its status. Reserve <a href="api.html#stop">emergency Stop</a> for stopping work across the node.</p>
