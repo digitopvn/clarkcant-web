@@ -78,6 +78,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <h2 id="voice-controls">Talking to Clark</h2>
 <p>In desktop source builds with <strong>Shrink to Orb</strong> in the title bar, you can put the conversation aside while voice is off. Click or tap the Orb, or press Space or Enter while it has focus, to return to your draft and attachments. This leaves the microphone off. During a voice session, use the compact voice controls to return.</p>
 <p>You can type in chat without microphone access. With a voice provider configured, choose <strong>Speak by voice</strong> in the composer and allow microphone access. Try saying “open the inbox”.</p>
+<p>After changing approved folders in a source build, end the voice session and start a new one. Clark checks those folders when gathering project names for local speech correction. If a project name is ambiguous or the index contains more than 200 projects, Clark skips package and branch hints from disk. Words already in the conversation can still help recognition.</p>
 <ul>
   <li><strong>Turn mic off</strong> pauses microphone input. Choose <strong>Turn mic on</strong> to resume in the same session.</li>
   <li><strong>End</strong> closes the voice session and releases the microphone. You can also choose it while Clark is connecting. To try again, choose <strong>Speak by voice</strong> and wait until Clark is listening before you speak.</li>
