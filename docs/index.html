@@ -112,6 +112,15 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p><strong>If Clark mishears a project name</strong>, check whether a task has already started before repeating the request. In source builds with the <a href="https://github.com/digitopvn/clarkcant/pull/829">spelling update</a>, try saying each letter in a technical request such as “Find the file in the M U L T I X repo.” If the transcript shows separate letters and the full spelling clearly identifies a known repository, Clark can join the letters on your machine. Your voice provider still receives the audio. If the name remains unclear, type the full request.</p>
 <p class="note"><strong>Planned workspace.</strong> Our goal is one Clark in one continuous workspace, with voice as the primary way to give instructions. You could describe a tool, edit it on the canvas, save it and reuse it with different data, all with chat closed. Chat would keep all its features, including slash commands. You could also do the same work by typing and using on-screen controls without a microphone.</p>
 
+<h3 id="transcription-benchmark">Compare speech recognizers from source</h3>
+<p>In a <a href="https://github.com/digitopvn/clarkcant/issues/991">ClarkCant checkout with both dedicated recognizers</a>, run this comparison from the repository root. Set <code>GEMINI_API_KEY</code> first. The benchmark sends audio and vocabulary hints to Google. Use only recordings the speakers agreed to share with Google.</p>
+<p>Match each mono 16 kHz PCM16 WAV file to its line in <code>packages/voice-adapters/bench/vi-en-coding-corpus.json</code>. For example, save <code>{"entries":[{"id":"u001","wav":"u001.wav"}]}</code> as <code>manifest.json</code> beside the recording. Replace the path below with the absolute path to your manifest.</p>
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Copied" data-failed-label="Select and copy">Copy</button>
+<pre><code>corepack pnpm --filter @clarkcant/voice-adapters bench:transcription -- --audio /absolute/path/to/manifest.json --recognizer gemini-transcribe-live --recognizer gemini-transcribe-live-1</code></pre>
+</div>
+<p>The benchmark’s default alias <code>gemini-transcribe-live</code> still selects <code>gemini-3.5-transcribe-live</code>. Finalization measures the wait from the end of the audio to the final transcript. It excludes Clark’s response time. Add <code>--transcripts</code> to print raw and normalized transcripts. If a recognizer fails to finish even one recording, the benchmark omits its scores and exits with a nonzero status.</p>
+
 <h3 id="voice-files">Ask about files by voice (preview)</h3>
 <p>To try this preview, build ClarkCant from source with the <a href="https://github.com/digitopvn/clarkcant/pull/806">voice attachment update</a> and the <a href="https://github.com/digitopvn/clarkcant/pull/812">file preview and ordering update</a>.</p>
 <p>Pick, paste or drop up to eight files into the composer. For supported images, Clark creates still thumbnails on your device and uploads the originals unchanged.</p>
