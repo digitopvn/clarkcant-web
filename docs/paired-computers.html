@@ -70,7 +70,7 @@
 <p class="eyebrow">Guide (Beta)</p>
 <h1>Use two computers together</h1>
 <p class="lede">Pair two computers that both run Clark, and Clark can run work on the one that has the files or the tools for it. Each computer keeps its own files, keys and permissions.</p>
-<p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1086" rel="noopener">paired computers</a>. It isn’t in a stable release yet, and details can still change.</p>
+<p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1086" rel="noopener">paired computers</a> and <a href="https://github.com/digitopvn/clarkcant/pull/1097" rel="noopener">the number to compare</a>. It isn’t in a stable release yet, and details can still change.</p>
 
 <h2 id="before">Before you start</h2>
 <p>Install Clark on both computers, each with its own data. Never copy the data folder from one to the other. Each has to reach the other over a network you trust, such as a VPN. From a checkout, start Clark on each with a name and its own address on that network:</p>
@@ -82,26 +82,35 @@
 <h2 id="pair">Pair them</h2>
 <ol>
   <li>On both computers, open Settings → Devices &amp; Voice and find <strong>Devices</strong>.</li>
-  <li>On one, choose <strong>Make a pairing code</strong>. The code works once, for 10 minutes. If Clark asks for an address, enter one the other computer can open, not <code>localhost</code>.</li>
+  <li>On one, choose <strong>Make a pairing code</strong>, then <strong>Copy code</strong>. The code works once, for 10 minutes. If Clark asks for an address, enter one the other computer can open, not <code>localhost</code>.</li>
   <li>On the other, paste it under <strong>Code from the other computer</strong> and choose <strong>Pair</strong>.</li>
-  <li>Compare the fingerprints the two screens show. If they are the same, choose <strong>They match, trust it</strong> on <strong>both</strong> computers. If not, choose <strong>They differ, remove</strong>.</li>
+  <li>Both screens now show a long number. Compare every digit. If the two numbers are exactly the same, choose <strong>They match, trust it</strong> on <strong>both</strong> computers. If they aren’t, choose <strong>They differ, remove</strong>.</li>
 </ol>
-<p>To end it, choose <strong>Stop pairing</strong> in the same place.</p>
+<p>The two numbers are the same only when nothing was changed on the way between the computers. If Settings says the other computer runs an older version that shows no number, update Clark there and pair again. You can choose <strong>Trust it without comparing</strong>, but then nobody knows whether something was changed on the way.</p>
+<p>If the address starts with <code>http://</code>, use a VPN. Without one, others on the network can read what the two computers send, and could pretend to be one of them. An <code>https://</code> address prevents that.</p>
+
+<h2 id="end">Stop pairing</h2>
+<p>Choose <strong>Stop pairing</strong> in the same place. It ends on both computers: work handed over between them is stopped, and what you allowed is taken back. If the other computer is off, Clark tells it when it can be reached again, for some hours and only while Clark keeps running here. If you pair the two again, nothing is allowed until you say so.</p>
 
 <h2 id="allow">Allow work on the other computer</h2>
 <p>Pairing alone allows nothing. On the computer that will do the work, tell Clark what the other one may use, for example: “Let the studio computer run work here in the Atlas folder.” Name the folders or repositories, and say whether results may be sent back. Saying it again replaces what you allowed. “Stop letting the studio computer run work here” takes it back.</p>
 
-<h2 id="run">Run work there</h2>
-<p>Ask for it by name, such as “Run the Atlas tests on the studio machine”, or let Clark choose. Work stays on this computer when it can be done here. When it goes to the other one, Clark says where and why.</p>
-<p>Clark asks first if files you didn’t pick would have to be sent, or if the work would cost more there. Nothing has left your computer while the question is open. One task can take up to eight files along.</p>
-<p>To check, ask “Which machine is doing this?”</p>
+<h2 id="run">Choose which computer does the work</h2>
+<ul>
+  <li><strong>Name one:</strong> “Run the Atlas tests on the studio machine.” Only that computer is considered. If it can’t do the work, Clark says why, and nothing goes anywhere else.</li>
+  <li><strong>Leave it to Clark:</strong> work stays on this computer when it can be done here. Otherwise it goes to the computer that can do it, and to the cheaper one if several can. Clark says which one and why.</li>
+</ul>
+<p>To find out, Clark asks the other computers only whether they could run the work: which folders it needs and what kind of change it makes. Your request and what is in your files aren’t part of that question.</p>
+<p>Clark asks you first if files you didn’t pick would have to be sent, or if the work would cost more there. Nothing has left your computer while that question is open. One task can take up to eight files along.</p>
+<p>The task shows the name of the computer it runs on, in the conversation and on the canvas. You can also ask “Which machine is doing this?”</p>
+<p>If two tasks need the same thing at once, the second one waits its turn for up to an hour, and says so. You can stop it while it waits.</p>
 
 <h2 id="unknown">When the outcome is “not known”</h2>
 <p>If the other computer accepts the work and then stops answering for two minutes, Clark reports the outcome as not known. This isn’t a failure. The work may still be running, or may already be finished.</p>
 <p>Clark never sends that work again by itself, and never moves it to a third computer. You can:</p>
 <ul>
   <li>wait: Clark asks the other computer again when it is back;</li>
-  <li>tell Clark to stop the work. It counts as stopped only when the other computer confirms it;</li>
+  <li>tell Clark to stop the work. If it never left this computer, it stops at once. Otherwise it counts as stopped only when the other computer confirms it;</li>
   <li>check the other computer yourself. To run the work a second time, stop it first and then ask again.</li>
 </ul>
 

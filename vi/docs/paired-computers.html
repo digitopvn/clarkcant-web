@@ -70,7 +70,7 @@
 <p class="eyebrow">Hướng dẫn (Beta)</p>
 <h1>Dùng hai máy cùng nhau</h1>
 <p class="lede">Ghép hai máy đều có Clark thì Clark chạy được việc trên máy có sẵn tệp hoặc công cụ cần dùng. Mỗi máy vẫn giữ tệp, khoá và quyền riêng.</p>
-<p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1086" rel="noopener">tính năng ghép máy</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
+<p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1086" rel="noopener">tính năng ghép máy</a> và <a href="https://github.com/digitopvn/clarkcant/pull/1097" rel="noopener">con số để so</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
 
 <h2 id="before">Trước khi bắt đầu</h2>
 <p>Cài Clark trên cả hai máy, mỗi máy có dữ liệu riêng. Đừng bao giờ chép thư mục dữ liệu từ máy này sang máy kia. Hai máy phải gọi được tới nhau qua một mạng bạn tin tưởng, ví dụ VPN. Trong thư mục mã nguồn, khởi động Clark trên mỗi máy với một tên và địa chỉ của chính nó trong mạng đó:</p>
@@ -82,26 +82,35 @@
 <h2 id="pair">Ghép hai máy</h2>
 <ol>
   <li>Trên cả hai máy, mở Cài đặt → Thiết bị &amp; Giọng nói rồi tìm phần <strong>Thiết bị</strong>.</li>
-  <li>Trên một máy, chọn <strong>Tạo mã ghép</strong>. Mã dùng một lần, trong 10 phút. Nếu Clark hỏi địa chỉ, hãy nhập địa chỉ mà máy kia mở được, không phải <code>localhost</code>.</li>
+  <li>Trên một máy, chọn <strong>Tạo mã ghép</strong>, rồi <strong>Chép mã</strong>. Mã dùng một lần, trong 10 phút. Nếu Clark hỏi địa chỉ, hãy nhập địa chỉ mà máy kia mở được, không phải <code>localhost</code>.</li>
   <li>Trên máy còn lại, dán mã vào <strong>Mã từ máy kia</strong> rồi chọn <strong>Ghép</strong>.</li>
-  <li>So dấu nhận dạng trên hai màn hình. Nếu giống nhau, chọn <strong>Giống nhau, tin máy này</strong> trên <strong>cả hai</strong> máy. Nếu khác, chọn <strong>Không giống, bỏ</strong>.</li>
+  <li>Lúc này cả hai màn hình cùng hiện một con số dài. Hãy so từng chữ số. Nếu hai con số giống hệt nhau, chọn <strong>Giống nhau, tin máy này</strong> trên <strong>cả hai</strong> máy. Nếu không, chọn <strong>Không giống, bỏ</strong>.</li>
 </ol>
-<p>Muốn thôi, chọn <strong>Ngừng ghép</strong> ở cùng chỗ đó.</p>
+<p>Hai con số chỉ giống nhau khi không có gì bị sửa trên đường đi giữa hai máy. Nếu Cài đặt cho biết máy kia chạy phiên bản cũ không hiện con số nào, hãy cập nhật Clark trên máy đó rồi ghép lại. Bạn có thể chọn <strong>Vẫn tin, không so</strong>, nhưng khi đó không ai biết được có gì bị sửa trên đường đi hay không.</p>
+<p>Nếu địa chỉ bắt đầu bằng <code>http://</code>, hãy dùng VPN. Không có VPN, người khác trong mạng đọc được những gì hai máy gửi nhau và có thể giả làm một trong hai. Địa chỉ <code>https://</code> ngăn được điều đó.</p>
+
+<h2 id="end">Ngừng ghép</h2>
+<p>Chọn <strong>Ngừng ghép</strong> ở cùng chỗ đó. Việc ghép kết thúc trên cả hai máy: việc đã giao qua lại được dừng, và những gì bạn từng cho phép bị rút lại. Nếu máy kia đang tắt, Clark báo cho nó khi gọi được trở lại, trong vài giờ và chỉ khi Clark ở máy này vẫn chạy. Nếu bạn ghép lại hai máy, chưa có gì được phép cho tới khi bạn nói.</p>
 
 <h2 id="allow">Cho phép chạy việc trên máy kia</h2>
 <p>Ghép máy chưa cho phép điều gì. Trên máy sẽ làm việc, hãy nói cho Clark biết máy kia được dùng gì, ví dụ: “Cho máy studio chạy việc ở đây trong thư mục Atlas.” Hãy nêu rõ thư mục hoặc kho mã, và nói kết quả có được gửi về hay không. Nói lại lần nữa sẽ thay điều đã cho phép. “Thôi cho máy studio chạy việc ở đây” sẽ rút lại.</p>
 
-<h2 id="run">Chạy việc ở máy kia</h2>
-<p>Gọi tên máy, ví dụ “Chạy test của Atlas trên máy studio”, hoặc để Clark chọn. Việc nào làm được ngay trên máy này thì ở lại đây. Khi chuyển sang máy kia, Clark nói rõ chuyển đi đâu và vì sao.</p>
-<p>Clark hỏi trước nếu phải gửi những tệp bạn chưa chọn, hoặc nếu làm ở máy kia tốn thêm chi phí. Khi câu hỏi còn mở, chưa có gì rời khỏi máy bạn. Mỗi việc mang theo tối đa tám tệp.</p>
-<p>Muốn kiểm tra, hãy hỏi “Máy nào đang làm việc này?”</p>
+<h2 id="run">Chọn máy làm việc</h2>
+<ul>
+  <li><strong>Gọi tên máy:</strong> “Chạy test của Atlas trên máy studio.” Clark chỉ xét đúng máy đó. Nếu máy đó không làm được, Clark nói vì sao và không chuyển việc đi đâu khác.</li>
+  <li><strong>Để Clark chọn:</strong> việc nào làm được ngay trên máy này thì ở lại đây. Nếu không, việc sang máy làm được, và sang máy ít tốn hơn nếu có nhiều máy làm được. Clark nói rõ máy nào và vì sao.</li>
+</ul>
+<p>Để biết điều đó, Clark chỉ hỏi các máy kia có chạy được việc hay không: việc cần thư mục nào và thay đổi thuộc loại gì. Lời nhờ của bạn và nội dung tệp không nằm trong câu hỏi ấy.</p>
+<p>Clark hỏi bạn trước nếu phải gửi những tệp bạn chưa chọn, hoặc nếu làm ở máy kia tốn thêm chi phí. Khi câu hỏi đó còn mở, chưa có gì rời khỏi máy bạn. Mỗi việc mang theo tối đa tám tệp.</p>
+<p>Công việc hiện tên máy đang chạy nó, cả trong cuộc trò chuyện lẫn trên canvas. Bạn cũng có thể hỏi “Máy nào đang làm việc này?”</p>
+<p>Nếu hai việc cùng cần một thứ, việc sau đợi tới lượt, tối đa một giờ, và cho bạn biết. Trong lúc nó đợi, bạn vẫn dừng được nó.</p>
 
 <h2 id="unknown">Khi “chưa rõ kết quả”</h2>
 <p>Nếu máy kia đã nhận việc rồi không trả lời trong hai phút, Clark báo là chưa rõ kết quả. Đây không phải là thất bại. Việc có thể vẫn đang chạy, hoặc đã xong rồi.</p>
 <p>Clark không bao giờ tự gửi lại việc đó, cũng không chuyển nó sang máy thứ ba. Bạn có thể:</p>
 <ul>
   <li>đợi: Clark sẽ hỏi lại máy kia khi nó có mặt trở lại;</li>
-  <li>bảo Clark dừng việc. Việc chỉ được tính là đã dừng khi máy kia xác nhận;</li>
+  <li>bảo Clark dừng việc. Nếu việc chưa rời máy này, nó dừng ngay. Còn không, việc chỉ được tính là đã dừng khi máy kia xác nhận;</li>
   <li>tự kiểm tra máy kia. Muốn chạy lại lần hai, hãy dừng việc trước rồi mới nhờ lại.</li>
 </ul>
 
