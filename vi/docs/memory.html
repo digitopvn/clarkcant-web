@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Những điều Clark nhớ · Tài liệu ClarkCant</title>
+  <meta name="description" content="Xem Clark đang nhớ gì, bật hoặc tắt việc tự ghi nhớ, sửa, hoàn tác, xoá và chỉnh tên dự án Clark nghe nhầm.">
+  <meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C0D11" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://clarkcant.cc/vi/docs/memory">
+  <link rel="alternate" hreflang="en" href="https://clarkcant.cc/docs/memory">
+  <link rel="alternate" hreflang="vi" href="https://clarkcant.cc/vi/docs/memory">
+  <link rel="alternate" hreflang="x-default" href="https://clarkcant.cc/docs/memory">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Những điều Clark nhớ · Tài liệu ClarkCant">
+  <meta property="og:description" content="Xem Clark đang nhớ gì, bật hoặc tắt việc tự ghi nhớ, sửa, hoàn tác, xoá và chỉnh tên dự án Clark nghe nhầm.">
+  <meta property="og:image" content="https://clarkcant.cc/assets/img/og-image.png">
+  <meta property="og:locale" content="vi_VN">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap">
+  <script>
+    // Applied before first paint so a stored theme never flashes the other one.
+    try { const t = localStorage.getItem("cc-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/orb.css">
+  <link rel="stylesheet" href="../../assets/css/sections.css">
+  <link rel="stylesheet" href="../../assets/css/docs.css">
+  <script type="module" src="../../assets/js/docs.js"></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Bỏ qua, tới nội dung</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/" aria-label="ClarkCant, trang chủ"><span class="orb-mark" aria-hidden="true"></span><span class="brand__name">Clark<span>Cant</span></span></a>
+      <nav class="site-nav" aria-label="Trang"><a href="/#story" data-section>Câu chuyện</a><a href="/#simple" data-section>Đơn giản</a><a href="/#widgets" data-section>Widgets</a><a href="/#voice" data-section>Giọng nói</a><a href="/#open-source" data-section>Mã nguồn mở</a><a href="/vi/docs/" aria-current="page">Tài liệu</a><a href="/vi/blog/">Blog</a></nav>
+      <div class="site-header__actions"><a class="lang-switch" href="../../docs/memory.html" hreflang="en" lang="en" aria-label="Read in English" title="English">EN</a><button class="icon-button" type="button" data-theme-toggle aria-label="Theme: system"><svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg><svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><a class="button button--quiet button--small" href="https://github.com/digitopvn/clarkcant" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="gh"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a></div>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <nav class="docs-menu" aria-label="Các trang tài liệu">
+      <p class="eyebrow docs-menu__title">Tài liệu cho nhà phát triển</p>
+      <ul>
+          <li><a href="./">Tổng quan</a></li>
+          <li><a href="api.html">REST &amp; SSE</a></li>
+          <li><a href="mcp.html">MCP</a></li>
+          <li><a href="websocket.html">WebSocket</a></li>
+          <li><a href="cli.html">CLI</a></li>
+      </ul>
+      <p class="eyebrow docs-menu__title">Hướng dẫn (Beta)</p>
+      <ul>
+          <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a></li>
+          <li><a href="paired-computers.html">Ghép hai máy</a></li>
+          <li><a href="memory.html" aria-current="page">Những điều Clark nhớ</a></li>
+          <li><a href="coding-agents.html">Agent lập trình</a></li>
+          <li><a href="project-commands.html">Lệnh và tệp của bạn</a></li>
+          <li><a href="browser-sign-in.html">Đăng nhập từ trình duyệt</a></li>
+          <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
+          <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" class="prose">
+<p class="eyebrow">Hướng dẫn (Beta)</p>
+<h1>Những điều Clark nhớ</h1>
+<p class="lede">Xem mọi điều Clark ghi nhớ về bạn và dự án của bạn, biết điều đó đến từ đâu, rồi sửa hoặc xoá. Clark chỉ tự ghi nhớ khi bạn bật.</p>
+<p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1087" rel="noopener">phần cài đặt bộ nhớ</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
+
+<h2 id="see">Xem và sửa</h2>
+<p>Mở Cài đặt → Bộ nhớ. <strong>Những điều Clark nhớ</strong> liệt kê từng điều kèm nguồn, ví dụ cuộc trò chuyện mà bạn đã nói điều đó.</p>
+<ul>
+  <li><strong>Viết một điều</strong> để tự thêm. <strong>Sửa</strong> để đổi câu chữ.</li>
+  <li><strong>Dùng ở đâu</strong> đặt một điều áp dụng ở mọi nơi, cho một dự án hay cho một cuộc trò chuyện.</li>
+  <li>Sau khi đổi, <strong>Hoàn tác</strong> đưa lại như cũ. Câu chữ trước đây vẫn nằm dưới điều đó, chọn <strong>Dùng lại</strong> để lấy lại.</li>
+  <li>Xoá một điều là xoá mọi phiên bản của nó. Clark không giữ lại lời nào, chỉ một dấu để không tự nhớ lại điều đó.</li>
+</ul>
+
+<h2 id="learning">Để Clark tự ghi nhớ</h2>
+<p>Phần này mặc định tắt. Khi đang tắt, Clark chỉ nhớ những gì bạn bảo nhớ.</p>
+<ol>
+  <li>Trong Cài đặt → Bộ nhớ, đặt <strong>Giữ lại điều đáng nhớ mình nói</strong> thành <strong>Bật</strong>.</li>
+  <li>Chọn mức đọc nhiều nhất mỗi ngày.</li>
+  <li>Đợi lúc máy rảnh, hoặc chọn <strong>Đọc ngay</strong>.</li>
+</ol>
+<p>Khi đó Clark đọc các câu của chính bạn, kể cả trong những cuộc trò chuyện trước, lúc máy rảnh và đang cắm sạc. <strong>Các câu đó được gửi tới mô hình AI bạn chọn cho việc chạy nền</strong>, và mô hình đó có thể tốn phí. Trang web, tệp và lời của người khác không thêm được điều nào.</p>
+<p><strong>Những gì không giữ</strong> cho biết Clark đã bỏ qua điều gì và vì sao. Clark bỏ qua mật khẩu, khoá, địa chỉ email, số điện thoại, thư mục riêng và mọi điều nói về việc Clark được phép làm gì.</p>
+<p>Chọn <strong>Tạm dừng</strong> hoặc <strong>Tắt</strong> để ngừng tự ghi nhớ. Những điều đã có vẫn còn. Muốn bỏ kết quả của cả một lần đọc, dùng <strong>Quay lại như trước</strong>. Điều bạn đã xoá vẫn mất hẳn, và điều bạn tự viết sau đó vẫn còn.</p>
+
+<h2 id="names">Dạy Clark một tên dự án hay nghe nhầm</h2>
+<p>Khi Clark nghe sai tên dự án, hãy sửa lại: “Ý tôi là Atlas.” Clark dùng tên đã sửa trong cuộc trò chuyện này và hỏi có giữ lại không. Sau đó bạn nói một trong các câu sau:</p>
+<ul>
+  <li>“Nhớ tên này” để dùng ở mọi cuộc trò chuyện trên máy này.</li>
+  <li>“Chỉ nhớ tên này ở đây” để chỉ dùng trong cuộc trò chuyện này.</li>
+  <li>“Quên tên này” để bỏ.</li>
+</ul>
+<p>Nếu bạn không nói gì, lời đề nghị hết hạn sau một ngày. Sau này bạn sửa các tên đó trong <strong>Tên dự án Clark nghe nhầm</strong>. Mỗi dự án có tối đa tám tên.</p>
+
+<h2 id="copy">Lưu một bản sao, hoặc quên một dự án</h2>
+<p><strong>Lưu ra tệp</strong> ghi mọi điều và mọi tên vào một tệp bạn tự giữ. <strong>Thêm từ tệp</strong> bổ sung những gì còn thiếu. Việc này không bao giờ thay một điều đang có và không đưa lại điều bạn đã xoá.</p>
+<p><strong>Quên hết về một dự án</strong> xoá mọi điều và mọi tên về dự án đó, kể cả các phiên bản cũ. Việc này không hoàn tác được. Dự án và tệp của nó vẫn còn.</p>
+
+<h2 id="limits">Nên biết</h2>
+<ul>
+  <li>Việc tự ghi nhớ cần một mô hình cho việc chạy nền, chọn trong Cài đặt → AI &amp; Định tuyến. Nó cũng cần vài câu mới thì mới bắt đầu.</li>
+  <li>Khi máy dùng pin, Clark chờ. Bạn vẫn chọn được <strong>Đọc ngay</strong>.</li>
+  <li>Thêm một tệp rất lớn, khoảng 5.000 điều, khiến Clark bận chừng năm giây.</li>
+  <li>Tính năng này được thử với một mô hình chạy theo kịch bản. Mô hình thật có thể chọn ra những điều khác, nên thỉnh thoảng hãy xem lại danh sách.</li>
+</ul>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="brand" href="../../"><span class="orb-mark" aria-hidden="true"></span><span class="brand__name">Clark<span>Cant</span></span></a>
+      <nav aria-label="Footer">
+        <a href="../../">Trang chủ</a>
+        <a href="https://github.com/digitopvn/clarkcant" rel="noopener">GitHub</a>
+        <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/conformance-traceability.md" rel="noopener">Sổ trạng thái (tiếng Anh)</a>
+        <a href="https://github.com/digitopvn/clarkcant/blob/main/LICENSE" rel="noopener">Apache-2.0</a>
+      </nav>
+      <p class="site-footer__note">Xây trên chuẩn mở, để mọi ứng dụng hay công cụ AI đều nói chuyện được với cùng một Clark.</p>
+    </div>
+  </footer>
+</body>
+</html>

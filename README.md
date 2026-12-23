@@ -120,7 +120,7 @@ thế bước đó.
 | Path | What it owns |
 |---|---|
 | `index.html` | All page content and section order |
-| `docs/` | Developer docs in English (default): overview, REST & SSE, MCP, WebSocket, CLI |
+| `docs/` | Docs in English (default): overview, REST & SSE, MCP, WebSocket and CLI for developers, and a Beta guide per feature for people who use ClarkCant |
 | `vi/docs/` | The same pages in Vietnamese, one file per English page |
 | `assets/css/tokens.css` | Type scale, spacing, motion, light/dark palettes |
 | `assets/css/*.css` | One file per concern: base, orb, conversation, widgets, hero, story, sections, docs |

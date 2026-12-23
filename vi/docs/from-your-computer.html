@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Đưa nội dung từ máy của bạn vào Clark · Tài liệu ClarkCant</title>
+  <meta name="description" content="Đưa đoạn chữ đang chọn, tệp, ảnh chụp màn hình hoặc một vùng màn hình từ ứng dụng khác vào Clark, và chọn Clark được thấy gì.">
+  <meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C0D11" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://clarkcant.cc/vi/docs/from-your-computer">
+  <link rel="alternate" hreflang="en" href="https://clarkcant.cc/docs/from-your-computer">
+  <link rel="alternate" hreflang="vi" href="https://clarkcant.cc/vi/docs/from-your-computer">
+  <link rel="alternate" hreflang="x-default" href="https://clarkcant.cc/docs/from-your-computer">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Đưa nội dung từ máy của bạn vào Clark · Tài liệu ClarkCant">
+  <meta property="og:description" content="Đưa đoạn chữ đang chọn, tệp, ảnh chụp màn hình hoặc một vùng màn hình từ ứng dụng khác vào Clark, và chọn Clark được thấy gì.">
+  <meta property="og:image" content="https://clarkcant.cc/assets/img/og-image.png">
+  <meta property="og:locale" content="vi_VN">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap">
+  <script>
+    // Applied before first paint so a stored theme never flashes the other one.
+    try { const t = localStorage.getItem("cc-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/orb.css">
+  <link rel="stylesheet" href="../../assets/css/sections.css">
+  <link rel="stylesheet" href="../../assets/css/docs.css">
+  <script type="module" src="../../assets/js/docs.js"></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Bỏ qua, tới nội dung</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/" aria-label="ClarkCant, trang chủ"><span class="orb-mark" aria-hidden="true"></span><span class="brand__name">Clark<span>Cant</span></span></a>
+      <nav class="site-nav" aria-label="Trang"><a href="/#story" data-section>Câu chuyện</a><a href="/#simple" data-section>Đơn giản</a><a href="/#widgets" data-section>Widgets</a><a href="/#voice" data-section>Giọng nói</a><a href="/#open-source" data-section>Mã nguồn mở</a><a href="/vi/docs/" aria-current="page">Tài liệu</a><a href="/vi/blog/">Blog</a></nav>
+      <div class="site-header__actions"><a class="lang-switch" href="../../docs/from-your-computer.html" hreflang="en" lang="en" aria-label="Read in English" title="English">EN</a><button class="icon-button" type="button" data-theme-toggle aria-label="Theme: system"><svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg><svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><a class="button button--quiet button--small" href="https://github.com/digitopvn/clarkcant" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="gh"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a></div>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <nav class="docs-menu" aria-label="Các trang tài liệu">
+      <p class="eyebrow docs-menu__title">Tài liệu cho nhà phát triển</p>
+      <ul>
+          <li><a href="./">Tổng quan</a></li>
+          <li><a href="api.html">REST &amp; SSE</a></li>
+          <li><a href="mcp.html">MCP</a></li>
+          <li><a href="websocket.html">WebSocket</a></li>
+          <li><a href="cli.html">CLI</a></li>
+      </ul>
+      <p class="eyebrow docs-menu__title">Hướng dẫn (Beta)</p>
+      <ul>
+          <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a></li>
+          <li><a href="paired-computers.html">Ghép hai máy</a></li>
+          <li><a href="memory.html">Những điều Clark nhớ</a></li>
+          <li><a href="coding-agents.html">Agent lập trình</a></li>
+          <li><a href="project-commands.html">Lệnh và tệp của bạn</a></li>
+          <li><a href="browser-sign-in.html">Đăng nhập từ trình duyệt</a></li>
+          <li><a href="from-your-computer.html" aria-current="page">Đưa nội dung từ máy vào</a></li>
+          <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" class="prose">
+<p class="eyebrow">Hướng dẫn (Beta)</p>
+<h1>Đưa nội dung từ máy của bạn vào Clark</h1>
+<p class="lede">Chỉ vào thứ gì đó ở ứng dụng khác rồi đưa vào Clark: đoạn chữ đang chọn, tệp, ảnh chụp mới nhất hoặc một phần màn hình. Bạn xem từng mục trước khi nó đi đâu.</p>
+<p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1070" rel="noopener">tính năng lấy nội dung từ máy</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
+
+<h2 id="permissions">Bật những gì bạn cần</h2>
+<p>Trong ứng dụng máy tính, mở Cài đặt → Kiểm soát → <strong>Từ máy của bạn</strong>. Ban đầu mọi thứ đều tắt. Khi bạn bật một quyền, Clark còn hỏi lại trong một cửa sổ của hệ thống.</p>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th>Quyền</th><th>Cho phép Clark</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Xem thứ tôi chỉ vào</strong></td><td>lấy phần đang chọn, tệp bạn chọn hoặc thả, và ảnh mới nhất trong một thư mục bạn đồng ý</td></tr>
+    <tr><td><strong>Chụp một vùng màn hình</strong></td><td>chụp một vùng, một cửa sổ hoặc một màn hình mà lần nào bạn cũng tự vẽ hoặc xác nhận</td></tr>
+    <tr><td><strong>Giữ bản sao</strong></td><td>lưu những gì bạn đưa vào thành tệp</td></tr>
+    <tr><td><strong>Đưa vào tin nhắn</strong></td><td>đính kèm vào tin nhắn. Cần bật cả <strong>Giữ bản sao</strong></td></tr>
+  </tbody>
+</table></div>
+<p>Tắt quyền nào là có hiệu lực ngay. <strong>Bấm và gõ thay tôi</strong> cũng có trong danh sách, nhưng hiện chưa bật được.</p>
+
+<h2 id="bring">Đưa một thứ vào</h2>
+<ul>
+  <li><strong>Phần đang chọn:</strong> chọn chữ hoặc tệp ở ứng dụng khác, rồi bấm <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd>, hoặc chọn <strong>Lấy phần đang chọn</strong>.</li>
+  <li><strong>Tệp:</strong> chọn <strong>Chọn tệp…</strong>, hoặc thả hay dán tệp vào.</li>
+  <li><strong>Ảnh chụp màn hình:</strong> chọn số ảnh rồi bấm <strong>Ảnh chụp mới nhất</strong>.</li>
+  <li><strong>Một phần màn hình:</strong> chọn <strong>Vẽ một vùng…</strong> rồi kéo, hoặc <strong>Cửa sổ hoặc màn hình…</strong> rồi chọn. <strong>Dừng chụp</strong> để hủy.</li>
+</ul>
+<p>Các mục hiện phía trên ô soạn tin. Hãy xem một mục, rồi chọn <strong>Đính kèm</strong>, <strong>Lưu bản sao…</strong> hoặc <strong>Bỏ</strong>. Mô hình AI chỉ thấy một mục sau khi bạn đính kèm và gửi tin nhắn. Mục nào không dùng sẽ bị quên sau 5 phút.</p>
+
+<h2 id="systems">Hệ điều hành của bạn làm được gì</h2>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th>Hệ điều hành</th><th>Phần đang chọn</th><th>Chụp màn hình</th></tr></thead>
+  <tbody>
+    <tr><td>Windows</td><td>Chữ, và tệp trong cửa sổ Explorer có một thẻ</td><td>Có</td></tr>
+    <tr><td>macOS</td><td>Tệp trong Finder sau khi bạn cho phép Automation. Chữ sau khi bạn cho phép Accessibility</td><td>Sau khi bạn cho phép Screen Recording</td></tr>
+    <tr><td>Linux dùng X11</td><td>Chỉ có chữ</td><td>Có. Vẽ một vùng cần môi trường desktop hỗ trợ trong suốt</td></tr>
+    <tr><td>Linux dùng Wayland</td><td>Không</td><td>Không. Hãy dùng công cụ chụp màn hình của hệ thống, rồi chọn <strong>Ảnh chụp mới nhất</strong></td></tr>
+    <tr><td>Clark trong trình duyệt</td><td>Không</td><td>Không. Bạn vẫn thả, dán và đính kèm tệp được</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="limits">Nên biết</h2>
+<ul>
+  <li>Thư mục, tệp trên 25 MiB và tệp trông như mật khẩu hoặc khoá sẽ bị bỏ qua. Nếu tệp thay đổi sau khi bạn đưa vào, hãy đưa vào lại.</li>
+  <li>Clark không bao giờ chụp trình quản lý mật khẩu. Bạn thêm được ứng dụng khác vào danh sách đó trong cùng phần cài đặt.</li>
+  <li>Clark từ chối chụp nếu cửa sổ đã dời chỗ hay bị che, hoặc nếu vùng chọn nằm trên hai màn hình.</li>
+  <li>Giọng nói và lệnh gõ chưa đưa nội dung vào được. Hãy dùng nút hoặc phím tắt.</li>
+  <li>Đến nay tính năng này mới chạy thật trên Linux dùng X11. Windows, macOS và hai màn hình được thử bằng bản giả lập.</li>
+</ul>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="brand" href="../../"><span class="orb-mark" aria-hidden="true"></span><span class="brand__name">Clark<span>Cant</span></span></a>
+      <nav aria-label="Footer">
+        <a href="../../">Trang chủ</a>
+        <a href="https://github.com/digitopvn/clarkcant" rel="noopener">GitHub</a>
+        <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/conformance-traceability.md" rel="noopener">Sổ trạng thái (tiếng Anh)</a>
+        <a href="https://github.com/digitopvn/clarkcant/blob/main/LICENSE" rel="noopener">Apache-2.0</a>
+      </nav>
+      <p class="site-footer__note">Xây trên chuẩn mở, để mọi ứng dụng hay công cụ AI đều nói chuyện được với cùng một Clark.</p>
+    </div>
+  </footer>
+</body>
+</html>
