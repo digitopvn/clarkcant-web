@@ -85,14 +85,11 @@
 <p>The project has to be a Git repository Clark may work in. The agent works in its own copy. Your project folder isn’t touched, and nothing is pushed for you. Changes you haven’t committed aren’t in that copy.</p>
 
 <h2 id="target">Say where in the project</h2>
-<div class="table-wrap" tabindex="0"><table>
-  <thead><tr><th>You can name</th><th>For example</th><th>What Clark does</th></tr></thead>
-  <tbody>
-    <tr><td>A branch</td><td>“Have Codex fix the date test in Atlas on the dev branch”</td><td>Starts from that branch. If you name none, it starts from the branch you have open</td></tr>
-    <tr><td>A name in the code</td><td>“Have Claude fix get user ID in Atlas on the dev branch”</td><td>Looks up how the name is really written there</td></tr>
-    <tr><td>Files, text and pictures</td><td>Attach them, or point at a file or picture on <a href="canvas.html">the canvas</a></td><td>Hands over up to eight of them</td></tr>
-  </tbody>
-</table></div>
+<ul>
+  <li><strong>A branch:</strong> “Have Codex fix the date test in Atlas on the dev branch.” The agent starts from that branch. If you name none, it starts from the branch you have open.</li>
+  <li><strong>A name in the code:</strong> “Have Claude fix get user ID in Atlas on the dev branch.” Clark looks up how the name is really written there.</li>
+  <li><strong>Files, text and pictures:</strong> attach them, or point at a file or picture on <a href="canvas.html">the canvas</a>. The agent gets up to eight of them.</li>
+</ul>
 <p>You can correct yourself: with “main, no, dev”, the agent starts on <code>dev</code>. If the branch doesn’t exist, or you named two and Clark can’t tell which you want, nothing starts and Clark says why.</p>
 <p>If a name is written in more than one way, such as <code>getUserId</code> and <code>getUserID</code>, Clark shows the files that use each one and asks you to choose a number. Nothing starts before you answer. If the branch gets new commits in the meantime, say the request again.</p>
 <p>Clark checks each file when you ask and once more just before the agent starts. If one has expired, changed, is on another computer or looks like it holds a password or key, nothing starts and Clark tells you which. Notes and mini-apps can’t be handed over.</p>

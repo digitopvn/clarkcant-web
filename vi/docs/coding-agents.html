@@ -85,14 +85,11 @@
 <p>Dự án phải là một kho Git mà Clark được phép làm việc. Agent làm trong bản sao riêng của nó. Thư mục dự án của bạn không bị đụng tới, và không có gì được tự push. Thay đổi bạn chưa commit không có trong bản sao đó.</p>
 
 <h2 id="target">Nói rõ làm ở chỗ nào</h2>
-<div class="table-wrap" tabindex="0"><table>
-  <thead><tr><th>Bạn có thể gọi tên</th><th>Ví dụ</th><th>Clark sẽ</th></tr></thead>
-  <tbody>
-    <tr><td>Một nhánh</td><td>“Nhờ Codex sửa test ngày tháng trong Atlas trên nhánh dev”</td><td>Bắt đầu từ nhánh đó. Nếu bạn không nói nhánh nào, bắt đầu từ nhánh đang mở</td></tr>
-    <tr><td>Một tên trong mã</td><td>“Giao Claude sửa get user ID trong Atlas trên nhánh dev”</td><td>Tìm xem tên đó thực sự được viết thế nào</td></tr>
-    <tr><td>Tệp, đoạn văn bản và ảnh</td><td>Đính kèm, hoặc chỉ vào một tệp hay ảnh trên <a href="canvas.html">canvas</a></td><td>Đưa cho agent tối đa tám mục</td></tr>
-  </tbody>
-</table></div>
+<ul>
+  <li><strong>Một nhánh:</strong> “Nhờ Codex sửa test ngày tháng trong Atlas trên nhánh dev.” Agent bắt đầu từ nhánh đó. Nếu bạn không nói nhánh nào, nó bắt đầu từ nhánh đang mở.</li>
+  <li><strong>Một tên trong mã:</strong> “Giao Claude sửa get user ID trong Atlas trên nhánh dev.” Clark tìm xem tên đó thực sự được viết thế nào.</li>
+  <li><strong>Tệp, đoạn văn bản và ảnh:</strong> đính kèm, hoặc chỉ vào một tệp hay ảnh trên <a href="canvas.html">canvas</a>. Agent nhận tối đa tám mục.</li>
+</ul>
 <p>Bạn sửa lời được: với “main, à không, nhánh dev”, agent bắt đầu trên <code>dev</code>. Nếu nhánh không có, hoặc bạn gọi tên hai nhánh mà Clark không rõ bạn muốn nhánh nào, thì chưa có gì bắt đầu và Clark nói lý do.</p>
 <p>Nếu một tên có nhiều cách viết, như <code>getUserId</code> và <code>getUserID</code>, Clark cho xem các tệp dùng từng cách và nhờ bạn chọn theo số. Chưa có gì bắt đầu trước khi bạn trả lời. Nếu trong lúc đó nhánh có commit mới, hãy nói lại yêu cầu.</p>
 <p>Clark kiểm tra từng tệp khi bạn yêu cầu và thêm một lần ngay trước khi agent bắt đầu. Nếu có tệp đã hết hạn, đã đổi, nằm trên máy khác hoặc trông như chứa mật khẩu hay khoá, chưa có gì bắt đầu và Clark nói đó là tệp nào. Ghi chú và mini-app thì không giao được.</p>
