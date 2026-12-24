@@ -11,6 +11,8 @@
   -webkit-backdrop-filter: saturate(1.4) blur(14px);
   border-bottom-color: var(--line);
 }
+/* Vietnamese labels are longer: at the usual gaps the header is wider than a phone and the whole page scrolls sideways. */
+@media (max-width: 560px) { .docs .site-header__inner, .docs .site-nav { gap: var(--space-3); } }
 .lang-switch {
   display: inline-flex; align-items: center; justify-content: center; min-width: 2.25rem; height: 2.25rem; padding: 0 0.6rem;
   border-radius: var(--radius-pill); border: 1px solid var(--line); color: var(--text-muted);
