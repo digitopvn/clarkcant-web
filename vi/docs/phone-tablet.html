@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Clark trên điện thoại và máy tính bảng · Tài liệu ClarkCant</title>
+  <meta name="description" content="Xem việc đang chờ, đọc thay đổi, sửa ghi chú và chuyển cuộc nói chuyện sang điện thoại hay máy tính bảng, kể cả khi mất kết nối.">
+  <meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C0D11" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://clarkcant.cc/vi/docs/phone-tablet">
+  <link rel="alternate" hreflang="en" href="https://clarkcant.cc/docs/phone-tablet">
+  <link rel="alternate" hreflang="vi" href="https://clarkcant.cc/vi/docs/phone-tablet">
+  <link rel="alternate" hreflang="x-default" href="https://clarkcant.cc/docs/phone-tablet">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Clark trên điện thoại và máy tính bảng · Tài liệu ClarkCant">
+  <meta property="og:description" content="Xem việc đang chờ, đọc thay đổi, sửa ghi chú và chuyển cuộc nói chuyện sang điện thoại hay máy tính bảng, kể cả khi mất kết nối.">
+  <meta property="og:image" content="https://clarkcant.cc/assets/img/og-image.png">
+  <meta property="og:locale" content="vi_VN">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap">
+  <script>
+    // Applied before first paint so a stored theme never flashes the other one.
+    try { const t = localStorage.getItem("cc-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/orb.css">
+  <link rel="stylesheet" href="../../assets/css/sections.css">
+  <link rel="stylesheet" href="../../assets/css/docs.css">
+  <script type="module" src="../../assets/js/docs.js"></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Bỏ qua, tới nội dung</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/" aria-label="ClarkCant, trang chủ"><span class="orb-mark" aria-hidden="true"></span><span class="brand__name">Clark<span>Cant</span></span></a>
+      <nav class="site-nav" aria-label="Trang"><a href="/#story" data-section>Câu chuyện</a><a href="/#simple" data-section>Đơn giản</a><a href="/#widgets" data-section>Widgets</a><a href="/#voice" data-section>Giọng nói</a><a href="/#open-source" data-section>Mã nguồn mở</a><a href="/vi/docs/" aria-current="page">Tài liệu</a><a href="/vi/blog/">Blog</a></nav>
+      <div class="site-header__actions"><a class="lang-switch" href="../../docs/phone-tablet.html" hreflang="en" lang="en" aria-label="Read in English" title="English">EN</a><button class="icon-button" type="button" data-theme-toggle aria-label="Theme: system"><svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg><svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><a class="button button--quiet button--small" href="https://github.com/digitopvn/clarkcant" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="gh"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a></div>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <nav class="docs-menu" aria-label="Các trang tài liệu">
+      <p class="eyebrow docs-menu__title">Tài liệu cho nhà phát triển</p>
+      <ul>
+          <li><a href="./">Tổng quan</a></li>
+          <li><a href="api.html">REST &amp; SSE</a></li>
+          <li><a href="mcp.html">MCP</a></li>
+          <li><a href="websocket.html">WebSocket</a></li>
+          <li><a href="cli.html">CLI</a></li>
+      </ul>
+      <p class="eyebrow docs-menu__title">Hướng dẫn (Beta)</p>
+      <ul>
+          <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="pointing.html">Chỉ vào và chọn theo số</a></li>
+          <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a></li>
+          <li><a href="paired-computers.html">Ghép hai máy</a></li>
+          <li><a href="memory.html">Những điều Clark nhớ</a></li>
+          <li><a href="coding-agents.html">Agent lập trình</a></li>
+          <li><a href="readme-screenshots.html">Ảnh chụp trong README</a></li>
+          <li><a href="project-commands.html">Lệnh và tệp của bạn</a></li>
+          <li><a href="browser-sign-in.html">Đăng nhập từ trình duyệt</a></li>
+          <li><a href="phone-tablet.html" aria-current="page">Điện thoại và máy tính bảng</a></li>
+          <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
+          <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
+          <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" class="prose">
+<p class="eyebrow">Hướng dẫn (Beta)</p>
+<h1>Clark trên điện thoại và máy tính bảng</h1>
+<p class="lede">Mở đúng không gian làm việc của bạn trong trình duyệt của điện thoại hoặc máy tính bảng. Xem việc đang chờ, đọc một thay đổi, viết ghi chú, và nói tiếp câu chuyện bắt đầu ở bàn làm việc.</p>
+<p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1106" rel="noopener">màn hình điện thoại và máy tính bảng</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
+
+<h2 id="open">Mở Clark ở đó</h2>
+<p>Clark vẫn chạy trên máy tính của bạn. Điện thoại hay máy tính bảng là một màn hình khác của nó, nên trước hết hãy để Clark truy cập được từ xa rồi <a href="browser-sign-in.html">đăng nhập từ trình duyệt</a>. Bạn không cần cài ứng dụng nào.</p>
+<p>Mỗi màn hình sắp xếp công việc theo cỡ của nó. Cuộn hay phóng to ở màn hình này không làm màn hình khác xê dịch.</p>
+
+<h2 id="phone">Trên điện thoại: danh sách công việc</h2>
+<p>Chọn <strong>Mở danh sách công việc</strong> ở đầu cuộc trò chuyện. Điện thoại hiện danh sách này thay cho <a href="canvas.html">canvas</a>:</p>
+<ol>
+  <li><strong>Đang chờ bạn</strong>, những gì cần bạn quyết định;</li>
+  <li><strong>Đang làm</strong>, việc Clark đang chạy;</li>
+  <li><strong>Vừa xong</strong>, kèm những gì đã thay đổi;</li>
+  <li><strong>Trên canvas</strong>, kết quả và ghi chú của bạn.</li>
+</ol>
+<p>Chạm vào một dòng để đọc đúng phần thay đổi hoặc cả ghi chú. Bạn sửa ghi chú được ngay tại đó. Mở danh sách không khởi động việc gì, và đóng lại cũng không dừng việc nào.</p>
+
+<h2 id="approve">Khi điện thoại chưa hiện đủ để duyệt</h2>
+<p>Nếu điện thoại không hiện được hết những gì bạn sắp duyệt, chẳng hạn cả một lệnh dài, nó ghi <strong>Chưa đủ để duyệt</strong> và nói còn thiếu gì. Khi đó sẽ không có nút duyệt. Câu hỏi vẫn chờ trong hộp thư. Hãy mở cuộc trò chuyện để đọc hết, hoặc mở Clark trên máy tính.</p>
+
+<h2 id="talk">Chuyển cuộc nói chuyện sang màn hình khác</h2>
+<p>Mở Clark trên màn hình thứ hai không bật micro và không phát tiếng. Mỗi lúc chỉ một màn hình giữ cuộc nói chuyện:</p>
+<ol>
+  <li>Bấm micro trên điện thoại. Điện thoại cho biết Clark đang nghe và nói với bạn trên máy tính.</li>
+  <li>Chọn <strong>Nói tiếp ở đây</strong> để chuyển sang, hoặc <strong>Để bên đó</strong>.</li>
+  <li>Micro trên máy tính tắt, và màn hình ở đó ghi “Bạn đang nói tiếp trên điện thoại.” Mọi thứ khác ở đó vẫn như cũ.</li>
+</ol>
+<p>Trong trình duyệt, micro chỉ dùng được qua HTTPS hoặc ngay trên máy chạy Clark. Trang đăng nhập có <a href="browser-sign-in.html#reach">các đường vào Clark</a>. Mỗi thông báo chỉ hiện trên một màn hình, không hiện trên tất cả.</p>
+
+<h2 id="tablet">Trên máy tính bảng: canvas cạnh chat</h2>
+<p>Khi trang rộng từ 960 pixel, như ở nhiều máy tính bảng cầm ngang, canvas và chat nằm cạnh nhau. Hẹp hơn thì canvas chiếm cả màn hình. Chọn một mục rồi chọn <strong>Ghi chú bên cạnh</strong> để viết ghi chú về mục đó.</p>
+
+<h2 id="photos">Chỉ, chụp ảnh hoặc gửi một phần ảnh</h2>
+<ul>
+  <li><strong>Chỉ bằng ngón tay.</strong> Chạm vào một mục khi đang nói thì “cái này” là mục đó. Cuộn, kéo và nhấn giữ không chỉ vào gì cả.</li>
+  <li><strong>Chụp ảnh.</strong> Nút máy ảnh nằm cạnh nút đính kèm tệp. Trên điện thoại, nút này chỉ hiện khi ô soạn tin còn trống. Nút mở máy ảnh của điện thoại hoặc máy tính bảng, và ảnh chờ sẵn cùng tin nhắn của bạn.</li>
+  <li><strong>Chỉ gửi một phần.</strong> Chọn nút có hai thanh trượt cạnh ảnh PNG hoặc JPEG đã đính kèm, khoanh một vùng rồi chọn <strong>Đính kèm riêng vùng này</strong>. Giống như micro, việc này cần HTTPS. Phần đó được cắt ngay trên thiết bị của bạn. Ảnh gốc vẫn đi cùng tin nhắn cho tới khi bạn bỏ ra.</li>
+</ul>
+
+<h2 id="offline">Khi mất kết nối</h2>
+<p>Màn hình ghi “Không gặp được máy chạy Clark” và hiện những gì nó thấy lần cuối, kèm thời gian đã qua. Bạn đọc được, nhưng không duyệt hay bắt đầu việc gì được.</p>
+<p>Bạn vẫn sửa được ghi chú. Phần sửa chờ trong trình duyệt và được đối chiếu với bản mới nhất trước khi gửi. Nếu ghi chú cũng bị sửa ở nơi khác, cả hai bản chờ ở <strong>Những chỗ cần bạn xem lại</strong>. Chọn <strong>Dùng bản này</strong>, hoặc <strong>Ghép cả hai rồi sửa</strong>.</p>
+<p>Bản lưu trong trình duyệt chỉ có tên, trạng thái và ghi chú, giữ nhiều nhất ba ngày. Trong đó không có lệnh, kết quả, tệp hay thông tin đăng nhập. Đăng xuất trình duyệt đó sẽ xoá bản lưu, các ghi chú đang chờ và tin nhắn bạn đang viết dở.</p>
+
+<h2 id="limits">Nên biết</h2>
+<ul>
+  <li>Phần này được thử trong trình duyệt trên máy tính, chỉnh để giống điện thoại và máy tính bảng. Chưa dùng điện thoại hay máy tính bảng thật nào.</li>
+  <li>Trang web không thể báo cho bạn khi đã đóng, không nhận được nội dung bạn chia sẻ từ ứng dụng khác, và không khởi động Clark được khi chưa nối với máy tính.</li>
+  <li>Cửa sổ hẹp trên máy tính vẫn được coi là máy tính, và xoay ngang điện thoại không biến nó thành máy tính bảng.</li>
+</ul>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="brand" href="../../"><span class="orb-mark" aria-hidden="true"></span><span class="brand__name">Clark<span>Cant</span></span></a>
+      <nav aria-label="Footer">
+        <a href="../../">Trang chủ</a>
+        <a href="https://github.com/digitopvn/clarkcant" rel="noopener">GitHub</a>
+        <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/conformance-traceability.md" rel="noopener">Sổ trạng thái (tiếng Anh)</a>
+        <a href="https://github.com/digitopvn/clarkcant/blob/main/LICENSE" rel="noopener">Apache-2.0</a>
+      </nav>
+      <p class="site-footer__note">Xây trên chuẩn mở, để mọi ứng dụng hay công cụ AI đều nói chuyện được với cùng một Clark.</p>
+    </div>
+  </footer>
+</body>
+</html>

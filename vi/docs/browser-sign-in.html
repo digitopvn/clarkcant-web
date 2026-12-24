@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dùng Clark trên máy chủ từ trình duyệt · Tài liệu ClarkCant</title>
+  <meta name="description" content="Đăng nhập trình duyệt vào ClarkCant chạy trên máy không có màn hình, xem trình duyệt nào đang đăng nhập và kết thúc phiên.">
+  <meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C0D11" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://clarkcant.cc/vi/docs/browser-sign-in">
+  <link rel="alternate" hreflang="en" href="https://clarkcant.cc/docs/browser-sign-in">
+  <link rel="alternate" hreflang="vi" href="https://clarkcant.cc/vi/docs/browser-sign-in">
+  <link rel="alternate" hreflang="x-default" href="https://clarkcant.cc/docs/browser-sign-in">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dùng Clark trên máy chủ từ trình duyệt · Tài liệu ClarkCant">
+  <meta property="og:description" content="Đăng nhập trình duyệt vào ClarkCant chạy trên máy không có màn hình, xem trình duyệt nào đang đăng nhập và kết thúc phiên.">
+  <meta property="og:image" content="https://clarkcant.cc/assets/img/og-image.png">
+  <meta property="og:locale" content="vi_VN">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap">
+  <script>
+    // Applied before first paint so a stored theme never flashes the other one.
+    try { const t = localStorage.getItem("cc-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/orb.css">
+  <link rel="stylesheet" href="../../assets/css/sections.css">
+  <link rel="stylesheet" href="../../assets/css/docs.css">
+  <script type="module" src="../../assets/js/docs.js"></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Bỏ qua, tới nội dung</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/" aria-label="ClarkCant, trang chủ"><span class="orb-mark" aria-hidden="true"></span><span class="brand__name">Clark<span>Cant</span></span></a>
+      <nav class="site-nav" aria-label="Trang"><a href="/#story" data-section>Câu chuyện</a><a href="/#simple" data-section>Đơn giản</a><a href="/#widgets" data-section>Widgets</a><a href="/#voice" data-section>Giọng nói</a><a href="/#open-source" data-section>Mã nguồn mở</a><a href="/vi/docs/" aria-current="page">Tài liệu</a><a href="/vi/blog/">Blog</a></nav>
+      <div class="site-header__actions"><a class="lang-switch" href="../../docs/browser-sign-in.html" hreflang="en" lang="en" aria-label="Read in English" title="English">EN</a><button class="icon-button" type="button" data-theme-toggle aria-label="Theme: system"><svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg><svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><a class="button button--quiet button--small" href="https://github.com/digitopvn/clarkcant" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="gh"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a></div>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <nav class="docs-menu" aria-label="Các trang tài liệu">
+      <p class="eyebrow docs-menu__title">Tài liệu cho nhà phát triển</p>
+      <ul>
+          <li><a href="./">Tổng quan</a></li>
+          <li><a href="api.html">REST &amp; SSE</a></li>
+          <li><a href="mcp.html">MCP</a></li>
+          <li><a href="websocket.html">WebSocket</a></li>
+          <li><a href="cli.html">CLI</a></li>
+      </ul>
+      <p class="eyebrow docs-menu__title">Hướng dẫn (Beta)</p>
+      <ul>
+          <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="pointing.html">Chỉ vào và chọn theo số</a></li>
+          <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a></li>
+          <li><a href="paired-computers.html">Ghép hai máy</a></li>
+          <li><a href="memory.html">Những điều Clark nhớ</a></li>
+          <li><a href="coding-agents.html">Agent lập trình</a></li>
+          <li><a href="readme-screenshots.html">Ảnh chụp trong README</a></li>
+          <li><a href="project-commands.html">Lệnh và tệp của bạn</a></li>
+          <li><a href="browser-sign-in.html" aria-current="page">Đăng nhập từ trình duyệt</a></li>
+          <li><a href="phone-tablet.html">Điện thoại và máy tính bảng</a></li>
+          <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
+          <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
+          <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" class="prose">
+<p class="eyebrow">Hướng dẫn (Beta)</p>
+<h1>Dùng Clark trên máy chủ từ trình duyệt</h1>
+<p class="lede">Chạy Clark trên máy chủ hoặc một máy không có màn hình, rồi dùng từ trình duyệt trên laptop hay điện thoại. Đóng trình duyệt thì việc vẫn chạy tiếp.</p>
+<p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1067" rel="noopener">đăng nhập bằng trình duyệt</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
+
+<h2 id="reach">Mở đường vào Clark</h2>
+<p>Mặc định, Clark chỉ trả lời trên chính máy nó đang chạy. Hãy chọn một đường vào:</p>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th>Đường vào</th><th>Cách làm</th></tr></thead>
+  <tbody>
+    <tr><td>SSH tunnel (đơn giản nhất)</td><td>Trên laptop, chạy <code>ssh -L 8765:127.0.0.1:8765 you@server</code> và giữ nó mở.</td></tr>
+    <tr><td>Địa chỉ HTTPS</td><td>Đặt một proxy HTTPS phía trước và khởi động Clark với <code>--public-origin https://clark.example.com</code>.</td></tr>
+    <tr><td>Mạng riêng, ví dụ VPN</td><td>Khởi động Clark với <code>--host &lt;địa chỉ của máy chủ trong mạng đó&gt; --trusted-network</code>. Micro và các nút sao chép cần HTTPS nên không dùng được theo cách này.</td></tr>
+  </tbody>
+</table></div>
+<p><a href="https://github.com/digitopvn/clarkcant/blob/dev/docs/installation.vi.md#máy-chủ-không-màn-hình-và-trình-duyệt" rel="noopener">Hướng dẫn cài đặt</a> có cấu hình proxy và cách dùng Docker với tên miền.</p>
+
+<h2 id="sign-in">Đăng nhập</h2>
+<ol>
+  <li>Trên máy chủ, trong thư mục ClarkCant, hãy lấy một mã:
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Đã chép" data-failed-label="Hãy chọn và chép">Sao chép</button>
+<pre><code>pnpm clarkcant web code --data-dir ./.data --label "my phone"</code></pre>
+</div>
+  Nếu dùng Docker, chạy lệnh này:
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Đã chép" data-failed-label="Hãy chọn và chép">Sao chép</button>
+<pre><code>docker compose exec clarkcant clarkcant web code</code></pre>
+</div></li>
+  <li>Mở liên kết được in ra trong trình duyệt. Nếu trang hỏi mã, nhập mã in kèm liên kết rồi chọn <strong>Đăng nhập</strong>.</li>
+</ol>
+<p>Mỗi mã đăng nhập một trình duyệt, một lần, trong 10 phút. Nếu bạn mở Clark ở địa chỉ khác với địa chỉ trong liên kết, hãy thêm nó vào lệnh, ví dụ <code>--origin http://127.0.0.1:9000</code>. Trong mạng riêng, thêm <code>--url http://&lt;địa chỉ của máy chủ&gt;:8765</code>.</p>
+
+<h2 id="end">Kết thúc một phiên</h2>
+<p>Mở Cài đặt → Thiết bị &amp; Giọng nói → <strong>Trình duyệt đã đăng nhập</strong>. Chọn <strong>Đăng xuất</strong> cạnh một trình duyệt, <strong>Đăng xuất mọi trình duyệt khác</strong> hoặc <strong>Đăng xuất mọi trình duyệt</strong>. Từ máy chủ, dùng:</p>
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Đã chép" data-failed-label="Hãy chọn và chép">Sao chép</button>
+<pre><code>pnpm clarkcant web sessions --data-dir ./.data
+pnpm clarkcant web revoke &lt;id&gt; --data-dir ./.data
+pnpm clarkcant web revoke --all --data-dir ./.data</code></pre>
+</div>
+<p>Đăng xuất sẽ đóng ngay câu trả lời, giọng nói và terminal của trình duyệt đó, và xoá những gì nó giữ để đọc khi mất kết nối. Việc đang chạy vẫn chạy tiếp. Phiên cũng tự kết thúc sau 7 ngày không dùng, và sau 30 ngày trong mọi trường hợp.</p>
+
+<p>Trên điện thoại hoặc máy tính bảng, không gian làm việc trông khác đi. Xem <a href="phone-tablet.html">Điện thoại và máy tính bảng</a>.</p>
+
+<h2 id="files">Tệp ở lại trong trình duyệt cho tới khi bạn gửi</h2>
+<p>Khi bạn chọn một tệp, Clark cho biết dung lượng và máy mà tệp sẽ được gửi tới. Chưa có gì được tải lên cho tới khi bạn chọn tải lên hoặc gửi tin nhắn, và lần tải bị hủy không để lại gì. Nếu một tin nhắn ngắn nhắc tới đường dẫn như <code>~/report.pdf</code>, Clark hỏi bạn muốn nói tới máy nào.</p>
+
+<h2 id="safety">Giữ an toàn</h2>
+<ul>
+  <li>Trình duyệt đã đăng nhập làm được mọi thứ bạn làm được trong Clark, kể cả terminal. Chỉ đăng nhập trên thiết bị bạn tin tưởng.</li>
+  <li>Nếu Clark báo mã đã được dùng mà không phải bạn dùng, hãy đăng xuất mọi trình duyệt từ máy chủ.</li>
+  <li>Nếu đã có người lạ đăng nhập, đăng xuất thôi chưa đủ vì không lấy lại được những gì họ đã đọc. Hãy làm theo <a href="https://github.com/digitopvn/clarkcant/blob/dev/docs/installation.vi.md#cho-trình-duyệt-đăng-nhập-và-đăng-xuất" rel="noopener">các bước trong hướng dẫn cài đặt</a> và thay các khoá của bạn.</li>
+  <li>Sau khi khôi phục máy chủ từ một bản sao lưu toàn bộ, hãy đăng xuất mọi trình duyệt.</li>
+</ul>
+
+<h2 id="limits">Nên biết</h2>
+<ul>
+  <li>Sau vài lần nhập sai mã, Clark bắt bạn đợi trước khi thử lại.</li>
+  <li>Image Docker đã dựng, chứng chỉ HTTPS thật và một máy thứ hai tách biệt chưa được thử.</li>
+</ul>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="brand" href="../../"><span class="orb-mark" aria-hidden="true"></span><span class="brand__name">Clark<span>Cant</span></span></a>
+      <nav aria-label="Footer">
+        <a href="../../">Trang chủ</a>
+        <a href="https://github.com/digitopvn/clarkcant" rel="noopener">GitHub</a>
+        <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/conformance-traceability.md" rel="noopener">Sổ trạng thái (tiếng Anh)</a>
+        <a href="https://github.com/digitopvn/clarkcant/blob/main/LICENSE" rel="noopener">Apache-2.0</a>
+      </nav>
+      <p class="site-footer__note">Xây trên chuẩn mở, để mọi ứng dụng hay công cụ AI đều nói chuyện được với cùng một Clark.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>What Clark remembers · ClarkCant docs</title>
+  <meta name="description" content="See what Clark remembers, turn learning on or off, change, undo and delete notes, and correct project names Clark mishears.">
+  <meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C0D11" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://clarkcant.cc/docs/memory">
+  <link rel="alternate" hreflang="en" href="https://clarkcant.cc/docs/memory">
+  <link rel="alternate" hreflang="vi" href="https://clarkcant.cc/vi/docs/memory">
+  <link rel="alternate" hreflang="x-default" href="https://clarkcant.cc/docs/memory">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What Clark remembers · ClarkCant docs">
+  <meta property="og:description" content="See what Clark remembers, turn learning on or off, change, undo and delete notes, and correct project names Clark mishears.">
+  <meta property="og:image" content="https://clarkcant.cc/assets/img/og-image.png">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap">
+  <script>
+    // Applied before first paint so a stored theme never flashes the other one.
+    try { const t = localStorage.getItem("cc-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/orb.css">
+  <link rel="stylesheet" href="../assets/css/sections.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script type="module" src="../assets/js/docs.js"></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/" aria-label="ClarkCant, home"><span class="orb-mark" aria-hidden="true"></span><span class="brand__name">Clark<span>Cant</span></span></a>
+      <nav class="site-nav" aria-label="Site"><a href="/#story" data-section>Story</a><a href="/#simple" data-section>Simplicity</a><a href="/#widgets" data-section>Widgets</a><a href="/#voice" data-section>Voice</a><a href="/#open-source" data-section>Open source</a><a href="/docs/" aria-current="page">Docs</a><a href="/blog/">Blog</a></nav>
+      <div class="site-header__actions"><a class="lang-switch" href="../vi/docs/memory.html" hreflang="vi" lang="vi" aria-label="Đọc bằng tiếng Việt" title="Tiếng Việt">VI</a><button class="icon-button" type="button" data-theme-toggle aria-label="Theme: system"><svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg><svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><a class="button button--quiet button--small" href="https://github.com/digitopvn/clarkcant" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="gh"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a></div>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <nav class="docs-menu" aria-label="Docs pages">
+      <p class="eyebrow docs-menu__title">Developer docs</p>
+      <ul>
+          <li><a href="./">Overview</a></li>
+          <li><a href="api.html">REST &amp; SSE</a></li>
+          <li><a href="mcp.html">MCP</a></li>
+          <li><a href="websocket.html">WebSocket</a></li>
+          <li><a href="cli.html">CLI</a></li>
+      </ul>
+      <p class="eyebrow docs-menu__title">Guides (Beta)</p>
+      <ul>
+          <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="pointing.html">Point and choose by number</a></li>
+          <li><a href="mini-apps.html">Mini-apps and saved tools</a></li>
+          <li><a href="paired-computers.html">Paired computers</a></li>
+          <li><a href="memory.html" aria-current="page">What Clark remembers</a></li>
+          <li><a href="coding-agents.html">Coding agents</a></li>
+          <li><a href="readme-screenshots.html">Screenshots in a README</a></li>
+          <li><a href="project-commands.html">Commands and your files</a></li>
+          <li><a href="browser-sign-in.html">Sign in from a browser</a></li>
+          <li><a href="phone-tablet.html">Phone and tablet</a></li>
+          <li><a href="from-your-computer.html">Bring things in from your desktop</a></li>
+          <li><a href="orb-tray.html">The Orb’s tray and quiet mode</a></li>
+          <li><a href="photo-service.html">Photo edits with a service</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" class="prose">
+<p class="eyebrow">Guide (Beta)</p>
+<h1>What Clark remembers</h1>
+<p class="lede">See every note Clark keeps about you and your projects, where it came from, and change or delete it. Clark learns by itself only if you turn that on.</p>
+<p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1087" rel="noopener">the memory settings</a> and <a href="https://github.com/digitopvn/clarkcant/pull/1097" rel="noopener">a fresh start after a note is removed</a>. It isn’t in a stable release yet, and details can still change.</p>
+
+<h2 id="see">See and change it</h2>
+<p>Open Settings → Memory. <strong>What Clark remembers</strong> lists each note with its source, such as the conversation you said it in.</p>
+<ul>
+  <li><strong>Write one</strong> adds a note yourself. <strong>Edit</strong> changes the words.</li>
+  <li><strong>Where it counts</strong> sets whether a note applies everywhere, to one project or to one conversation.</li>
+  <li>After a change, <strong>Undo</strong> puts it back. Older wording stays under the note, where <strong>Use again</strong> brings it back.</li>
+  <li>Deleting a note removes every version of it. Clark keeps none of the words, only a mark so that it doesn’t learn the same thing again.</li>
+  <li>When you delete or reword a note, Clark also ends the AI sessions that were given it and deletes their files. The conversation goes on, and the messages in it stay as they are.</li>
+</ul>
+
+<h2 id="learning">Let Clark remember by itself</h2>
+<p>This is off by default. While it is off, Clark remembers only what you ask it to.</p>
+<ol>
+  <li>In Settings → Memory, set <strong>Keep useful things I say</strong> to <strong>On</strong>.</li>
+  <li>Choose the most Clark may read in a day.</li>
+  <li>Wait for a quiet moment, or choose <strong>Read now</strong>.</li>
+</ol>
+<p>Clark then reads your own sentences, earlier conversations included, while the computer is idle and plugged in. <strong>Those sentences go to the AI model you chose for background work</strong>, and that model may cost money. Web pages, files and other people’s text can’t add a note.</p>
+<p><strong>What was not kept</strong> lists what Clark left out and why. It leaves out passwords, keys, email addresses, phone numbers, private folders and anything about what Clark is allowed to do.</p>
+<p>Choose <strong>Paused</strong> or <strong>Off</strong> to stop learning. The notes you have stay. What you say while it is <strong>Paused</strong> is never read later, not even after you turn it on again. To take back a whole reading, use <strong>Go back to how it was</strong>. What you deleted stays deleted, and what you wrote since stays.</p>
+
+<h2 id="names">Teach it a project name it mishears</h2>
+<p>When Clark hears a project’s name wrong, correct it: “I meant Atlas.” Clark uses the correction in this conversation and offers to keep it. Then say one of these:</p>
+<ul>
+  <li>“Remember this name” to use it in every conversation on this computer.</li>
+  <li>“Only remember this name here” to keep it for this conversation.</li>
+  <li>“Forget this name” to drop it.</li>
+</ul>
+<p>If you say nothing, the offer ends after a day. Change these names later under <strong>Project names Clark mishears</strong>. A project can have eight.</p>
+
+<h2 id="copy">Save a copy, or forget a project</h2>
+<p><strong>Save to a file</strong> writes all notes and names to a file you keep. <strong>Add from a file</strong> adds what is missing. It never replaces a note and never brings back one you deleted.</p>
+<p><strong>Forget everything about a project</strong> removes all notes and names about it, older versions included. This can’t be undone. The project and its files stay.</p>
+
+<h2 id="limits">Good to know</h2>
+<ul>
+  <li>Learning needs a background model, chosen in Settings → AI &amp; Routing. It also needs a few new sentences before it starts.</li>
+  <li>On battery, Clark waits. You can still choose <strong>Read now</strong>.</li>
+  <li>Adding a very large file, around 5,000 notes, keeps Clark busy for about five seconds.</li>
+  <li>This was tested with a scripted model. What a real model picks out may differ, so look through the list now and then.</li>
+</ul>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="brand" href="../"><span class="orb-mark" aria-hidden="true"></span><span class="brand__name">Clark<span>Cant</span></span></a>
+      <nav aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="https://github.com/digitopvn/clarkcant" rel="noopener">GitHub</a>
+        <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/conformance-traceability.md" rel="noopener">Status ledger</a>
+        <a href="https://github.com/digitopvn/clarkcant/blob/main/LICENSE" rel="noopener">Apache-2.0</a>
+      </nav>
+      <p class="site-footer__note">Built on open standards, so any app or AI tool can talk to the same Clark.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -52,6 +52,22 @@
           <li><a href="websocket.html">WebSocket</a></li>
           <li><a href="cli.html">CLI</a></li>
       </ul>
+      <p class="eyebrow docs-menu__title">Hướng dẫn (Beta)</p>
+      <ul>
+          <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="pointing.html">Chỉ vào và chọn theo số</a></li>
+          <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a></li>
+          <li><a href="paired-computers.html">Ghép hai máy</a></li>
+          <li><a href="memory.html">Những điều Clark nhớ</a></li>
+          <li><a href="coding-agents.html">Agent lập trình</a></li>
+          <li><a href="readme-screenshots.html">Ảnh chụp trong README</a></li>
+          <li><a href="project-commands.html">Lệnh và tệp của bạn</a></li>
+          <li><a href="browser-sign-in.html">Đăng nhập từ trình duyệt</a></li>
+          <li><a href="phone-tablet.html">Điện thoại và máy tính bảng</a></li>
+          <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
+          <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
+          <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
+      </ul>
     </nav>
 
     <main id="main" class="prose">
@@ -433,6 +449,17 @@ api.lifecycle.onDispose(unbind);</code></pre>
 <p>Ứng dụng chạy từ mã nguồn có thể gửi <code>websiteEdit</code> khi xác thực phiên <code>/voice</code>. Đặt <code>version</code> bằng 1 và gửi <code>revision</code> của cặp ảnh đang hiển thị. Khi còn một ảnh, bỏ <code>websiteReview</code> và chỉ cho phép hoàn tác. Chỉ bật tính năng sửa bằng lời khi <code>ready</code> có <code>websiteEditVersion: 1</code>. Nếu không, hãy dùng nút dưới ảnh và giữ các lệnh thoại đã được hỗ trợ.</p>
 <p>Chỉ câu đầu tiên có thể sửa danh sách này. Hãy trả lời <code>freeze-website-edit</code> trong hai giây. Kiểm tra lại phiên bản và trạng thái hiển thị trước khi thực hiện một yêu cầu <code>apply-website-edit</code> khớp trong hai giây kể từ lúc xác nhận. Gửi kết quả kèm cùng mã yêu cầu. Nếu thiếu phản hồi, kiểm tra danh sách trước khi thử lại. Xem các khung dữ liệu trong <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/open-interfaces.vi.md">hướng dẫn giao tiếp</a>. Thao tác này không cấp quyền chụp, lưu hay chia sẻ ảnh.</p>
 
+<h2 id="desktop-shot">Gửi ảnh dashboard từ ứng dụng trên máy (Beta)</h2>
+<p>Khi có người yêu cầu chụp cả trang web lẫn dashboard của một dự án, ảnh dashboard <a href="readme-screenshots.html#dashboard">chờ chính người đó chụp</a>. Trong bản chạy từ mã nguồn đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1101" rel="noopener">chụp ảnh từ mọi trình duyệt đã đăng nhập</a>, thẻ tác vụ khi đó mang <code>protectedShot</code>: <code>{ shotId, conversationId, target, reason, headless, ways, expiresAt }</code>. Trường này cho biết còn thiếu một ảnh. Nó không phải là ảnh đã chụp.</p>
+<p>Ứng dụng trên máy chụp một phần màn hình cho <code>shotId</code> đó rồi gọi <code>POST /tasks/{taskId}/desktop-shot</code> với <code>{ version: 1, conversationId, shotId, ref, remainingMs, contentBase64 }</code>. <code>ref</code> là tham chiếu nhận được khi chụp, giữ nguyên không sửa. <code>remainingMs</code> là thời gian tham chiếu đó còn hiệu lực theo đồng hồ của chính máy chụp. <code>contentBase64</code> là ảnh PNG tối đa 8 MiB. Câu trả lời là <code>200</code> kèm một <code>card</code> xem trước riêng, và gửi lại đúng ảnh đó sẽ nhận lại đúng thẻ cũ.</p>
+<ul>
+  <li><code>400 INVALID_SCHEMA</code>: nội dung gửi, hoặc kiểu chụp, không phải loại route này nhận.</li>
+  <li><code>403 CAPTURE_NOT_ALLOWED</code>: ứng dụng trên máy không cho ảnh này rời khỏi nó. <code>403 PERSON_ONLY</code>: lời gọi đến từ MCP, relay WebSocket hoặc <code>clarkcant api</code>.</li>
+  <li><code>409 SHOT_MISMATCH</code>: ảnh được chụp cho một yêu cầu khác. <code>CAPTURE_CHANGED</code>: đây không phải ảnh mà <code>ref</code> mô tả. <code>SHOT_TAKEN</code>: yêu cầu này đã có ảnh. <code>SHOT_BUSY</code>: một ảnh khác đang được kiểm tra.</li>
+  <li><code>410 SHOT_NOT_WAITING</code> hoặc <code>CAPTURE_EXPIRED</code>: đã quá muộn. Hãy yêu cầu chụp lại từ đầu, hoặc chụp lại ảnh này.</li>
+  <li><code>422 CAPTURE_REFUSED</code>: ảnh trống, trùng với ảnh khác hoặc không đọc được.</li>
+</ul>
+
 <h2 id="voice-playback">Báo khi đã phát hết âm thanh</h2>
 <p>Dịch vụ giọng nói có thể chuyển sang nghe khi loa vẫn đang phát. Trong các bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/810">bản cập nhật lệnh dừng bằng giọng nói</a>, ứng dụng có thể báo khi hàng đợi âm thanh đã hết. Ứng dụng gửi thông báo tùy chọn này qua <a href="websocket.html#other-sockets">socket <code>/voice</code> đã xác thực</a>.</p>
 <ol>
@@ -441,6 +468,23 @@ api.lifecycle.onDispose(unbind);</code></pre>
   <li>Đợi giải mã xong và phát hết âm thanh rồi gửi tổng số khung trong trường <code>through</code>. Ví dụ, sau hai khung, hãy gửi <code>{"type":"playback-drained","version":1,"through":2}</code>.</li>
 </ol>
 <p>Node chỉ chấp nhận thông báo khi phiên bản khớp và <code>through</code> bằng đúng số khung âm thanh node đã gửi trên socket đó. Thông báo này chỉ cập nhật trạng thái phát âm thanh. Nó không thể trả lời câu hỏi, chấp thuận hay từ chối yêu cầu phê duyệt hoặc hủy tác vụ.</p>
+
+<h2 id="screens">Báo cho Clark biết màn hình nào đang mở (Beta)</h2>
+<p>Trong bản chạy từ mã nguồn đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1106" rel="noopener">màn hình điện thoại và máy tính bảng</a>, mỗi trang đang mở báo nó đang làm gì và được biết về các màn hình khác của cùng người dùng. Nhờ vậy chỉ một màn hình <a href="phone-tablet.html">giữ micro</a>, và một thông báo mới chỉ hiện trên một màn hình thay vì tất cả. <code>clientId</code> là mã riêng của trang đó.</p>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th>Method</th><th>Path</th><th>Body</th><th>Ghi chú</th></tr></thead>
+  <tbody>
+    <tr><td>PUT</td><td><code>/workspace/screens/{clientId}</code></td><td><code>{ v: 1, shape, attended, conversationId, voice, notifies }</code></td><td>Màn hình này đang mở. <code>200 { v: 1, others, tells, movedTo }</code>.</td></tr>
+    <tr><td>POST</td><td><code>/workspace/screens/{clientId}/take-over</code></td><td><code>{ v: 1, shape }</code></td><td>Người dùng nói tiếp ở đây. Câu trả lời giống như trên. Màn hình đang giữ micro biết điều đó qua <code>movedTo</code> ở lần báo kế tiếp và nhả micro ra.</td></tr>
+    <tr><td>DELETE</td><td><code>/workspace/screens/{clientId}</code></td><td>–</td><td>Trang đã đóng.</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><code>shape</code> là <code>phone</code>, <code>tablet</code> hoặc <code>desktop</code>. <code>attended</code> cho biết người dùng đang ở màn hình này, <code>voice</code> cho biết micro của nó đang mở hoặc sắp mở, còn <code>notifies</code> cho biết lúc này nó hiện được thông báo bên ngoài trang của mình.</li>
+  <li><code>tells</code> chỉ đúng trên nhiều nhất một màn hình: màn hình sẽ hiện thông báo vừa tới.</li>
+  <li>Các lần báo chỉ được giữ trong bộ nhớ. Sau 15 giây không báo, màn hình không còn được coi là nơi người dùng đang ở. Sau 75 giây, nó bị quên.</li>
+</ul>
+<p>Một lần báo không bắt đầu việc nào, không duyệt gì và không cho biết người dùng đang xem chỗ nào trên canvas. Các route này nằm ngoài phạm vi API ổn định mà <code>GET /openapi.json</code> mô tả, và MCP, relay WebSocket cùng <code>clarkcant api</code> từ chối chúng với <code>403 PERSON_ONLY</code>.</p>
 
 <h2 id="cancel-work">Hủy một công việc</h2>
 <p>Gọi <code>GET /work</code> trên node đang chạy công việc. Dùng chính xác <code>workId</code> trong danh sách để thay cho <code>{id}</code> khi gọi <code>POST /work/{id}/cancel</code> trên cùng node. Cả hai đều là route nội bộ của ứng dụng trên node, nằm ngoài phạm vi API ổn định mà <code>GET /openapi.json</code> mô tả.</p>
@@ -739,6 +783,8 @@ const stop = api.jobs.subscribe(jobId, (job) =&gt; render(job));</code></pre>
 curl -s -X POST "$CLARKCANT_URL/peers/&lt;nodeId&gt;/confirm" \
   -H "Authorization: Bearer $CLARKCANT_TOKEN"</code></pre>
 </div>
+
+<p id="pairing-code"><strong>Ghép cặp bằng mã (Beta).</strong> Trong bản chạy từ mã nguồn đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1097" rel="noopener">số để so</a>, <code>POST /peers/invites</code> còn trả về <code>code</code>, một đoạn chữ để dùng ở node kia. Ở đó, <code>POST /peers/join</code> <code>{ code, endpoint? }</code> làm cả hai bước nhận lời mời và ghi lại trong một lần: <code>201 { self, peer }</code>, vẫn đang chờ. Mỗi peer trong <code>GET /peers</code> có <code>comparison</code>, con số hiện trên cả hai màn hình, hoặc <code>null</code> khi bản của node kia không hiện số. Hãy gửi <code>comparison</code> và <code>fingerprint</code> mà người dùng đã thấy tới <code>/peers/{nodeId}/confirm</code>, với <code>comparison: null</code> khi không có số nào được hiện. Bỏ trống <code>comparison</code> trong khi peer có con số thì bị từ chối với <code>400 COMPARISON_NEEDED</code>. Giá trị không còn đúng với hiện tại bị từ chối với <code>409 COMPARISON_MISMATCH</code> hoặc <code>FINGERPRINT_MISMATCH</code>. Khi thu hồi một peer, node kia cũng được báo. <a href="paired-computers.html">Hướng dẫn ghép hai máy</a> trình bày các bước này trên màn hình.</p>
 
 <h3 id="grants">Viết một grant</h3>
 <p><code>POST /grants</code> nhận một grant: <code>{ grantId, ownerPrincipalId, senderNodeId, receiverNodeId, capabilityRefs, resources, allowedDataClasses, expiresAt, budget?, maxDelegationDepth, allowedEffectCategories? }</code>. Grant ghi node này là bên gửi, chủ của node này (<code>ownerPrincipalId</code> trong <code>identity.json</code>) là chủ, và một peer đã xác nhận là bên nhận. Grant được lưu và xếp hàng gửi tới peer trong cùng một lần ghi, và từ đó peer nhận những việc node này giao cho nó theo grant đó, cho tới khi grant hết hạn hoặc bị thu hồi. Peer vẫn chỉ chạy những gì chủ của nó cho phép: nó lấy giao của grant với mức cho phép của chính nó, nên một grant có thể thu hẹp những gì chạy ở đó nhưng không bao giờ mở rộng.</p>

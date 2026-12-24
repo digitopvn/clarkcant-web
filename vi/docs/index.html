@@ -52,6 +52,22 @@
           <li><a href="websocket.html">WebSocket</a></li>
           <li><a href="cli.html">CLI</a></li>
       </ul>
+      <p class="eyebrow docs-menu__title">Hướng dẫn (Beta)</p>
+      <ul>
+          <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="pointing.html">Chỉ vào và chọn theo số</a></li>
+          <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a></li>
+          <li><a href="paired-computers.html">Ghép hai máy</a></li>
+          <li><a href="memory.html">Những điều Clark nhớ</a></li>
+          <li><a href="coding-agents.html">Agent lập trình</a></li>
+          <li><a href="readme-screenshots.html">Ảnh chụp trong README</a></li>
+          <li><a href="project-commands.html">Lệnh và tệp của bạn</a></li>
+          <li><a href="browser-sign-in.html">Đăng nhập từ trình duyệt</a></li>
+          <li><a href="phone-tablet.html">Điện thoại và máy tính bảng</a></li>
+          <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
+          <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
+          <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
+      </ul>
     </nav>
 
     <main id="main" class="prose">
@@ -74,7 +90,25 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <pre><code>{ "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": { "name": "ask_clark", "arguments": { "text": "how do I connect Cursor to you?" } } }</code></pre>
 </div>
-<p>Các trang còn lại dành cho lúc bạn cần chính xác route, frame và cờ dòng lệnh.</p>
+<p>Tài liệu cho nhà phát triển dành cho lúc bạn cần chính xác route, frame và cờ dòng lệnh.</p>
+
+<h2 id="guides">Hướng dẫn (Beta)</h2>
+<p>Các trang ngắn về những việc bạn có thể thử trong bản chạy từ mã nguồn của nhánh <code>dev</code>. Bản ổn định chưa có các tính năng này.</p>
+<ul>
+  <li><a href="canvas.html">Canvas</a>: đặt kết quả và ghi chú cạnh nhau, rồi tìm lại.</li>
+  <li><a href="pointing.html">Chỉ vào và chọn theo số</a>: nói “cái bên trái”, hoặc đánh số mọi thứ trên màn hình.</li>
+  <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a>: sửa bảng và phép tính, rồi dùng lại với dữ liệu khác.</li>
+  <li><a href="paired-computers.html">Ghép hai máy</a>: chạy việc trên máy phù hợp.</li>
+  <li><a href="memory.html">Những điều Clark nhớ</a>: xem, sửa và xoá, hoặc để Clark tự ghi nhớ.</li>
+  <li><a href="coding-agents.html">Agent lập trình</a>: giao việc cho Claude Code hoặc Codex và xem lại thay đổi.</li>
+  <li><a href="readme-screenshots.html">Ảnh chụp trong README</a>: chụp trang web của dự án rồi xem lại dưới dạng bản nháp.</li>
+  <li><a href="project-commands.html">Lệnh và tệp của bạn</a>: giữ lệnh trong thư mục dự án.</li>
+  <li><a href="browser-sign-in.html">Đăng nhập từ trình duyệt</a>: dùng Clark trên máy chủ hoặc máy không có màn hình.</li>
+  <li><a href="phone-tablet.html">Điện thoại và máy tính bảng</a>: xem việc đang chờ và nói tiếp câu chuyện từ màn hình khác.</li>
+  <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a>: phần đang chọn, tệp, ảnh chụp và một phần màn hình.</li>
+  <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a>: nói về tệp khi chat đang đóng, hoặc để Clark im lặng.</li>
+  <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a>: xóa vật thể trên ảnh phức tạp.</li>
+</ul>
 
 <h2 id="local-photo-drafts">Chỉnh ảnh PNG trước khi thiết lập (Beta)</h2>
 <p>Trong bản ứng dụng máy tính chạy từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/issues/786">màn hình chào với Orb</a>, micro mặc định tắt khi bạn mở ứng dụng lần đầu với hồ sơ mới. Thả ảnh PNG lên Orb hoặc nhấn <kbd>Enter</kbd> để mở màn hình chào. Tại đây, bạn có thể chọn <strong>Chỉnh ảnh PNG</strong>, thả tệp hoặc dán ảnh. Nếu đã đến thẻ thiết lập mô hình, hãy chọn <strong>Chỉnh PNG trên máy</strong>. Bạn có thể chỉnh độ sáng và độ tương phản mà không cần tài khoản hay quyền dùng micro.</p>
@@ -229,7 +263,10 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <h2 id="local-private-review">Xem lại ảnh riêng tư trên máy này</h2>
 <p>Bản mã nguồn có <code>tools/probe-protected-view.mjs</code> cho phép người vận hành thử riêng trên máy. Dùng tài khoản thử nghiệm và trang chỉ đọc đáng tin cậy tại <code>http://127.0.0.1</code> có số cổng cụ thể. Trang đăng nhập phải cùng nguồn và hoạt động khi tắt JavaScript. Trang đích phải dùng được khi tắt JavaScript và không chứa phần tử trong Shadow DOM do trang tạo. Lệnh nói chụp trang công khai chưa hỗ trợ đăng nhập.</p>
 <p>Trong thư mục mã nguồn đã cài các gói phụ thuộc, thay bốn đối số trong dấu ngoặc kép bên dưới. Dùng một bộ chọn CSS khớp đúng một nhãn tài khoản đang đăng nhập và một bộ chọn chỉ xuất hiện khi chưa đăng nhập. Không đưa thông tin đăng nhập hoặc liên kết bí mật vào lệnh.</p>
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Đã chép" data-failed-label="Hãy chọn và chép">Sao chép</button>
 <pre><code>node tools/probe-protected-view.mjs "SIGN_IN_URL" "READ_ONLY_URL" "ACCOUNT_SELECTOR" "SIGNED_OUT_SELECTOR" --observe --capture --vi</code></pre>
+</div>
 <p>Nhập tên tài khoản cần đối chiếu vào cửa sổ dòng lệnh. Chỉ nhập thông tin đăng nhập trong cửa sổ trình duyệt riêng. Trình điều khiển chạy trong tiến trình riêng dưới cùng tài khoản hệ điều hành và có thể nhận dữ liệu biểu mẫu. Trình điều khiển không chuyển biểu mẫu vào hội thoại. Kiểm tra tài khoản rồi gõ <code>XONG</code> ở dòng lệnh để trả quyền. Nếu không xác minh được tài khoản, quá trình chụp sẽ dừng. Kết quả đối chiếu phụ thuộc vào nội dung máy chủ cục bộ hiển thị.</p>
 <p id="protected-region">Trong bản dựng hỗ trợ <a href="https://github.com/digitopvn/clarkcant/issues/993">chọn vùng ảnh</a>, hãy chọn vùng cần giữ khi duyệt ngoại tuyến, trước khi tự che thông tin. Nếu có nút <strong>Bỏ thanh bên</strong>, chọn nút này để xem trước khung cắt đề xuất trên ảnh đã che nhãn tài khoản. Hoặc chọn <strong>Cắt ảnh</strong> để tự vẽ khung. Kiểm tra khung cắt. Chỉnh vị trí và kích thước đề xuất theo điểm ảnh, hoặc xóa cả bốn ô trước khi kéo để vẽ khung mới. Chọn <strong>Áp dụng cắt ảnh</strong>. Kiểm tra kích thước rồi che chi tiết riêng tư theo tọa độ tính từ góc trên bên trái mới. Bạn cần tự che ít nhất một vùng trước khi lưu hoặc chia sẻ. Nếu thao tác không làm ảnh thay đổi, chọn <strong>Giữ ảnh trước</strong> để kiểm tra lại kết quả gần nhất. Hoàn tác các vùng tự che rồi chọn <strong>Hoàn tác cắt ảnh</strong> để khôi phục toàn ảnh. Nhãn tài khoản vẫn được che.</p>
 <p id="account-label-mask">Ở bản dựng có tính năng che nhãn tài khoản, trình điều khiển tô đen nhãn đã xác minh và phần viền quanh nhãn trước khi bạn xem ảnh. Dùng nhãn gồm một dòng chữ đơn giản, đứng yên và hiện đầy đủ. Phông chữ riêng của trang hoặc nhãn dịch chuyển có thể khiến lần chụp bị từ chối. Hãy kiểm tra xem tên tài khoản có xuất hiện ở chỗ khác hay còn thông tin riêng tư nào trên ảnh không.</p>
@@ -297,6 +334,9 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li><code>/logout</code> đăng xuất khỏi provider mà Clark đã lưu khoá. Nếu khoá lấy từ môi trường, như <code>.env</code> hoặc shell, thẻ sẽ nói rõ và bạn gỡ nó ở đó.</li>
   <li><code>/thinking</code> chọn mức suy nghĩ cho các lượt sau, từ danh sách, hoặc gõ trực tiếp: <code>/thinking high</code>, <code>/thinking default</code>. Đây cũng là thiết lập Cài đặt → AI &amp; Định tuyến → Mức suy nghĩ.</li>
   <li><code>/background &lt;yêu cầu&gt;</code> chạy yêu cầu thành việc nền bên cạnh cuộc trò chuyện và báo kết quả trong đó.</li>
+  <li><code>/canvas</code> (Beta) mở <a href="canvas.html">canvas</a>. <code>/canvas beside</code> vẫn để chat bên cạnh, <code>/canvas add</code> đặt kết quả mới nhất lên canvas, còn <code>/canvas &lt;từ khoá&gt;</code> tìm một mục trên đó.</li>
+  <li><code>/tools</code> (Beta) mở <a href="mini-apps.html#reuse">các công cụ đã lưu</a>, <code>/tools &lt;tên&gt;</code> mở một công cụ, còn <code>/tools save</code> lưu mini-app đang mở, hoặc mini-app mới nhất, thành công cụ.</li>
+  <li><code>/tray</code> (Beta) dùng cho <a href="orb-tray.html#change">những gì đi cùng tin nhắn tiếp theo</a>: <code>/tray attach</code>, <code>/tray remove 2</code>, <code>/tray pin 1</code> hoặc <code>/tray clear</code>.</li>
 </ul>
 <p>Lệnh gõ ở giữa câu chỉ là chữ thường. Lệnh không được gửi tới model. Xem <a href="api.html#provider-sign-in">các route đăng nhập provider</a>.</p>
 

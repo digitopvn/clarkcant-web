@@ -52,6 +52,22 @@
           <li><a href="websocket.html">WebSocket</a></li>
           <li><a href="cli.html" aria-current="page">CLI</a></li>
       </ul>
+      <p class="eyebrow docs-menu__title">Hướng dẫn (Beta)</p>
+      <ul>
+          <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="pointing.html">Chỉ vào và chọn theo số</a></li>
+          <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a></li>
+          <li><a href="paired-computers.html">Ghép hai máy</a></li>
+          <li><a href="memory.html">Những điều Clark nhớ</a></li>
+          <li><a href="coding-agents.html">Agent lập trình</a></li>
+          <li><a href="readme-screenshots.html">Ảnh chụp trong README</a></li>
+          <li><a href="project-commands.html">Lệnh và tệp của bạn</a></li>
+          <li><a href="browser-sign-in.html">Đăng nhập từ trình duyệt</a></li>
+          <li><a href="phone-tablet.html">Điện thoại và máy tính bảng</a></li>
+          <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
+          <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
+          <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
+      </ul>
     </nav>
 
     <main id="main" class="prose">
@@ -269,6 +285,9 @@ clarkcant status</code></pre>
     <tr><td><code>clarkcant new [title]</code></td><td>Tạo cuộc trò chuyện.</td></tr>
     <tr><td><code>clarkcant read &lt;conversationId&gt;</code></td><td>In cuộc trò chuyện.</td></tr>
     <tr><td><code>clarkcant stop</code></td><td>Dừng khẩn cấp.</td></tr>
+    <tr><td><code>clarkcant web code [--label &lt;name&gt;] [--origin &lt;url&gt;]</code></td><td>Beta. In ra một liên kết và một mã để <a href="browser-sign-in.html">đăng nhập một trình duyệt</a>: một lần, trong 10 phút. Hãy chạy trên máy đang chạy Clark.</td></tr>
+    <tr><td><code>clarkcant web sessions</code></td><td>Beta. Liệt kê các trình duyệt đã đăng nhập và lần dùng gần nhất của từng trình duyệt.</td></tr>
+    <tr><td><code>clarkcant web revoke &lt;id&gt;|--all</code></td><td>Beta. Đăng xuất một trình duyệt, hoặc tất cả.</td></tr>
     <tr><td><code>clarkcant api &lt;METHOD&gt; &lt;path&gt; [jsonBody]</code></td><td>Gọi thô tới bất kỳ <a href="api.html#routes">route REST</a> nào, trừ các quyết định của con người (phê duyệt hành động cần kiểm soát, quyết định năng lực của package, xác nhận ý định với ứng dụng, báo cáo ứng dụng đã làm gì với một hành động agent yêu cầu, tin cậy một peer đã ghép cặp hoặc cấp quyền, cài bản cập nhật mà một thông báo nêu) hoặc việc xuất CSV của một bảng, trả về <code>403 PERSON_ONLY</code>.</td></tr>
     <tr><td><code>clarkcant mcp</code></td><td>MCP server qua stdio, nối tới <code>/mcp</code> của node (xem <a href="mcp.html#connect">MCP</a>).</td></tr>
     <tr><td><code>clarkcant discover</code></td><td>In <code>/.well-known/clarkcant.json</code>.</td></tr>

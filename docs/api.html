@@ -52,6 +52,22 @@
           <li><a href="websocket.html">WebSocket</a></li>
           <li><a href="cli.html">CLI</a></li>
       </ul>
+      <p class="eyebrow docs-menu__title">Guides (Beta)</p>
+      <ul>
+          <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="pointing.html">Point and choose by number</a></li>
+          <li><a href="mini-apps.html">Mini-apps and saved tools</a></li>
+          <li><a href="paired-computers.html">Paired computers</a></li>
+          <li><a href="memory.html">What Clark remembers</a></li>
+          <li><a href="coding-agents.html">Coding agents</a></li>
+          <li><a href="readme-screenshots.html">Screenshots in a README</a></li>
+          <li><a href="project-commands.html">Commands and your files</a></li>
+          <li><a href="browser-sign-in.html">Sign in from a browser</a></li>
+          <li><a href="phone-tablet.html">Phone and tablet</a></li>
+          <li><a href="from-your-computer.html">Bring things in from your desktop</a></li>
+          <li><a href="orb-tray.html">The Orb’s tray and quiet mode</a></li>
+          <li><a href="photo-service.html">Photo edits with a service</a></li>
+      </ul>
     </nav>
 
     <main id="main" class="prose">
@@ -433,6 +449,17 @@ api.lifecycle.onDispose(unbind);</code></pre>
 <p>A source client can offer <code>websiteEdit</code> in the authenticated <code>/voice</code> session. Set <code>version</code> to 1 and send the visible pair’s <code>revision</code>. With one screenshot left, omit <code>websiteReview</code> and offer Undo only. Enable edits only when <code>ready</code> includes <code>websiteEditVersion: 1</code>. Otherwise offer the buttons and keep supported voice commands available.</p>
 <p>Only the first utterance can target this selection. Reply to <code>freeze-website-edit</code> within two seconds. Check visibility and revision again before applying one matching <code>apply-website-edit</code> within two seconds of confirmation. Return the result with the same request ID. If the receipt is missing, inspect the selection before trying again. The <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/open-interfaces.md">interface guide</a> specifies the frames. This exchange grants no right to capture, store or share images.</p>
 
+<h2 id="desktop-shot">Send a dashboard picture from the desktop (Beta)</h2>
+<p>When someone asks for screenshots of a project’s website and also of its dashboard, the dashboard picture <a href="readme-screenshots.html#dashboard">waits for that person</a>. In source builds that include <a href="https://github.com/digitopvn/clarkcant/pull/1101" rel="noopener">screenshots from any signed-in browser</a>, the task card then carries <code>protectedShot</code>: <code>{ shotId, conversationId, target, reason, headless, ways, expiresAt }</code>. This says a picture is needed. It isn’t the picture.</p>
+<p>A desktop client captures a part of the screen for that <code>shotId</code> and calls <code>POST /tasks/{taskId}/desktop-shot</code> with <code>{ version: 1, conversationId, shotId, ref, remainingMs, contentBase64 }</code>. <code>ref</code> is the unchanged reference the capture gave. <code>remainingMs</code> is how long that reference is still valid on the desktop’s own clock. <code>contentBase64</code> is a PNG of at most 8 MiB. The answer is <code>200</code> with a separate preview <code>card</code>, and sending the same picture again returns the same card.</p>
+<ul>
+  <li><code>400 INVALID_SCHEMA</code>: the body, or the kind of capture, isn’t one this route takes.</li>
+  <li><code>403 CAPTURE_NOT_ALLOWED</code>: the desktop app doesn’t let this picture leave it. <code>403 PERSON_ONLY</code>: the call came through MCP, the WebSocket relay or <code>clarkcant api</code>.</li>
+  <li><code>409 SHOT_MISMATCH</code>: the picture was taken for another shot. <code>CAPTURE_CHANGED</code>: it isn’t the picture <code>ref</code> describes. <code>SHOT_TAKEN</code>: this shot already has a picture. <code>SHOT_BUSY</code>: another one is being checked.</li>
+  <li><code>410 SHOT_NOT_WAITING</code> or <code>CAPTURE_EXPIRED</code>: too late. Ask for the screenshots again, or take the picture again.</li>
+  <li><code>422 CAPTURE_REFUSED</code>: the picture is blank, repeats another one or can’t be read.</li>
+</ul>
+
 <h2 id="voice-playback">Report when voice playback finishes</h2>
 <p>Voice providers can switch back to listening while audio is still playing. In source builds with the <a href="https://github.com/digitopvn/clarkcant/pull/810">spoken stop update</a>, the app can report when its audio queue is empty. This optional acknowledgment uses the authenticated <a href="websocket.html#other-sockets"><code>/voice</code> app socket</a>.</p>
 <ol>
@@ -441,6 +468,23 @@ api.lifecycle.onDispose(unbind);</code></pre>
   <li>Wait for both decoding and playback to finish. Send the total frame count as <code>through</code>. For example, after two frames send <code>{"type":"playback-drained","version":1,"through":2}</code>.</li>
 </ol>
 <p>The node accepts the report only when the version matches and <code>through</code> equals the exact number of audio frames it has sent on that socket. The report only updates playback status. It cannot answer a question, grant or deny approval, or cancel a task.</p>
+
+<h2 id="screens">Tell Clark which screens are open (Beta)</h2>
+<p>In source builds that include <a href="https://github.com/digitopvn/clarkcant/pull/1106" rel="noopener">phone and tablet screens</a>, each open page reports what it is doing and hears about the person’s other screens. That is how only one screen <a href="phone-tablet.html">holds the microphone</a> and a new notice shows on one screen instead of all of them. <code>clientId</code> is the page’s own ID.</p>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th>Method</th><th>Path</th><th>Body</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>PUT</td><td><code>/workspace/screens/{clientId}</code></td><td><code>{ v: 1, shape, attended, conversationId, voice, notifies }</code></td><td>This screen is open. <code>200 { v: 1, others, tells, movedTo }</code>.</td></tr>
+    <tr><td>POST</td><td><code>/workspace/screens/{clientId}/take-over</code></td><td><code>{ v: 1, shape }</code></td><td>The person goes on talking here. Same answer. The screen that had the microphone learns it from <code>movedTo</code> on its next report and lets go of the microphone.</td></tr>
+    <tr><td>DELETE</td><td><code>/workspace/screens/{clientId}</code></td><td>–</td><td>The page was closed.</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><code>shape</code> is <code>phone</code>, <code>tablet</code> or <code>desktop</code>. <code>attended</code> says the person is at this screen, <code>voice</code> that its microphone is open or about to be, and <code>notifies</code> that it could show a notice outside its own page now.</li>
+  <li><code>tells</code> is true on at most one screen: the one that shows a notice arriving now.</li>
+  <li>Reports are kept in memory only. After 15 seconds without one, a screen no longer counts as the one the person is at. After 75 seconds it is forgotten.</li>
+</ul>
+<p>A report starts no work, approves nothing and doesn’t say where on the canvas someone is looking. These routes are outside the stable API described by <code>GET /openapi.json</code>, and MCP, the WebSocket relay and <code>clarkcant api</code> refuse them with <code>403 PERSON_ONLY</code>.</p>
 
 <h2 id="cancel-work">Cancel one item of work</h2>
 <p>Call <code>GET /work</code> on the node running the work. Use the exact <code>workId</code> from the list as <code>{id}</code> in <code>POST /work/{id}/cancel</code> on that node. Both are internal application routes on the node, outside the stable API described by <code>GET /openapi.json</code>.</p>
@@ -739,6 +783,8 @@ const stop = api.jobs.subscribe(jobId, (job) =&gt; render(job));</code></pre>
 curl -s -X POST "$CLARKCANT_URL/peers/&lt;nodeId&gt;/confirm" \
   -H "Authorization: Bearer $CLARKCANT_TOKEN"</code></pre>
 </div>
+
+<p id="pairing-code"><strong>Pair with a code (Beta).</strong> In source builds that include <a href="https://github.com/digitopvn/clarkcant/pull/1097" rel="noopener">the number to compare</a>, <code>POST /peers/invites</code> also answers <code>code</code>, one text for the other node. There, <code>POST /peers/join</code> <code>{ code, endpoint? }</code> does the claim and the record in one step: <code>201 { self, peer }</code>, still pending. Each peer in <code>GET /peers</code> has <code>comparison</code>, the number both screens show, or <code>null</code> when the other node’s build shows none. Send the <code>comparison</code> and <code>fingerprint</code> the person saw to <code>/peers/{nodeId}/confirm</code>, with <code>comparison: null</code> when no number was shown. Leaving <code>comparison</code> out while the peer has a number is refused with <code>400 COMPARISON_NEEDED</code>. A value that is no longer current is refused with <code>409 COMPARISON_MISMATCH</code> or <code>FINGERPRINT_MISMATCH</code>. Revoking a peer also tells the other node. The <a href="paired-computers.html">paired computers guide</a> shows the same steps on screen.</p>
 
 <h3 id="grants">Write a grant</h3>
 <p><code>POST /grants</code> takes one grant: <code>{ grantId, ownerPrincipalId, senderNodeId, receiverNodeId, capabilityRefs, resources, allowedDataClasses, expiresAt, budget?, maxDelegationDepth, allowedEffectCategories? }</code>. It names this node as the sender, this node's owner (<code>ownerPrincipalId</code> in <code>identity.json</code>) as the owner, and a confirmed peer as the receiver. The grant is stored and queued to the peer in one write, and from then on the peer accepts work this node hands it under that grant, until the grant expires or is withdrawn. The peer still runs only what its own owner allowed: it intersects the grant with its own allowance, so a grant can narrow what runs there but never widen it.</p>
