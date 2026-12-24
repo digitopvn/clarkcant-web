@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Put screenshots in a README · ClarkCant docs</title>
+  <meta name="description" content="Ask Clark for pictures of your project’s website, keep the good ones and review them as a README draft in a separate copy.">
+  <meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C0D11" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://clarkcant.cc/docs/readme-screenshots">
+  <link rel="alternate" hreflang="en" href="https://clarkcant.cc/docs/readme-screenshots">
+  <link rel="alternate" hreflang="vi" href="https://clarkcant.cc/vi/docs/readme-screenshots">
+  <link rel="alternate" hreflang="x-default" href="https://clarkcant.cc/docs/readme-screenshots">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Put screenshots in a README · ClarkCant docs">
+  <meta property="og:description" content="Ask Clark for pictures of your project’s website, keep the good ones and review them as a README draft in a separate copy.">
+  <meta property="og:image" content="https://clarkcant.cc/assets/img/og-image.png">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap">
+  <script>
+    // Applied before first paint so a stored theme never flashes the other one.
+    try { const t = localStorage.getItem("cc-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/orb.css">
+  <link rel="stylesheet" href="../assets/css/sections.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script type="module" src="../assets/js/docs.js"></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/" aria-label="ClarkCant, home"><span class="orb-mark" aria-hidden="true"></span><span class="brand__name">Clark<span>Cant</span></span></a>
+      <nav class="site-nav" aria-label="Site"><a href="/#story" data-section>Story</a><a href="/#simple" data-section>Simplicity</a><a href="/#widgets" data-section>Widgets</a><a href="/#voice" data-section>Voice</a><a href="/#open-source" data-section>Open source</a><a href="/docs/" aria-current="page">Docs</a><a href="/blog/">Blog</a></nav>
+      <div class="site-header__actions"><a class="lang-switch" href="../vi/docs/readme-screenshots.html" hreflang="vi" lang="vi" aria-label="Đọc bằng tiếng Việt" title="Tiếng Việt">VI</a><button class="icon-button" type="button" data-theme-toggle aria-label="Theme: system"><svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg><svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><a class="button button--quiet button--small" href="https://github.com/digitopvn/clarkcant" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="gh"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a></div>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <nav class="docs-menu" aria-label="Docs pages">
+      <p class="eyebrow docs-menu__title">Developer docs</p>
+      <ul>
+          <li><a href="./">Overview</a></li>
+          <li><a href="api.html">REST &amp; SSE</a></li>
+          <li><a href="mcp.html">MCP</a></li>
+          <li><a href="websocket.html">WebSocket</a></li>
+          <li><a href="cli.html">CLI</a></li>
+      </ul>
+      <p class="eyebrow docs-menu__title">Guides (Beta)</p>
+      <ul>
+          <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="pointing.html">Point and choose by number</a></li>
+          <li><a href="mini-apps.html">Mini-apps and saved tools</a></li>
+          <li><a href="paired-computers.html">Paired computers</a></li>
+          <li><a href="memory.html">What Clark remembers</a></li>
+          <li><a href="coding-agents.html">Coding agents</a></li>
+          <li><a href="readme-screenshots.html" aria-current="page">Screenshots in a README</a></li>
+          <li><a href="project-commands.html">Commands and your files</a></li>
+          <li><a href="browser-sign-in.html">Sign in from a browser</a></li>
+          <li><a href="phone-tablet.html">Phone and tablet</a></li>
+          <li><a href="from-your-computer.html">Bring things in from your desktop</a></li>
+          <li><a href="orb-tray.html">The Orb’s tray and quiet mode</a></li>
+          <li><a href="photo-service.html">Photo edits with a service</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" class="prose">
+<p class="eyebrow">Guide (Beta)</p>
+<h1>Put screenshots in a README</h1>
+<p class="lede">Ask Clark for pictures of your project’s website, keep the good ones and have them added to the README. You get a draft in a separate copy to look at first.</p>
+<p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1101" rel="noopener">screenshots from any signed-in browser</a>. It isn’t in a stable release yet, and details can still change.</p>
+
+<h2 id="before">Before you start</h2>
+<p>You can ask from the desktop app or from any <a href="browser-sign-in.html">browser you signed in with</a>. The computer that runs Clark needs:</p>
+<ul>
+  <li>the project as a Git folder Clark may read, with its <code>README.md</code> committed and no uncommitted edits in it;</li>
+  <li>a public GitHub repository for it, with an <code>https</code> homepage filled in;</li>
+  <li>the GitHub command line tool, <code>gh</code>, signed in to your GitHub account;</li>
+  <li>Chromium, the browser Clark takes the pictures with.</li>
+</ul>
+
+<h2 id="take">Take the pictures</h2>
+<ol>
+  <li>Say or type “Take some screenshots of the Atlas website.” Use your project’s exact name.</li>
+  <li>If Clark asks, check the addresses it will open and confirm.</li>
+  <li>Choose <strong>Preview screenshot</strong> or <strong>Preview 2 screenshots</strong> and look at each one.</li>
+  <li>Use <strong>Swap order</strong>, <strong>Omit</strong> or <strong>Retake</strong> until you like them. <strong>Undo</strong> takes back the last change.</li>
+  <li>Choose <strong>Attach both screenshots</strong> or <strong>Attach to next message</strong>.</li>
+</ol>
+<p>Previews last ten minutes at most. After that, ask for new ones. The overview has <a href="./#homepage-preview">the details of capturing and retaking</a>.</p>
+
+<h2 id="add">Add them to the README</h2>
+<ol>
+  <li>With the pictures attached, say or type “Add these screenshots to the Atlas README.”</li>
+  <li>Choose <strong>Review README changes</strong> to read what changed.</li>
+  <li>Choose <strong>Preview README images</strong> to see them at the width of a phone and of a computer.</li>
+  <li>Open <strong>README draft location</strong> to find the folder and the branch, and bring the change in yourself.</li>
+</ol>
+<p>Your own README isn’t touched. Nothing is committed and nothing is pushed. To drop the draft’s changes, choose <strong>Undo edit in the separate checkout</strong>. You can attach one to eight PNG pictures, 8 MiB together.</p>
+<p>If the work stopped half way, ask again. Clark recognizes the pictures the README already shows and adds only the missing ones. Your other edits stay.</p>
+
+<h2 id="dashboard">A page behind your own sign-in</h2>
+<p>Ask for both at once: “Take screenshots of the Atlas website and Atlas dashboard.” The website part finishes. The dashboard picture waits for you, because Clark never asks for your password. There are two ways to go on:</p>
+<ul>
+  <li><strong>From your screen.</strong> Open the same conversation in the desktop app, sign in to the dashboard yourself, then choose <strong>Capture the dashboard from my screen</strong> and drag a frame. First turn on <strong>Take a picture of an area</strong>, <strong>Keep a copy</strong> and <strong>Put it in messages</strong> under <a href="from-your-computer.html#permissions">From your computer</a>.</li>
+  <li><strong>In a terminal.</strong> Use <a href="./#dashboard-review">the masked dashboard review</a> on the computer that runs Clark.</li>
+</ul>
+<p>A picture from your screen is exactly what you framed. Clark covers nothing for you, so look for names, email addresses and numbers before you attach it. It expires together with the website pictures.</p>
+
+<h2 id="other-computer">When the README is on another computer</h2>
+<p><a href="paired-computers.html">Pair the two computers</a> first. Attach the pictures you want to keep, then ask Clark to add them to the README there. Clark shows which files would go to the other computer before anything is sent.</p>
+<p>What comes back is <strong>a draft that is not applied</strong>. It sits in a separate copy on the other computer, and the README there stays as it is. Both computers name the branch to look at. This draft has no preview at two widths and no one-step undo. If the project folder there isn’t in Git, nothing is changed and Clark says so.</p>
+<p>If the answer from the other computer gets lost, Clark doesn’t start the work again until it knows how the first run ended.</p>
+
+<h2 id="limits">Good to know</h2>
+<ul>
+  <li>The tests used a stand-in website, and two copies of Clark on one computer. A real dashboard account, a real desktop screen and a spoken request haven’t been tried.</li>
+  <li>If a sentence isn’t understood, type it with the project’s exact name.</li>
+</ul>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="brand" href="../"><span class="orb-mark" aria-hidden="true"></span><span class="brand__name">Clark<span>Cant</span></span></a>
+      <nav aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="https://github.com/digitopvn/clarkcant" rel="noopener">GitHub</a>
+        <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/conformance-traceability.md" rel="noopener">Status ledger</a>
+        <a href="https://github.com/digitopvn/clarkcant/blob/main/LICENSE" rel="noopener">Apache-2.0</a>
+      </nav>
+      <p class="site-footer__note">Built on open standards, so any app or AI tool can talk to the same Clark.</p>
+    </div>
+  </footer>
+</body>
+</html>

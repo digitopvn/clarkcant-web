@@ -55,13 +55,17 @@
       <p class="eyebrow docs-menu__title">Hướng dẫn (Beta)</p>
       <ul>
           <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="pointing.html">Chỉ vào và chọn theo số</a></li>
           <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a></li>
           <li><a href="paired-computers.html">Ghép hai máy</a></li>
           <li><a href="memory.html">Những điều Clark nhớ</a></li>
           <li><a href="coding-agents.html">Agent lập trình</a></li>
+          <li><a href="readme-screenshots.html">Ảnh chụp trong README</a></li>
           <li><a href="project-commands.html">Lệnh và tệp của bạn</a></li>
           <li><a href="browser-sign-in.html">Đăng nhập từ trình duyệt</a></li>
+          <li><a href="phone-tablet.html">Điện thoại và máy tính bảng</a></li>
           <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
+          <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
           <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
       </ul>
     </nav>
@@ -92,13 +96,17 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p>Các trang ngắn về những việc bạn có thể thử trong bản chạy từ mã nguồn của nhánh <code>dev</code>. Bản ổn định chưa có các tính năng này.</p>
 <ul>
   <li><a href="canvas.html">Canvas</a>: đặt kết quả và ghi chú cạnh nhau, rồi tìm lại.</li>
+  <li><a href="pointing.html">Chỉ vào và chọn theo số</a>: nói “cái bên trái”, hoặc đánh số mọi thứ trên màn hình.</li>
   <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a>: sửa bảng và phép tính, rồi dùng lại với dữ liệu khác.</li>
   <li><a href="paired-computers.html">Ghép hai máy</a>: chạy việc trên máy phù hợp.</li>
   <li><a href="memory.html">Những điều Clark nhớ</a>: xem, sửa và xoá, hoặc để Clark tự ghi nhớ.</li>
   <li><a href="coding-agents.html">Agent lập trình</a>: giao việc cho Claude Code hoặc Codex và xem lại thay đổi.</li>
+  <li><a href="readme-screenshots.html">Ảnh chụp trong README</a>: chụp trang web của dự án rồi xem lại dưới dạng bản nháp.</li>
   <li><a href="project-commands.html">Lệnh và tệp của bạn</a>: giữ lệnh trong thư mục dự án.</li>
   <li><a href="browser-sign-in.html">Đăng nhập từ trình duyệt</a>: dùng Clark trên máy chủ hoặc máy không có màn hình.</li>
+  <li><a href="phone-tablet.html">Điện thoại và máy tính bảng</a>: xem việc đang chờ và nói tiếp câu chuyện từ màn hình khác.</li>
   <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a>: phần đang chọn, tệp, ảnh chụp và một phần màn hình.</li>
+  <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a>: nói về tệp khi chat đang đóng, hoặc để Clark im lặng.</li>
   <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a>: xóa vật thể trên ảnh phức tạp.</li>
 </ul>
 
@@ -324,7 +332,8 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li><code>/thinking</code> chọn mức suy nghĩ cho các lượt sau, từ danh sách, hoặc gõ trực tiếp: <code>/thinking high</code>, <code>/thinking default</code>. Đây cũng là thiết lập Cài đặt → AI &amp; Định tuyến → Mức suy nghĩ.</li>
   <li><code>/background &lt;yêu cầu&gt;</code> chạy yêu cầu thành việc nền bên cạnh cuộc trò chuyện và báo kết quả trong đó.</li>
   <li><code>/canvas</code> (Beta) mở <a href="canvas.html">canvas</a>. <code>/canvas beside</code> vẫn để chat bên cạnh, <code>/canvas add</code> đặt kết quả mới nhất lên canvas, còn <code>/canvas &lt;từ khoá&gt;</code> tìm một mục trên đó.</li>
-  <li><code>/tools</code> (Beta) mở <a href="mini-apps.html#reuse">các công cụ đã lưu</a>, <code>/tools &lt;tên&gt;</code> mở một công cụ, còn <code>/tools save</code> lưu mini-app mới nhất thành công cụ.</li>
+  <li><code>/tools</code> (Beta) mở <a href="mini-apps.html#reuse">các công cụ đã lưu</a>, <code>/tools &lt;tên&gt;</code> mở một công cụ, còn <code>/tools save</code> lưu mini-app đang mở, hoặc mini-app mới nhất, thành công cụ.</li>
+  <li><code>/tray</code> (Beta) dùng cho <a href="orb-tray.html#change">những gì đi cùng tin nhắn tiếp theo</a>: <code>/tray attach</code>, <code>/tray remove 2</code>, <code>/tray pin 1</code> hoặc <code>/tray clear</code>.</li>
 </ul>
 <p>Lệnh gõ ở giữa câu chỉ là chữ thường. Lệnh không được gửi tới model. Xem <a href="api.html#provider-sign-in">các route đăng nhập provider</a>.</p>
 
