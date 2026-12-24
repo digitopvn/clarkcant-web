@@ -55,13 +55,17 @@
       <p class="eyebrow docs-menu__title">Hướng dẫn (Beta)</p>
       <ul>
           <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="pointing.html">Chỉ vào và chọn theo số</a></li>
           <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a></li>
           <li><a href="paired-computers.html">Ghép hai máy</a></li>
           <li><a href="memory.html">Những điều Clark nhớ</a></li>
           <li><a href="coding-agents.html" aria-current="page">Agent lập trình</a></li>
+          <li><a href="readme-screenshots.html">Ảnh chụp trong README</a></li>
           <li><a href="project-commands.html">Lệnh và tệp của bạn</a></li>
           <li><a href="browser-sign-in.html">Đăng nhập từ trình duyệt</a></li>
+          <li><a href="phone-tablet.html">Điện thoại và máy tính bảng</a></li>
           <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
+          <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
           <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
       </ul>
     </nav>
@@ -70,7 +74,7 @@
 <p class="eyebrow">Hướng dẫn (Beta)</p>
 <h1>Giao việc cho Claude Code hoặc Codex</h1>
 <p class="lede">Nhờ Clark giao việc lập trình cho một agent bạn đã cài. Agent làm trong một bản sao riêng của dự án, còn bạn quyết định đưa gì về.</p>
-<p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1069" rel="noopener">agent lập trình</a> và <a href="https://github.com/digitopvn/clarkcant/pull/1083" rel="noopener">agent được giữ trong bản sao</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
+<p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1069" rel="noopener">agent lập trình</a>, <a href="https://github.com/digitopvn/clarkcant/pull/1083" rel="noopener">agent được giữ trong bản sao</a> và <a href="https://github.com/digitopvn/clarkcant/pull/1099" rel="noopener">bắt đầu từ nhánh bạn gọi tên</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
 
 <h2 id="start">Giao một việc</h2>
 <ol>
@@ -78,7 +82,20 @@
   <li>Mở Cài đặt → Kiểm soát, tìm phần <strong>Agent lập trình trên máy này</strong>. Agent phải hiện <strong>Sẵn sàng</strong>.</li>
   <li>Gọi tên agent và dự án trong tin nhắn: “Nhờ Codex sửa test ngày tháng đang lỗi trong Atlas.”</li>
 </ol>
-<p>Dự án phải là một kho Git mà Clark được phép làm việc. Agent bắt đầu từ commit hiện tại, trong bản sao riêng của nó. Thư mục dự án của bạn không bị đụng tới, và không có gì được tự push.</p>
+<p>Dự án phải là một kho Git mà Clark được phép làm việc. Agent làm trong bản sao riêng của nó. Thư mục dự án của bạn không bị đụng tới, và không có gì được tự push. Thay đổi bạn chưa commit không có trong bản sao đó.</p>
+
+<h2 id="target">Nói rõ làm ở chỗ nào</h2>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th>Bạn có thể gọi tên</th><th>Ví dụ</th><th>Clark sẽ</th></tr></thead>
+  <tbody>
+    <tr><td>Một nhánh</td><td>“Nhờ Codex sửa test ngày tháng trong Atlas trên nhánh dev”</td><td>Bắt đầu từ nhánh đó. Nếu bạn không nói nhánh nào, bắt đầu từ nhánh đang mở</td></tr>
+    <tr><td>Một tên trong mã</td><td>“Giao Claude sửa get user ID trong Atlas trên nhánh dev”</td><td>Tìm xem tên đó thực sự được viết thế nào</td></tr>
+    <tr><td>Tệp, đoạn văn bản và ảnh</td><td>Đính kèm, hoặc chỉ vào một tệp hay ảnh trên <a href="canvas.html">canvas</a></td><td>Đưa cho agent tối đa tám mục</td></tr>
+  </tbody>
+</table></div>
+<p>Bạn sửa lời được: với “main, à không, nhánh dev”, agent bắt đầu trên <code>dev</code>. Nếu nhánh không có, hoặc bạn gọi tên hai nhánh mà Clark không rõ bạn muốn nhánh nào, thì chưa có gì bắt đầu và Clark nói lý do.</p>
+<p>Nếu một tên có nhiều cách viết, như <code>getUserId</code> và <code>getUserID</code>, Clark cho xem các tệp dùng từng cách và nhờ bạn chọn theo số. Chưa có gì bắt đầu trước khi bạn trả lời. Nếu trong lúc đó nhánh có commit mới, hãy nói lại yêu cầu.</p>
+<p>Clark kiểm tra từng tệp khi bạn yêu cầu và thêm một lần ngay trước khi agent bắt đầu. Nếu có tệp đã hết hạn, đã đổi, nằm trên máy khác hoặc trông như chứa mật khẩu hay khoá, chưa có gì bắt đầu và Clark nói đó là tệp nào. Ghi chú và mini-app thì không giao được.</p>
 
 <h2 id="freedom">Chọn mức tự do</h2>
 <p>Cũng ở đó, chọn <strong>Agent được phép làm gì</strong>. Chỉ bạn đổi được, và chỉ ở đó. Lựa chọn áp dụng cho việc tiếp theo.</p>
@@ -93,7 +110,7 @@
 <p><strong>Tự do trong bản sao của nó</strong> không dùng được trên Windows, hoặc trên máy Linux không giữ được chương trình trong một thư mục. Khi đó agent không khởi động, và Cài đặt cho biết lý do. Ở mức <strong>Có giới hạn</strong>, hãy xem dòng chữ dưới từng agent: trên một số máy, nó vẫn đọc được các tệp khác của bạn.</p>
 
 <h2 id="stop">Dừng, hoặc làm tiếp sau</h2>
-<p>Dừng việc này như dừng mọi việc khác trong Clark. “Đã yêu cầu dừng” nghĩa là Clark đã gửi yêu cầu. “Đã dừng” nghĩa là agent và các lệnh nó chạy đã kết thúc.</p>
+<p>Dừng việc này như dừng mọi việc khác trong Clark. “Đã yêu cầu dừng” nghĩa là Clark đã gửi yêu cầu. “Đã dừng” nghĩa là agent và các lệnh nó chạy đã kết thúc. Khi có hai agent đang chạy mà bạn chỉ nói “dừng”, Clark hỏi dừng agent nào. Hãy trả lời bằng số hoặc tên của nó, agent còn lại vẫn làm tiếp.</p>
 <p>Nếu Clark khởi động lại giữa chừng, Clark không tự chạy lại agent. Kết quả được ghi là chưa rõ và bạn chọn: tiếp tục phiên cũ, hoặc bắt đầu phiên mới từ các tệp nó để lại.</p>
 
 <h2 id="review">Xem đúng phần thay đổi</h2>
@@ -105,12 +122,12 @@
 <p>Mỗi lần xem lại gắn với đúng một thay đổi, tối đa 128 KiB. Nếu sau đó tệp đổi, nhận xét được ghi là dành cho bản trước. Việc xem lại không bao giờ sửa dự án của bạn: bạn tự đưa phần đã làm vào.</p>
 
 <h2 id="copies">Dọn các bản sao</h2>
-<p>Bản sao ở lại cho tới khi bạn xoá. <strong>Bản sao agent đã làm việc</strong>, trong Cài đặt → Kiểm soát, liệt kê từng bản kèm dung lượng và phần việc chỉ có ở đó. Chọn <strong>Mở thư mục</strong> hoặc <strong>Xoá</strong>.</p>
-<p>Nếu bản sao có việc không nằm ở nơi nào khác, Clark hỏi trước: <strong>Giữ lại</strong> hay <strong>Xoá bản sao</strong>. Xoá rồi thì không hoàn tác được. Bản sao đang dùng thì chưa xoá được, còn các commit vẫn ở trên nhánh của chúng.</p>
+<p>Bản sao ở lại cho tới khi bạn xoá, cùng với các gói agent đã tải về cho nó. <strong>Bản sao agent đã làm việc</strong>, trong Cài đặt → Kiểm soát, liệt kê từng bản kèm dung lượng và phần việc chỉ có ở đó. Chọn <strong>Mở thư mục</strong> hoặc <strong>Xoá</strong>.</p>
+<p>Nếu bản sao có việc không nằm ở nơi nào khác, Clark hỏi trước: <strong>Giữ lại</strong> hay <strong>Xoá bản sao</strong>. Clark cũng nêu tên các tệp Git bỏ qua mà chỉ có ở đó. Xoá rồi thì không hoàn tác được. Bản sao đang dùng thì chưa xoá được, còn các commit vẫn ở trên nhánh của chúng.</p>
 
 <h2 id="limits">Nên biết</h2>
 <ul>
-  <li>Tính năng này được thử với bản giả lập của hai agent. Các bài thử chưa chạy việc nào bằng Claude Code hoặc Codex đã đăng nhập, và chưa bao gồm Windows.</li>
+  <li>Tính năng này được thử với bản giả lập của hai agent và lời nói đã chép thành chữ. Các bài thử chưa chạy việc nào bằng Claude Code hoặc Codex đã đăng nhập, và chưa bao gồm Windows.</li>
   <li>Agent dùng tài khoản của chính nó, nên mức dùng được tính ở đó.</li>
 </ul>
     </main>

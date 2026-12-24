@@ -55,13 +55,17 @@
       <p class="eyebrow docs-menu__title">Hướng dẫn (Beta)</p>
       <ul>
           <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="pointing.html">Chỉ vào và chọn theo số</a></li>
           <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a></li>
           <li><a href="paired-computers.html">Ghép hai máy</a></li>
           <li><a href="memory.html" aria-current="page">Những điều Clark nhớ</a></li>
           <li><a href="coding-agents.html">Agent lập trình</a></li>
+          <li><a href="readme-screenshots.html">Ảnh chụp trong README</a></li>
           <li><a href="project-commands.html">Lệnh và tệp của bạn</a></li>
           <li><a href="browser-sign-in.html">Đăng nhập từ trình duyệt</a></li>
+          <li><a href="phone-tablet.html">Điện thoại và máy tính bảng</a></li>
           <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
+          <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
           <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
       </ul>
     </nav>
@@ -70,7 +74,7 @@
 <p class="eyebrow">Hướng dẫn (Beta)</p>
 <h1>Những điều Clark nhớ</h1>
 <p class="lede">Xem mọi điều Clark ghi nhớ về bạn và dự án của bạn, biết điều đó đến từ đâu, rồi sửa hoặc xoá. Clark chỉ tự ghi nhớ khi bạn bật.</p>
-<p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1087" rel="noopener">phần cài đặt bộ nhớ</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
+<p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1087" rel="noopener">phần cài đặt bộ nhớ</a> và <a href="https://github.com/digitopvn/clarkcant/pull/1097" rel="noopener">việc bắt đầu lại sau khi xoá một điều</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
 
 <h2 id="see">Xem và sửa</h2>
 <p>Mở Cài đặt → Bộ nhớ. <strong>Những điều Clark nhớ</strong> liệt kê từng điều kèm nguồn, ví dụ cuộc trò chuyện mà bạn đã nói điều đó.</p>
@@ -79,6 +83,7 @@
   <li><strong>Dùng ở đâu</strong> đặt một điều áp dụng ở mọi nơi, cho một dự án hay cho một cuộc trò chuyện.</li>
   <li>Sau khi đổi, <strong>Hoàn tác</strong> đưa lại như cũ. Câu chữ trước đây vẫn nằm dưới điều đó, chọn <strong>Dùng lại</strong> để lấy lại.</li>
   <li>Xoá một điều là xoá mọi phiên bản của nó. Clark không giữ lại lời nào, chỉ một dấu để không tự nhớ lại điều đó.</li>
+  <li>Khi bạn xoá hoặc sửa lời một điều, Clark cũng kết thúc các phiên AI đã được đưa điều đó và xoá tệp của chúng. Cuộc trò chuyện vẫn tiếp tục, và các tin nhắn trong đó giữ nguyên.</li>
 </ul>
 
 <h2 id="learning">Để Clark tự ghi nhớ</h2>
@@ -90,7 +95,7 @@
 </ol>
 <p>Khi đó Clark đọc các câu của chính bạn, kể cả trong những cuộc trò chuyện trước, lúc máy rảnh và đang cắm sạc. <strong>Các câu đó được gửi tới mô hình AI bạn chọn cho việc chạy nền</strong>, và mô hình đó có thể tốn phí. Trang web, tệp và lời của người khác không thêm được điều nào.</p>
 <p><strong>Những gì không giữ</strong> cho biết Clark đã bỏ qua điều gì và vì sao. Clark bỏ qua mật khẩu, khoá, địa chỉ email, số điện thoại, thư mục riêng và mọi điều nói về việc Clark được phép làm gì.</p>
-<p>Chọn <strong>Tạm dừng</strong> hoặc <strong>Tắt</strong> để ngừng tự ghi nhớ. Những điều đã có vẫn còn. Muốn bỏ kết quả của cả một lần đọc, dùng <strong>Quay lại như trước</strong>. Điều bạn đã xoá vẫn mất hẳn, và điều bạn tự viết sau đó vẫn còn.</p>
+<p>Chọn <strong>Tạm dừng</strong> hoặc <strong>Tắt</strong> để ngừng tự ghi nhớ. Những điều đã có vẫn còn. Những gì bạn nói trong lúc <strong>Tạm dừng</strong> sẽ không bao giờ được đọc lại, kể cả sau khi bạn bật lại. Muốn bỏ kết quả của cả một lần đọc, dùng <strong>Quay lại như trước</strong>. Điều bạn đã xoá vẫn mất hẳn, và điều bạn tự viết sau đó vẫn còn.</p>
 
 <h2 id="names">Dạy Clark một tên dự án hay nghe nhầm</h2>
 <p>Khi Clark nghe sai tên dự án, hãy sửa lại: “Ý tôi là Atlas.” Clark dùng tên đã sửa trong cuộc trò chuyện này và hỏi có giữ lại không. Sau đó bạn nói một trong các câu sau:</p>

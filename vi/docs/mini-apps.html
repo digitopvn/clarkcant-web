@@ -55,13 +55,17 @@
       <p class="eyebrow docs-menu__title">Hướng dẫn (Beta)</p>
       <ul>
           <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="pointing.html">Chỉ vào và chọn theo số</a></li>
           <li><a href="mini-apps.html" aria-current="page">Mini-app và công cụ đã lưu</a></li>
           <li><a href="paired-computers.html">Ghép hai máy</a></li>
           <li><a href="memory.html">Những điều Clark nhớ</a></li>
           <li><a href="coding-agents.html">Agent lập trình</a></li>
+          <li><a href="readme-screenshots.html">Ảnh chụp trong README</a></li>
           <li><a href="project-commands.html">Lệnh và tệp của bạn</a></li>
           <li><a href="browser-sign-in.html">Đăng nhập từ trình duyệt</a></li>
+          <li><a href="phone-tablet.html">Điện thoại và máy tính bảng</a></li>
           <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
+          <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
           <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
       </ul>
     </nav>
@@ -70,13 +74,17 @@
 <p class="eyebrow">Hướng dẫn (Beta)</p>
 <h1>Sửa mini-app và lưu thành công cụ</h1>
 <p class="lede">Khi Clark trả lời bằng một bảng, một kế hoạch hay một phép tính, bạn sửa được ngay tại đó. Sau đó hãy lưu thành công cụ để dùng cho bộ dữ liệu tiếp theo.</p>
-<p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1084" rel="noopener">bảng sửa được</a> và <a href="https://github.com/digitopvn/clarkcant/pull/1085" rel="noopener">công cụ đã lưu</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
+<p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1084" rel="noopener">bảng sửa được</a>, <a href="https://github.com/digitopvn/clarkcant/pull/1085" rel="noopener">công cụ đã lưu</a> và <a href="https://github.com/digitopvn/clarkcant/pull/1098" rel="noopener">đơn vị và ngày trong bảng</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
 
 <h2 id="edit">Sửa một giá trị</h2>
 <p>Gõ giá trị mới vào bảng, hoặc nói cho Clark biết cần đổi gì. Tổng, biểu đồ và phép tính dùng giá trị đó sẽ đổi theo. Trong <strong>Dải thời gian</strong>, hãy kéo một mục, hoặc dùng <kbd>←</kbd> <kbd>→</kbd> để dời, <kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd> để đổi độ dài và <kbd>Esc</kbd> để bỏ.</p>
-<p>Giá trị có ghi “Clark giả định” là do Clark tự đoán, không phải bạn cho. Hãy kiểm tra và sửa lại nếu sai.</p>
+<p>Giá trị có ghi <strong>Clark giả định</strong> là giá trị bạn không viết ra, không có trong tệp văn bản, CSV hay PDF bạn gửi, và cũng không tự gõ vào. Chọn <strong>Đúng rồi</strong> nếu nó đúng, hoặc sửa lại. Số mà Clark đọc từ ảnh hay bản ghi âm cũng được ghi như vậy. Mở <strong>Quy tắc và nguồn dữ liệu</strong> để xem tất cả.</p>
 <p><strong>Hoàn tác</strong> và <strong>Làm lại</strong> đi từng bước qua 50 thay đổi gần nhất. Khởi động lại rồi vẫn dùng được.</p>
 <p>Cuộc trò chuyện cũng giữ mini-app như lúc đầu. Nếu bạn đang xem bản đó, chọn <strong>Mở bản hiện tại</strong> để sửa.</p>
+
+<h2 id="units-dates">Đơn vị và ngày</h2>
+<p>Một cột có thể có đơn vị hoặc loại tiền. Clark từ chối phép tính cộng, trừ hay so sánh hai đơn vị khác nhau, và nêu tên cả hai. Muốn quy đổi, hãy nhân với một tỷ lệ bạn tin, đặt ở một cột hoặc một số riêng.</p>
+<p>Một cột cũng có thể chứa ngày. Bạn viết theo cách của mình, như “3 tháng 4, 2026” hoặc “3/4/2026”. Khi Clark dùng tiếng Việt, “3/4/2026” luôn là ngày 3 tháng 4. Khi Clark dùng tiếng Anh, cách viết đó có thể là hai ngày, nên Clark hỏi bạn muốn nói ngày nào. Ngày được xếp theo thứ tự thời gian, và một điều kiện có thể là <strong>từ ngày này trở đi</strong> hoặc <strong>đến hết ngày này</strong>. Phép tính duy nhất với ngày là số ngày giữa hai ngày.</p>
 
 <h2 id="many">Đổi nhiều dòng, hoặc đổi cách hiện</h2>
 <ol>
@@ -87,8 +95,8 @@
 <p>Một thay đổi lớn mà bạn nhờ Clark làm cũng có thể chờ như vậy, dưới dòng <strong>Thay đổi đang chờ bạn duyệt</strong>. Để chuyển một phần giữa dạng bảng, cột, bản đồ hay thư viện ảnh, mở <strong>Cách hiện từng phần</strong>.</p>
 
 <h2 id="save">Lưu thành công cụ</h2>
-<p>Chọn <strong>Lưu thành công cụ</strong> dưới mini-app, nói “Lưu cái này thành công cụ” hoặc gõ <code>/tools save</code>. Một biểu mẫu cho thấy công cụ sẽ giữ gì. Chưa có gì được lưu cho tới khi bạn chọn <strong>Lưu</strong>.</p>
-<p>Công cụ giữ cách trình bày và các cột nó cần. Nó không giữ dòng dữ liệu nào, trừ khi bạn chọn vài dòng làm mẫu. Nếu chữ trên công cụ lặp lại điều gì trong dữ liệu, Clark hỏi bạn sửa hay giữ.</p>
+<p>Chọn <strong>Lưu thành công cụ</strong> dưới mini-app, nói “Lưu cái này thành công cụ” hoặc gõ <code>/tools save</code>. “Cái này” là mini-app bạn đang mở hoặc đang chọn, nếu không có thì là mini-app mới nhất. Một biểu mẫu cho thấy công cụ sẽ giữ gì. Chưa có gì được lưu cho tới khi bạn chọn <strong>Lưu</strong>.</p>
+<p>Công cụ giữ cách trình bày và các cột nó cần. Nó không giữ dòng dữ liệu nào, trừ khi bạn chọn vài dòng làm mẫu. Nếu chữ trên công cụ lặp lại điều gì trong dữ liệu, Clark hỏi bạn sửa hay giữ. Clark cũng liệt kê tên cột nói nhiều hơn tiêu đề bạn thấy, ví dụ tên một khách hàng.</p>
 
 <h2 id="reuse">Mở với dữ liệu khác</h2>
 <ol>

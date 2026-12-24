@@ -55,13 +55,17 @@
       <p class="eyebrow docs-menu__title">Guides (Beta)</p>
       <ul>
           <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="pointing.html">Point and choose by number</a></li>
           <li><a href="mini-apps.html">Mini-apps and saved tools</a></li>
           <li><a href="paired-computers.html">Paired computers</a></li>
           <li><a href="memory.html" aria-current="page">What Clark remembers</a></li>
           <li><a href="coding-agents.html">Coding agents</a></li>
+          <li><a href="readme-screenshots.html">Screenshots in a README</a></li>
           <li><a href="project-commands.html">Commands and your files</a></li>
           <li><a href="browser-sign-in.html">Sign in from a browser</a></li>
+          <li><a href="phone-tablet.html">Phone and tablet</a></li>
           <li><a href="from-your-computer.html">Bring things in from your desktop</a></li>
+          <li><a href="orb-tray.html">The Orb’s tray and quiet mode</a></li>
           <li><a href="photo-service.html">Photo edits with a service</a></li>
       </ul>
     </nav>
@@ -70,7 +74,7 @@
 <p class="eyebrow">Guide (Beta)</p>
 <h1>What Clark remembers</h1>
 <p class="lede">See every note Clark keeps about you and your projects, where it came from, and change or delete it. Clark learns by itself only if you turn that on.</p>
-<p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1087" rel="noopener">the memory settings</a>. It isn’t in a stable release yet, and details can still change.</p>
+<p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1087" rel="noopener">the memory settings</a> and <a href="https://github.com/digitopvn/clarkcant/pull/1097" rel="noopener">a fresh start after a note is removed</a>. It isn’t in a stable release yet, and details can still change.</p>
 
 <h2 id="see">See and change it</h2>
 <p>Open Settings → Memory. <strong>What Clark remembers</strong> lists each note with its source, such as the conversation you said it in.</p>
@@ -79,6 +83,7 @@
   <li><strong>Where it counts</strong> sets whether a note applies everywhere, to one project or to one conversation.</li>
   <li>After a change, <strong>Undo</strong> puts it back. Older wording stays under the note, where <strong>Use again</strong> brings it back.</li>
   <li>Deleting a note removes every version of it. Clark keeps none of the words, only a mark so that it doesn’t learn the same thing again.</li>
+  <li>When you delete or reword a note, Clark also ends the AI sessions that were given it and deletes their files. The conversation goes on, and the messages in it stay as they are.</li>
 </ul>
 
 <h2 id="learning">Let Clark remember by itself</h2>
@@ -90,7 +95,7 @@
 </ol>
 <p>Clark then reads your own sentences, earlier conversations included, while the computer is idle and plugged in. <strong>Those sentences go to the AI model you chose for background work</strong>, and that model may cost money. Web pages, files and other people’s text can’t add a note.</p>
 <p><strong>What was not kept</strong> lists what Clark left out and why. It leaves out passwords, keys, email addresses, phone numbers, private folders and anything about what Clark is allowed to do.</p>
-<p>Choose <strong>Paused</strong> or <strong>Off</strong> to stop learning. The notes you have stay. To take back a whole reading, use <strong>Go back to how it was</strong>. What you deleted stays deleted, and what you wrote since stays.</p>
+<p>Choose <strong>Paused</strong> or <strong>Off</strong> to stop learning. The notes you have stay. What you say while it is <strong>Paused</strong> is never read later, not even after you turn it on again. To take back a whole reading, use <strong>Go back to how it was</strong>. What you deleted stays deleted, and what you wrote since stays.</p>
 
 <h2 id="names">Teach it a project name it mishears</h2>
 <p>When Clark hears a project’s name wrong, correct it: “I meant Atlas.” Clark uses the correction in this conversation and offers to keep it. Then say one of these:</p>

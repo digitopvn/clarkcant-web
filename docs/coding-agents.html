@@ -55,13 +55,17 @@
       <p class="eyebrow docs-menu__title">Guides (Beta)</p>
       <ul>
           <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="pointing.html">Point and choose by number</a></li>
           <li><a href="mini-apps.html">Mini-apps and saved tools</a></li>
           <li><a href="paired-computers.html">Paired computers</a></li>
           <li><a href="memory.html">What Clark remembers</a></li>
           <li><a href="coding-agents.html" aria-current="page">Coding agents</a></li>
+          <li><a href="readme-screenshots.html">Screenshots in a README</a></li>
           <li><a href="project-commands.html">Commands and your files</a></li>
           <li><a href="browser-sign-in.html">Sign in from a browser</a></li>
+          <li><a href="phone-tablet.html">Phone and tablet</a></li>
           <li><a href="from-your-computer.html">Bring things in from your desktop</a></li>
+          <li><a href="orb-tray.html">The Orb’s tray and quiet mode</a></li>
           <li><a href="photo-service.html">Photo edits with a service</a></li>
       </ul>
     </nav>
@@ -70,7 +74,7 @@
 <p class="eyebrow">Guide (Beta)</p>
 <h1>Give work to Claude Code or Codex</h1>
 <p class="lede">Ask Clark to hand a coding task to an agent you already have installed. It works in a separate copy of your project, and you decide what comes back.</p>
-<p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1069" rel="noopener">coding agents</a> and <a href="https://github.com/digitopvn/clarkcant/pull/1083" rel="noopener">agents kept in their copy</a>. It isn’t in a stable release yet, and details can still change.</p>
+<p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1069" rel="noopener">coding agents</a>, <a href="https://github.com/digitopvn/clarkcant/pull/1083" rel="noopener">agents kept in their copy</a> and <a href="https://github.com/digitopvn/clarkcant/pull/1099" rel="noopener">starting on the branch you name</a>. It isn’t in a stable release yet, and details can still change.</p>
 
 <h2 id="start">Hand over a task</h2>
 <ol>
@@ -78,7 +82,20 @@
   <li>Open Settings → Control and find <strong>Coding agents on this machine</strong>. The agent should show <strong>Ready</strong>.</li>
   <li>Name the agent and the project in your message: “Have Codex fix the failing date test in Atlas.”</li>
 </ol>
-<p>The project has to be a Git repository Clark may work in. The agent starts from its current commit, in its own copy. Your project folder isn’t touched, and nothing is pushed for you.</p>
+<p>The project has to be a Git repository Clark may work in. The agent works in its own copy. Your project folder isn’t touched, and nothing is pushed for you. Changes you haven’t committed aren’t in that copy.</p>
+
+<h2 id="target">Say where in the project</h2>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th>You can name</th><th>For example</th><th>What Clark does</th></tr></thead>
+  <tbody>
+    <tr><td>A branch</td><td>“Have Codex fix the date test in Atlas on the dev branch”</td><td>Starts from that branch. If you name none, it starts from the branch you have open</td></tr>
+    <tr><td>A name in the code</td><td>“Have Claude fix get user ID in Atlas on the dev branch”</td><td>Looks up how the name is really written there</td></tr>
+    <tr><td>Files, text and pictures</td><td>Attach them, or point at a file or picture on <a href="canvas.html">the canvas</a></td><td>Hands over up to eight of them</td></tr>
+  </tbody>
+</table></div>
+<p>You can correct yourself: with “main, no, dev”, the agent starts on <code>dev</code>. If the branch doesn’t exist, or you named two and Clark can’t tell which you want, nothing starts and Clark says why.</p>
+<p>If a name is written in more than one way, such as <code>getUserId</code> and <code>getUserID</code>, Clark shows the files that use each one and asks you to choose a number. Nothing starts before you answer. If the branch gets new commits in the meantime, say the request again.</p>
+<p>Clark checks each file when you ask and once more just before the agent starts. If one has expired, changed, is on another computer or looks like it holds a password or key, nothing starts and Clark tells you which. Notes and mini-apps can’t be handed over.</p>
 
 <h2 id="freedom">Choose how freely it works</h2>
 <p>In the same place, choose <strong>What an agent may do</strong>. Only you can change this, and only there. It applies to the next task.</p>
@@ -93,7 +110,7 @@
 <p><strong>Free in its own copy</strong> isn’t available on Windows, or on a Linux computer that can’t keep a program in one folder. There the agent doesn’t start, and Settings says why. In <strong>Limited</strong>, check the line under each agent: on some computers it can still read your other files.</p>
 
 <h2 id="stop">Stop it, or go on later</h2>
-<p>Stop the task as you stop any other work in Clark. “Stop requested” means Clark has asked. “Stopped” means the agent and the commands it started have ended.</p>
+<p>Stop the task as you stop any other work in Clark. “Stop requested” means Clark has asked. “Stopped” means the agent and the commands it started have ended. When two agents are at work and you say only “stop”, Clark asks which one. Answer with its number or its name, and the other goes on.</p>
 <p>If Clark restarts during a task, it doesn’t start the agent again by itself. The outcome is shown as unknown, and you choose: resume the same session, or start a new one from the files it left.</p>
 
 <h2 id="review">Review the exact change</h2>
@@ -105,12 +122,12 @@
 <p>A review covers one exact change, up to 128 KiB. If the files change afterwards, the review is marked as being about the earlier version. Reviewing never changes your project: you bring the work in yourself.</p>
 
 <h2 id="copies">Look after the copies</h2>
-<p>A copy stays until you remove it. <strong>Copies agents worked in</strong>, in Settings → Control, lists each one with its size and the work that exists only there. Choose <strong>Open folder</strong> or <strong>Remove</strong>.</p>
-<p>If a copy holds work that is nowhere else, Clark asks first: <strong>Keep it</strong> or <strong>Remove the copy</strong>. Removing can’t be undone. A copy in use can’t be removed, and commits stay on their branch.</p>
+<p>A copy stays until you remove it, together with the packages the agent downloaded for it. <strong>Copies agents worked in</strong>, in Settings → Control, lists each one with its size and the work that exists only there. Choose <strong>Open folder</strong> or <strong>Remove</strong>.</p>
+<p>If a copy holds work that is nowhere else, Clark asks first: <strong>Keep it</strong> or <strong>Remove the copy</strong>. Clark also names files that Git ignores and that exist only there. Removing can’t be undone. A copy in use can’t be removed, and commits stay on their branch.</p>
 
 <h2 id="limits">Good to know</h2>
 <ul>
-  <li>This was tested with stand-ins for the two agents. No task has yet been run in the tests with a signed-in Claude Code or Codex, and the tests don’t cover Windows.</li>
+  <li>This was tested with stand-ins for the two agents and with written-down speech. No task has yet been run in the tests with a signed-in Claude Code or Codex, and the tests don’t cover Windows.</li>
   <li>The agent uses its own account, so its usage counts there.</li>
 </ul>
     </main>

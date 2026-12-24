@@ -55,13 +55,17 @@
       <p class="eyebrow docs-menu__title">Hướng dẫn (Beta)</p>
       <ul>
           <li><a href="canvas.html" aria-current="page">Canvas</a></li>
+          <li><a href="pointing.html">Chỉ vào và chọn theo số</a></li>
           <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a></li>
           <li><a href="paired-computers.html">Ghép hai máy</a></li>
           <li><a href="memory.html">Những điều Clark nhớ</a></li>
           <li><a href="coding-agents.html">Agent lập trình</a></li>
+          <li><a href="readme-screenshots.html">Ảnh chụp trong README</a></li>
           <li><a href="project-commands.html">Lệnh và tệp của bạn</a></li>
           <li><a href="browser-sign-in.html">Đăng nhập từ trình duyệt</a></li>
+          <li><a href="phone-tablet.html">Điện thoại và máy tính bảng</a></li>
           <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
+          <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
           <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
       </ul>
     </nav>
@@ -81,7 +85,7 @@
     <tr><th>Nút</th><td><strong>Mở canvas</strong> ở đầu cuộc trò chuyện, khi trên canvas đã có gì đó. Ứng dụng máy tính còn có nút này cạnh Orb</td></tr>
   </tbody>
 </table></div>
-<p>Muốn vẫn thấy chat, hãy nói “Mở canvas cạnh chat”, gõ <code>/canvas beside</code> hoặc bấm phím tắt kèm <kbd>Shift</kbd>. Cửa sổ phải rộng ít nhất 1.080 pixel. Nếu hẹp hơn, canvas chiếm cả cửa sổ.</p>
+<p>Muốn vẫn thấy chat, hãy nói “Mở canvas cạnh chat”, gõ <code>/canvas beside</code> hoặc bấm phím tắt kèm <kbd>Shift</kbd>. Cửa sổ phải rộng ít nhất 1.080 pixel, trên máy tính bảng là 960. Nếu hẹp hơn, canvas chiếm cả cửa sổ. Điện thoại hiện <a href="phone-tablet.html#phone">danh sách công việc</a> thay cho canvas.</p>
 <p>Nói “Đóng canvas” hoặc bấm lại phím tắt để về chat. Đóng canvas không dừng việc nào và vẫn giữ tin nhắn bạn đang viết.</p>
 
 <h2 id="add">Đặt thứ gì đó lên canvas</h2>
@@ -89,7 +93,7 @@
 <p>Gỡ một mục chỉ là lấy nó khỏi canvas. Tệp, việc hoặc cuộc trò chuyện vẫn còn, và việc đang chạy vẫn chạy tiếp.</p>
 
 <h2 id="find">Tìm lại “ảnh hồi nãy”</h2>
-<p>Hãy nói “Quay lại ảnh hồi nãy”. Bạn cũng có thể bấm <kbd>/</kbd> để tìm, hoặc gõ <code>/canvas</code> kèm một từ, ví dụ <code>/canvas budget</code>. Clark xét tên, nội dung và loại của những gì đang có trên canvas, không hỏi mô hình AI. Nếu trên đó không có gì hợp với câu bạn nói, Clark trả lời câu đó như một tin nhắn thường.</p>
+<p>Hãy nói “Quay lại ảnh hồi nãy”. Bạn cũng có thể bấm <kbd>/</kbd> để tìm, hoặc gõ <code>/canvas</code> kèm một từ, ví dụ <code>/canvas budget</code>. Clark xét tên, nội dung, tiêu đề bảng và tên cột. Khi có đúng một mục hợp, mục đó mở ra mà không cần hỏi mô hình AI. Khi câu bạn nói hoặc gõ hợp với nhiều mục, hoặc chưa hợp hẳn, mô hình được xem một danh sách ngắn những gì có trên canvas. Nó mở một mục trong đó hoặc hỏi bạn muốn nói mục nào.</p>
 
 <h2 id="arrange">Chọn, nhóm, sắp xếp và hoàn tác</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -104,7 +108,8 @@
     <tr><td>Xem toàn bộ</td><td><kbd>0</kbd></td><td>–</td></tr>
   </tbody>
 </table></div>
-<p>Dùng chuột thì kéo các mục, hoặc chọn <strong>Khoanh để chọn</strong> rồi vẽ quanh chúng. Chọn <strong>Xem dạng danh sách</strong> để thấy số của từng mục và làm việc mà không cần kéo. <strong>Ghim tại chỗ</strong> giữ nguyên chỗ của một mục khi bạn sắp xếp gọn lại.</p>
+<p>Dùng chuột thì kéo các mục, hoặc chọn <strong>Khoanh để chọn</strong> rồi vẽ quanh chúng. Chọn <strong>Xem dạng danh sách</strong> để thấy số của từng mục và làm việc mà không cần kéo. <strong>Ghim tại chỗ</strong> giữ nguyên chỗ của một mục khi bạn sắp xếp gọn lại. <strong>Ghi chú bên cạnh</strong> viết ghi chú về mục đang chọn.</p>
+<p>Bạn cũng có thể nói “xóa cái bên trái”, hoặc chọn <strong>Đánh số để chọn</strong> để đánh số mọi thứ đang thấy. Xem <a href="pointing.html">Chỉ vào và chọn theo số</a>.</p>
 
 <h2 id="limits">Nên biết</h2>
 <ul>
@@ -112,7 +117,7 @@
   <li>Tám mini-app chạy được cùng lúc trên canvas. Các mini-app khác hiện thành thẻ có nút <strong>Chạy ở đây</strong>.</li>
   <li>Mỗi lúc một mini-app chỉ chạy ở một chỗ. <strong>Đưa về đây</strong> chuyển nó về lại chat.</li>
   <li>Khi mất kết nối, bạn vẫn sắp xếp tiếp được. Thay đổi được gửi khi có mạng lại. Nếu hai màn hình cùng sửa một chỗ, cả hai bản nằm trong <strong>Những chỗ cần bạn xem lại</strong> cho tới khi bạn chọn.</li>
-  <li>Các câu ở trên mới được thử dưới dạng chữ. Việc nói qua micrô, dùng điện thoại, máy tính bảng và trình đọc màn hình chưa được thử.</li>
+  <li>Các câu ở trên mới được thử dưới dạng chữ. Việc nói qua micrô, dùng điện thoại và máy tính bảng thật, và trình đọc màn hình chưa được thử.</li>
 </ul>
 
 <h2 id="off">Tắt canvas</h2>

@@ -55,13 +55,17 @@
       <p class="eyebrow docs-menu__title">Guides (Beta)</p>
       <ul>
           <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="pointing.html">Point and choose by number</a></li>
           <li><a href="mini-apps.html" aria-current="page">Mini-apps and saved tools</a></li>
           <li><a href="paired-computers.html">Paired computers</a></li>
           <li><a href="memory.html">What Clark remembers</a></li>
           <li><a href="coding-agents.html">Coding agents</a></li>
+          <li><a href="readme-screenshots.html">Screenshots in a README</a></li>
           <li><a href="project-commands.html">Commands and your files</a></li>
           <li><a href="browser-sign-in.html">Sign in from a browser</a></li>
+          <li><a href="phone-tablet.html">Phone and tablet</a></li>
           <li><a href="from-your-computer.html">Bring things in from your desktop</a></li>
+          <li><a href="orb-tray.html">The Orb’s tray and quiet mode</a></li>
           <li><a href="photo-service.html">Photo edits with a service</a></li>
       </ul>
     </nav>
@@ -70,13 +74,17 @@
 <p class="eyebrow">Guide (Beta)</p>
 <h1>Edit a mini-app and save it as a tool</h1>
 <p class="lede">When Clark answers with a table, a plan or a calculation, change it right there. Then keep it as a tool for the next set of data.</p>
-<p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1084" rel="noopener">editable tables</a> and <a href="https://github.com/digitopvn/clarkcant/pull/1085" rel="noopener">saved tools</a>. It isn’t in a stable release yet, and details can still change.</p>
+<p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1084" rel="noopener">editable tables</a>, <a href="https://github.com/digitopvn/clarkcant/pull/1085" rel="noopener">saved tools</a> and <a href="https://github.com/digitopvn/clarkcant/pull/1098" rel="noopener">units and dates in tables</a>. It isn’t in a stable release yet, and details can still change.</p>
 
 <h2 id="edit">Change a value</h2>
 <p>Type a new value in the table, or tell Clark what to change. Totals, charts and calculations that use it follow. In a <strong>Track</strong>, drag an item, or use <kbd>←</kbd> <kbd>→</kbd> to move it, <kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd> to change its length and <kbd>Esc</kbd> to cancel.</p>
-<p>A value marked as assumed is Clark’s guess, not something you gave it. Check it, and change it if it’s wrong.</p>
+<p>A value marked <strong>assumed by Clark</strong> isn’t something you wrote, put in a text, CSV or PDF file, or typed in. Choose <strong>That’s right</strong> if it is correct, or change it. A number that Clark read from a picture or a recording is marked this way too. Open <strong>Rules and where the data came from</strong> to see them all.</p>
 <p><strong>Undo</strong> and <strong>Redo</strong> go one step at a time through the last 50 changes. They still work after a restart.</p>
 <p>The conversation also keeps the mini-app as it first looked. If you are looking at that copy, choose <strong>Open current view</strong> to edit.</p>
+
+<h2 id="units-dates">Units and dates</h2>
+<p>A column can have a unit or a currency. Clark refuses a calculation that adds, subtracts or compares two different ones, and names both. To convert, multiply by a rate you trust, in a column or a number of its own.</p>
+<p>A column can also hold dates. Write them your own way, such as “April 3, 2026”. With Clark in English, “3/4/2026” could be two days, so Clark asks which one you mean. With Clark in Vietnamese, it is always April 3. Dates sort by day, and a rule can ask whether one <strong>is on or after</strong> or <strong>is on or before</strong> another. The only calculation with dates is the number of days between two of them.</p>
 
 <h2 id="many">Change many rows, or the way they are shown</h2>
 <ol>
@@ -87,8 +95,8 @@
 <p>A larger change you asked Clark for can wait in the same way, under <strong>A change is waiting for your yes</strong>. To switch a part between a table, bars, a map or a gallery, open <strong>How each part is shown</strong>.</p>
 
 <h2 id="save">Save it as a tool</h2>
-<p>Choose <strong>Save as a tool</strong> under the mini-app, say “Save this as a tool” or type <code>/tools save</code>. A form shows what the tool will keep. Nothing is saved until you choose <strong>Save</strong>.</p>
-<p>A tool keeps the layout and the columns it needs. It keeps none of your rows unless you pick a few as a sample. If its words repeat something from your data, Clark asks you to change them or keep them.</p>
+<p>Choose <strong>Save as a tool</strong> under the mini-app, say “Save this as a tool” or type <code>/tools save</code>. “This” is the mini-app you have open or selected, or else the newest one. A form shows what the tool will keep. Nothing is saved until you choose <strong>Save</strong>.</p>
+<p>A tool keeps the layout and the columns it needs. It keeps none of your rows unless you pick a few as a sample. If its words repeat something from your data, Clark asks you to change them or keep them. It also lists column names that say more than the heading you see, such as a client’s name.</p>
 
 <h2 id="reuse">Open it on other data</h2>
 <ol>
