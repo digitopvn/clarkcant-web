@@ -82,7 +82,7 @@
   <li>Mở Cài đặt → Kiểm soát, tìm phần <strong>Agent lập trình trên máy này</strong>. Agent phải hiện <strong>Sẵn sàng</strong>.</li>
   <li>Gọi tên agent và dự án trong tin nhắn: “Nhờ Codex sửa test ngày tháng đang lỗi trong Atlas.”</li>
 </ol>
-<p>Dự án phải là một kho Git mà Clark được phép làm việc. Agent làm trong bản sao riêng của nó. Thư mục dự án của bạn không bị đụng tới, và không có gì được tự push. Thay đổi bạn chưa commit không có trong bản sao đó.</p>
+<p>Dự án phải là một kho Git mà Clark được phép làm việc. Agent bắt đầu trong bản sao riêng của nó, và Clark không tự push gì. Với toàn quyền, tức là mức mặc định, chính agent vẫn có thể sửa thư mục dự án của bạn hoặc push. Hãy <a href="#freedom">chọn mức tự do</a> trước. Thay đổi bạn chưa commit không có trong bản sao đó.</p>
 
 <h2 id="target">Nói rõ làm ở chỗ nào</h2>
 <ul>
@@ -95,13 +95,13 @@
 <p>Clark kiểm tra từng tệp khi bạn yêu cầu và thêm một lần ngay trước khi agent bắt đầu. Nếu có tệp đã hết hạn, đã đổi, nằm trên máy khác hoặc trông như chứa mật khẩu hay khoá, chưa có gì bắt đầu và Clark nói đó là tệp nào. Ghi chú và mini-app thì không giao được.</p>
 
 <h2 id="freedom">Chọn mức tự do</h2>
-<p>Cũng ở đó, chọn <strong>Agent được phép làm gì</strong>. Chỉ bạn đổi được, và chỉ ở đó. Lựa chọn áp dụng cho việc tiếp theo.</p>
+<p>Cũng ở đó, chọn <strong>Agent được phép làm gì</strong>. Chỉ bạn đổi được, và chỉ ở đó. Lựa chọn áp dụng cho việc tiếp theo. Nếu bạn chưa từng chọn, agent có toàn quyền, và kết quả của mỗi việc đều ghi rõ điều đó. Khi nhận xét thay đổi, agent chỉ đọc. Hãy chọn mức khác trước khi giao một việc mà bạn chưa thật sự yên tâm.</p>
 <div class="table-wrap" tabindex="0"><table>
   <thead><tr><th>Lựa chọn</th><th>Nghĩa là</th></tr></thead>
   <tbody>
-    <tr><td><strong>Có giới hạn</strong> (mặc định)</td><td>Agent chỉ sửa tệp trong bản sao của nó. Claude Code không chạy được lệnh hay test. Codex thì chạy được, không có internet, và Clark hỏi bạn mỗi khi nó cần hơn thế.</td></tr>
+    <tr><td><strong>Có giới hạn</strong></td><td>Agent chỉ sửa tệp trong bản sao của nó. Claude Code không chạy được lệnh hay test. Codex thì chạy được, không có internet, và Clark hỏi bạn mỗi khi nó cần hơn thế.</td></tr>
     <tr><td><strong>Tự do trong bản sao của nó</strong></td><td>Agent chạy lệnh và test mà không hỏi. Hệ điều hành giữ nó ngoài các dự án khác và các khoá đã lưu của bạn. Nó vẫn dùng được internet, tài khoản đăng nhập của nó và, trên Mac, Keychain của bạn. Nó không commit được.</td></tr>
-    <tr><td><strong>Toàn quyền trên máy này</strong></td><td>Agent chạy được mọi thứ và sửa tệp ở bất cứ đâu, với quyền của bạn và không hỏi.</td></tr>
+    <tr><td><strong>Toàn quyền trên máy này</strong> (mặc định)</td><td>Agent chạy được mọi thứ và sửa tệp ở bất cứ đâu, với quyền của bạn và không hỏi. Nó bắt đầu trong bản sao của nó, nhưng không có gì giữ nó ở đó.</td></tr>
   </tbody>
 </table></div>
 <p><strong>Tự do trong bản sao của nó</strong> không dùng được trên Windows, hoặc trên máy Linux không giữ được chương trình trong một thư mục. Khi đó agent không khởi động, và Cài đặt cho biết lý do. Ở mức <strong>Có giới hạn</strong>, hãy xem dòng chữ dưới từng agent: trên một số máy, nó vẫn đọc được các tệp khác của bạn.</p>

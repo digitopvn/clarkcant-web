@@ -82,7 +82,7 @@
   <li>Open Settings → Control and find <strong>Coding agents on this machine</strong>. The agent should show <strong>Ready</strong>.</li>
   <li>Name the agent and the project in your message: “Have Codex fix the failing date test in Atlas.”</li>
 </ol>
-<p>The project has to be a Git repository Clark may work in. The agent works in its own copy. Your project folder isn’t touched, and nothing is pushed for you. Changes you haven’t committed aren’t in that copy.</p>
+<p>The project has to be a Git repository Clark may work in. The agent starts in its own copy, and Clark pushes nothing for you. With full access, which is the default, the agent itself can still change your project folder or push. <a href="#freedom">Choose how freely it works</a> first. Changes you haven’t committed aren’t in that copy.</p>
 
 <h2 id="target">Say where in the project</h2>
 <ul>
@@ -95,13 +95,13 @@
 <p>Clark checks each file when you ask and once more just before the agent starts. If one has expired, changed, is on another computer or looks like it holds a password or key, nothing starts and Clark tells you which. Notes and mini-apps can’t be handed over.</p>
 
 <h2 id="freedom">Choose how freely it works</h2>
-<p>In the same place, choose <strong>What an agent may do</strong>. Only you can change this, and only there. It applies to the next task.</p>
+<p>In the same place, choose <strong>What an agent may do</strong>. Only you can change this, and only there. It applies to the next task. If you never chose, agents have full access, and the result of each task says so. A review only reads. Choose one of the others before you give an agent work you don’t fully trust.</p>
 <div class="table-wrap" tabindex="0"><table>
   <thead><tr><th>Choice</th><th>What it means</th></tr></thead>
   <tbody>
-    <tr><td><strong>Limited</strong> (the default)</td><td>The agent changes files only in its copy. Claude Code can’t run commands or tests. Codex can, without internet, and Clark asks you each time it needs more.</td></tr>
+    <tr><td><strong>Limited</strong></td><td>The agent changes files only in its copy. Claude Code can’t run commands or tests. Codex can, without internet, and Clark asks you each time it needs more.</td></tr>
     <tr><td><strong>Free in its own copy</strong></td><td>The agent runs commands and tests without asking. The operating system keeps it out of your other projects and saved keys. It can still use the internet and its own sign-in, and on a Mac your Keychain. It can’t commit.</td></tr>
-    <tr><td><strong>Full access to this machine</strong></td><td>The agent can run anything and change files anywhere, with your rights and without asking.</td></tr>
+    <tr><td><strong>Full access to this machine</strong> (the default)</td><td>The agent can run anything and change files anywhere, with your rights and without asking. It starts in its own copy, but nothing keeps it there.</td></tr>
   </tbody>
 </table></div>
 <p><strong>Free in its own copy</strong> isn’t available on Windows, or on a Linux computer that can’t keep a program in one folder. There the agent doesn’t start, and Settings says why. In <strong>Limited</strong>, check the line under each agent: on some computers it can still read your other files.</p>
