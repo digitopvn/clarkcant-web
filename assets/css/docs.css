@@ -24,7 +24,7 @@
   display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start;
 }
 /* Longer than a laptop screen, so it scrolls by itself beside the page. */
-.docs-menu { position: sticky; top: 5.5rem; max-height: calc(100dvh - 5.5rem); overflow-y: auto; overscroll-behavior: contain; }
+.docs-menu { position: sticky; top: 5.5rem; max-height: calc(100dvh - 5.5rem); overflow-y: auto; overscroll-behavior: contain; padding-bottom: var(--space-4); }
 .docs-menu__title { margin-bottom: var(--space-3); }
 .docs-menu ul + .docs-menu__title { margin-top: var(--space-5); }
 .docs-menu ul { display: grid; gap: 0.15rem; }
@@ -32,6 +32,8 @@
   display: block; padding: 0.4rem 0.75rem; border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: 0.9375rem;
   transition: color var(--dur-micro) ease, background-color var(--dur-micro) ease;
 }
+/* Inside the link, since the scrolling menu would cut it off outside. */
+.docs-menu a:focus-visible { outline-offset: -2px; }
 .docs-menu a:hover { color: var(--text); background: var(--code-bg); }
 .docs-menu a[aria-current="page"] { color: var(--text); background: var(--accent-soft); font-weight: 500; }
 @media (max-width: 900px) {
