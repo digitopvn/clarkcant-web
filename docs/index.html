@@ -469,6 +469,17 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p>The app's page and desktop window policy allow <code>media-src 'self' blob:</code>, only so a video can play from an object URL the app creates from bytes it fetched with your node's token. No remote media origin and no <code>data:</code> media are allowed.</p>
 <p class="note"><strong>Current limits.</strong> Your node cannot import video files yet, so a local video plays only from a reference your node already serves. A composed gallery or carousel keeps its original picture references. Later imports appear only in a new view. In the source preview, reloading after you delete an import checks with the node and omits the deleted picture. An open page may still display an earlier copy. Deletion cannot recall copies you saved elsewhere. Each playback save is still a full widget action; reducing that cost is tracked in <a href="https://github.com/digitopvn/clarkcant/issues/380" rel="noopener">#380</a>. See the <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/widget-development.md#811-media-widgets-and-semantic-state" rel="noopener">widget developer standard (§8.11)</a>.</p>
 
+<h2 id="installed-widgets">Installed widgets and the marketplace (Beta)</h2>
+<p>In source builds that include <a href="https://github.com/digitopvn/clarkcant/pull/1173" rel="noopener">the widget and marketplace fixes</a>:</p>
+<ul>
+  <li>The Widget Library lists widgets from your installed packages first, under <strong>From installed packages</strong>. A widget that runs in its own frame has a text preview there, so the library runs no package code. Open it and choose <strong>Add to conversation</strong>. When it needs a value or its package's service, choose <strong>Ask Clark to add it</strong>, which sends a chat message.</li>
+  <li><strong>Settings → Extensions</strong> lists each installed package's widgets with <strong>Open</strong>.</li>
+  <li>A marketplace search shows one row per package and source, with the other versions folded under it. The row says which version you have, including one installed from another source, and offers <strong>Update</strong> when a newer one is available.</li>
+  <li>Another package can't take over an installed package's widget ids or replace it from a different npm name or git repository. See <a href="api.html#package-identity">package identity</a>.</li>
+  <li>When a widget asks to open a website, you see the address first. Nothing opens until you press <strong>Open page</strong> (<a href="cli.html#widget-links">widget links</a>).</li>
+  <li>A message over 20,000 characters isn't sent. Your draft stays in the composer so you can shorten it or attach it as a file.</li>
+</ul>
+
 <h2 id="quickstart">Quickstart</h2>
 <ol>
   <li>Run a node. The <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/installation.md" rel="noopener">installer</a> sets one up; from a checkout it is <code>node apps/runtime/src/main.ts</code>. It listens on <code>http://127.0.0.1:8765</code>, loopback only by default.</li>

@@ -140,6 +140,7 @@ export CLARKCANT_TOKEN="&lt;token&gt;"   # localToken from &lt;data-dir&gt;/iden
 # → { "resolution": …, "taskId": "…", "messageIds": […], "timeline": … }</code></pre>
 </div>
 <p>A typed sentence like “open settings” is resolved as an app intent by the host (<code>appIntent</code> in the response) instead of reaching the model.</p>
+<p id="message-limit">In source builds that include <a href="https://github.com/digitopvn/clarkcant/pull/1173" rel="noopener">the message length limit</a>, a message carries at most 20,000 characters (UTF-16 units). A longer one is refused with <code>413 MESSAGE_TOO_LONG</code> and nothing is stored; your node never cuts a message. The limit applies to both message routes, and so to MCP <code>ask_clark</code>. The description in a typed <code>/report</code> may carry at most 4,000. In the app, the composer says so and keeps your whole draft for you to shorten or attach as a file.</p>
 <p>In the composer, a selected file stays with its draft while the upload is checking. Send is disabled during that time; pressing Enter does not submit or clear the message or file. Once the upload finishes, send the message normally. A failed file keeps its stated reason and is not included with the message.</p>
 <p>In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/813">attachment checks</a>, the node verifies the file size and SHA-256 hash on each read, including when it processes a queued message. If the stored file has changed or disappeared, the app route <code>GET /attachments/{id}/content</code> returns <code>410 BLOB_MISSING</code>. The metadata remains available at <code>GET /attachments/{id}</code>. Attach the file again to use it.</p>
 <p>The composer marks basic Markdown as you type: bold, italics, strikethrough, inline code, links, headings, quotes, lists and fenced code blocks. The field stays plain text, so typing, selecting, undo, spell-check and input methods work as before. The Markdown characters stay visible, and the message is sent exactly as you typed it.</p>
@@ -445,6 +446,24 @@ api.lifecycle.onDispose(unbind);</code></pre>
 </ul>
 <p>An install nobody decides expires after ten minutes. Nothing is installed, and a notice says so. Every outcome (asked, installed, denied, expired, refused, failed) is recorded on the <code>package.install-approval</code> event stream. A notice's Update and the marketplace's Install both lead to the waiting item and say where to decide it.</p>
 <p>Before you install, the directory card and the install question list what the package reaches outside its sandbox (see <a href="#package-reach">what a package reaches</a>). An artifact whose manifest declares other reach than its listing showed is refused with <code>409 DECLARED_REACH_MISMATCH</code> before anything is recorded.</p>
+
+<h3 id="package-identity">One holder per widget id, one source per package (Beta)</h3>
+<p>In source builds that include <a href="https://github.com/digitopvn/clarkcant/pull/1173" rel="noopener">the package identity rules</a>:</p>
+<ul>
+  <li>A package <code>id</code> is a plain reverse-DNS name such as <code>com.example.notes</code>: at least two parts joined by dots, each of letters, digits, <code>-</code> and <code>_</code> and starting and ending with a letter or digit, 160 characters at most. Your node answers <code>400 PACKAGE_ID_INVALID</code> to any other. A package installed earlier keeps its id.</li>
+  <li>A widget id belongs to one installed package. Install, restore and roll back answer <code>409 WIDGET_ID_TAKEN</code>, naming both packages, when they would newly claim an id another installed package holds; uninstalling that one frees it. Packages installed earlier may share an id, and the one installed first owns it.</li>
+  <li>Replacing an installed package takes the same npm name or git repository its files came from. Another one answers <code>409 PACKAGE_SOURCE_CHANGED</code> and is never offered as an update. A folder on this machine may replace, or be replaced by, any source.</li>
+  <li>The widgets and state an uninstall leaves behind, and <strong>Roll back</strong>, stay with that source too.</li>
+  <li>Installing from a folder leaves <code>node_modules</code>, a root <code>.git</code> and the files <code>clark widget publish</code> writes under <code>dist/</code> out of the copy, its digest and the size limits. A package with a service or native part keeps its <code>node_modules</code>.</li>
+</ul>
+
+<h3 id="installed-widgets">Installed widgets (Beta)</h3>
+<p>In source builds that include <a href="https://github.com/digitopvn/clarkcant/pull/1173" rel="noopener">installed widgets in the library</a>:</p>
+<ul>
+  <li><code>GET /packages</code> gives each installed package <code>listing: { displayName?, listingId, sourceId, update? }</code>: its name, the id and source a directory lists it under, and a newer version from that source that runs here.</li>
+  <li><code>GET /packages/widgets</code> names each package (<code>installedAs</code>, <code>displayName</code>, <code>sourceKind</code>) and marks a frame widget your node is running from it with <code>placement</code>: <code>direct</code>, or <code>ask-clark</code> when it needs a value or a service button that only Clark can fill.</li>
+  <li><code>POST /packages/widgets/place</code> with <code>{ conversationId, widgetId, packageId, requestId }</code> adds the widget to a conversation, the same placement Clark's <code>place_widget</code> makes. It answers <code>201 { conversationId, messageId, instanceId }</code>, or <code>200</code> with the same answer on a repeat. Refusals are <code>404 CONVERSATION_NOT_FOUND</code> and <code>409 WIDGET_CHANGED</code>, <code>WIDGET_NEEDS_INPUT</code> or <code>WIDGET_NOT_PLACED</code>. Only your own app can call it: MCP, the WebSocket relay and <code>clarkcant api</code> get <code>403 PERSON_ONLY</code>.</li>
+</ul>
 
 <h2 id="voice-screenshot-edits">Edit a screenshot selection by voice</h2>
 <p>A source client can offer <code>websiteEdit</code> in the authenticated <code>/voice</code> session. Set <code>version</code> to 1 and send the visible pair’s <code>revision</code>. With one screenshot left, omit <code>websiteReview</code> and offer Undo only. Enable edits only when <code>ready</code> includes <code>websiteEditVersion: 1</code>. Otherwise offer the buttons and keep supported voice commands available.</p>

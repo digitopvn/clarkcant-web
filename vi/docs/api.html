@@ -140,6 +140,7 @@ export CLARKCANT_TOKEN="&lt;token&gt;"   # localToken from &lt;data-dir&gt;/iden
 # → { "resolution": …, "taskId": "…", "messageIds": […], "timeline": … }</code></pre>
 </div>
 <p>Một câu gõ như “open settings” được host hiểu là ý định với ứng dụng (<code>appIntent</code> trong response) thay vì gửi tới model.</p>
+<p id="message-limit">Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1173" rel="noopener">giới hạn độ dài tin nhắn</a>, một tin nhắn chứa tối đa 20.000 ký tự (đơn vị UTF-16). Tin dài hơn bị từ chối với <code>413 MESSAGE_TOO_LONG</code> và không có gì được lưu; node không bao giờ cắt tin nhắn. Giới hạn áp dụng cho cả hai route gửi tin, nên áp dụng cả cho <code>ask_clark</code> qua MCP. Phần mô tả gõ trong <code>/report</code> chứa tối đa 4.000 ký tự. Trong ứng dụng, ô soạn tin báo điều này và giữ nguyên toàn bộ bản nháp để bạn rút ngắn hoặc đính kèm thành tệp.</p>
 <p>Trong ô soạn tin, tệp đã chọn vẫn nằm cùng draft khi đang kiểm tra tải lên. Nút Gửi bị vô hiệu trong lúc đó; nhấn Enter không gửi hay xoá nội dung và tệp. Khi tải lên xong, hãy gửi tin nhắn như bình thường. Tệp tải lỗi vẫn giữ lý do đã nêu và không được gửi cùng tin nhắn.</p>
 <p>Với bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/813">tính năng kiểm tra tệp đính kèm</a>, node kiểm tra kích thước và mã băm SHA-256 mỗi lần đọc tệp, kể cả khi xử lý tin nhắn trong hàng đợi. Nếu tệp đã lưu bị thay đổi hoặc bị mất, route của ứng dụng <code>GET /attachments/{id}/content</code> trả về <code>410 BLOB_MISSING</code>. Bạn vẫn có thể xem thông tin tệp qua <code>GET /attachments/{id}</code>. Hãy đính kèm lại tệp để sử dụng.</p>
 <p>Ô soạn tin đánh dấu Markdown cơ bản ngay khi bạn gõ: chữ đậm, chữ nghiêng, gạch ngang, code trong dòng, liên kết, tiêu đề, trích dẫn, danh sách và khối code có rào. Ô nhập vẫn là văn bản thuần, nên gõ, chọn, hoàn tác, kiểm tra chính tả và bộ gõ vẫn hoạt động như trước. Các ký tự Markdown vẫn hiện, và tin nhắn được gửi đúng như bạn đã gõ.</p>
@@ -445,6 +446,24 @@ api.lifecycle.onDispose(unbind);</code></pre>
 </ul>
 <p>Lần cài không ai quyết định sẽ hết hạn sau mười phút. Không cài gì, và một thông báo nói rõ điều đó. Mọi kết quả (đã hỏi, đã cài, đã từ chối, hết hạn, bị từ chối, thất bại) được ghi vào luồng sự kiện <code>package.install-approval</code>. Nút Cập nhật trên thông báo và nút Cài trong marketplace đều dẫn tới mục chờ này và nói nơi để quyết định.</p>
 <p>Trước khi bạn cài, thẻ thư mục gói và câu hỏi cài đặt liệt kê những gì gói chạm tới bên ngoài vùng cách ly (xem <a href="#package-reach">những gì một gói chạm tới</a>). Một artifact có manifest khai báo phạm vi khác với những gì trang gói đã hiện sẽ bị từ chối với <code>409 DECLARED_REACH_MISMATCH</code> trước khi có bất cứ điều gì được ghi lại.</p>
+
+<h3 id="package-identity">Một widget id một chủ, một gói một nguồn (Beta)</h3>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1173" rel="noopener">các quy tắc định danh gói</a>:</p>
+<ul>
+  <li><code>id</code> của gói là tên reverse-DNS đơn giản như <code>com.example.notes</code>: ít nhất hai phần nối bằng dấu chấm, mỗi phần gồm chữ cái, chữ số, <code>-</code> và <code>_</code>, bắt đầu và kết thúc bằng chữ cái hoặc chữ số, dài tối đa 160 ký tự. Id khác bị node trả <code>400 PACKAGE_ID_INVALID</code>. Gói đã cài từ trước giữ nguyên id.</li>
+  <li>Mỗi widget id thuộc về một gói đã cài. Cài, khôi phục và quay về phiên bản trước trả <code>409 WIDGET_ID_TAKEN</code>, nêu tên cả hai gói, nếu thao tác đó chiếm thêm một id mà gói đã cài khác đang giữ; gỡ gói kia thì id được giải phóng. Các gói cài từ trước có thể dùng chung một id, và gói cài trước là chủ.</li>
+  <li>Chỉ thay được một gói đã cài bằng đúng tên npm hoặc kho git mà tệp của nó đến từ đó. Nguồn khác bị trả <code>409 PACKAGE_SOURCE_CHANGED</code> và không bao giờ được đề nghị làm bản cập nhật. Thư mục trên máy này có thể thay, hoặc được thay bởi, bất kỳ nguồn nào.</li>
+  <li>Widget và trạng thái còn lại sau khi gỡ, cũng như <strong>quay về phiên bản trước</strong>, cũng đi theo đúng nguồn đó.</li>
+  <li>Khi cài từ thư mục, <code>node_modules</code>, <code>.git</code> ở gốc và các tệp <code>clark widget publish</code> ghi trong <code>dist/</code> không được sao chép, không tính vào digest và giới hạn kích thước. Gói có phần service hoặc native vẫn giữ <code>node_modules</code>.</li>
+</ul>
+
+<h3 id="installed-widgets">Widget đã cài (Beta)</h3>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1173" rel="noopener">widget đã cài trong thư viện</a>:</p>
+<ul>
+  <li><code>GET /packages</code> trả cho mỗi gói đã cài trường <code>listing: { displayName?, listingId, sourceId, update? }</code>: tên gói, id và nguồn mà thư mục gói liệt kê nó, và phiên bản mới hơn từ nguồn đó chạy được trên máy này.</li>
+  <li><code>GET /packages/widgets</code> nêu tên từng gói (<code>installedAs</code>, <code>displayName</code>, <code>sourceKind</code>) và đánh dấu widget dạng frame mà node đang chạy từ gói đó bằng <code>placement</code>: <code>direct</code>, hoặc <code>ask-clark</code> khi widget cần một giá trị hay một nút dùng dịch vụ mà chỉ Clark điền được.</li>
+  <li><code>POST /packages/widgets/place</code> với <code>{ conversationId, widgetId, packageId, requestId }</code> thêm widget vào cuộc trò chuyện, giống hệt cách <code>place_widget</code> của Clark đặt. Route trả <code>201 { conversationId, messageId, instanceId }</code>, hoặc <code>200</code> với cùng nội dung khi gọi lại. Các lỗi từ chối là <code>404 CONVERSATION_NOT_FOUND</code> và <code>409 WIDGET_CHANGED</code>, <code>WIDGET_NEEDS_INPUT</code> hoặc <code>WIDGET_NOT_PLACED</code>. Chỉ ứng dụng của chính bạn gọi được: MCP, relay WebSocket và <code>clarkcant api</code> nhận <code>403 PERSON_ONLY</code>.</li>
+</ul>
 
 <h2 id="voice-screenshot-edits">Sửa danh sách ảnh chụp màn hình bằng giọng nói</h2>
 <p>Ứng dụng chạy từ mã nguồn có thể gửi <code>websiteEdit</code> khi xác thực phiên <code>/voice</code>. Đặt <code>version</code> bằng 1 và gửi <code>revision</code> của cặp ảnh đang hiển thị. Khi còn một ảnh, bỏ <code>websiteReview</code> và chỉ cho phép hoàn tác. Chỉ bật tính năng sửa bằng lời khi <code>ready</code> có <code>websiteEditVersion: 1</code>. Nếu không, hãy dùng nút dưới ảnh và giữ các lệnh thoại đã được hỗ trợ.</p>

@@ -470,6 +470,17 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p>Chính sách của trang và cửa sổ desktop cho phép <code>media-src 'self' blob:</code>, chỉ để video phát được từ object URL mà ứng dụng tạo ra từ dữ liệu đã tải bằng token của node. Không cho phép nguồn media từ xa và không cho phép media <code>data:</code>.</p>
 <p class="note"><strong>Giới hạn hiện tại.</strong> Node chưa nhập được tệp video, nên video cục bộ chỉ phát từ tham chiếu mà node đã phục vụ sẵn. Thư viện ảnh hoặc trình chiếu trong giao diện đã tạo giữ các tham chiếu ảnh ban đầu. Ảnh nhập sau chỉ xuất hiện trong giao diện mới. Trong bản xem trước, khi bạn tải lại trang sau khi xoá ảnh đã nhập, ứng dụng kiểm tra lại với máy chủ và bỏ ảnh đã xoá. Trang đang mở vẫn có thể hiển thị bản cũ. Việc xoá không thu hồi các bản bạn đã lưu ở nơi khác. Mỗi lần lưu vị trí phát vẫn là một action đầy đủ của widget; việc giảm chi phí này được theo dõi ở <a href="https://github.com/digitopvn/clarkcant/issues/380" rel="noopener">#380</a>. Xem <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/widget-development.vi.md#811-widget-media-và-trạng-thái-semantic" rel="noopener">tiêu chuẩn phát triển widget (§8.11)</a>.</p>
 
+<h2 id="installed-widgets">Widget đã cài và marketplace (Beta)</h2>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1173" rel="noopener">các bản sửa cho widget và marketplace</a>:</p>
+<ul>
+  <li>Thư viện widget xếp widget từ các gói đã cài lên đầu, trong mục <strong>Từ gói đã cài</strong>. Widget chạy trong frame riêng chỉ có bản xem trước bằng chữ ở đó, nên thư viện không chạy code của gói. Mở widget rồi chọn <strong>Thêm vào cuộc trò chuyện</strong>. Khi widget cần một giá trị hay dịch vụ của gói, chọn <strong>Nhờ Clark thêm</strong>, thao tác này gửi một tin nhắn vào cuộc trò chuyện.</li>
+  <li><strong>Cài đặt → Tiện ích</strong> liệt kê widget của từng gói đã cài, kèm nút <strong>Mở</strong>.</li>
+  <li>Kết quả tìm trên marketplace hiện một dòng cho mỗi gói và nguồn, các phiên bản khác được gập bên dưới. Dòng đó cho biết bạn đang có bản nào, kể cả bản cài từ nguồn khác, và có nút cập nhật khi có bản mới hơn.</li>
+  <li>Gói khác không chiếm được widget id của một gói đã cài, cũng không thay được gói đó từ tên npm hay kho git khác. Xem <a href="api.html#package-identity">định danh gói</a>.</li>
+  <li>Khi widget muốn mở trang web, bạn thấy địa chỉ trước. Không có gì mở ra cho tới khi bạn bấm <strong>Mở trang</strong> (<a href="cli.html#widget-links">liên kết từ widget</a>).</li>
+  <li>Tin nhắn dài hơn 20.000 ký tự không được gửi. Bản nháp vẫn còn trong ô soạn tin để bạn rút ngắn hoặc đính kèm thành tệp.</li>
+</ul>
+
 <h2 id="quickstart">Bắt đầu nhanh</h2>
 <ol>
   <li>Chạy một node. <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/installation.md" rel="noopener">Trình cài đặt</a> sẽ dựng sẵn; từ bản checkout thì chạy <code>node apps/runtime/src/main.ts</code>. Node nghe ở <code>http://127.0.0.1:8765</code>, mặc định chỉ trên loopback.</li>
