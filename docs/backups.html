@@ -103,7 +103,7 @@ docker compose exec clarkcant clarkcant backup</code></pre>
 docker compose stop clarkcant
 docker compose run --rm --entrypoint clarkcant clarkcant backup restore &lt;name&gt;</code></pre>
 </div>
-<p>Clark checks the copy first, and keeps what was there in <code>backups/before-restore-&lt;time&gt;</code>. A restore cut off by a power cut or a killed process is finished at the next start. If it can’t be finished, Clark doesn’t start and says why; it never begins again with no data.</p>
+<p>Clark checks the copy first, and keeps what was there in <code>backups/before-restore-&lt;time&gt;</code>. A restore cut off by a power cut or a killed process is finished at the next start. If it can’t be finished, Clark doesn’t start and says why; it never begins again with no data. A restore is refused while Clark is running or starting on that folder, and only one start at a time upgrades it.</p>
 <ul>
   <li>What you removed after the backup, such as a paired computer or a key, is there again. Remove it again.</li>
   <li>Browsers have to sign in again. Run <code>clarkcant web revoke --all</code> too.</li>
