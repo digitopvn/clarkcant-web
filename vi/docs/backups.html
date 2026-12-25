@@ -103,7 +103,7 @@ docker compose exec clarkcant clarkcant backup</code></pre>
 docker compose stop clarkcant
 docker compose run --rm --entrypoint clarkcant clarkcant backup restore &lt;name&gt;</code></pre>
 </div>
-<p>Clark kiểm tra bản sao trước, và giữ dữ liệu đang có trong <code>backups/before-restore-&lt;thời điểm&gt;</code>. Lần khôi phục bị ngắt do mất điện hoặc tiến trình bị tắt sẽ được hoàn tất ở lần khởi động sau. Nếu không hoàn tất được, Clark không khởi động và nói lý do; Clark không bao giờ bắt đầu lại với dữ liệu trống.</p>
+<p>Clark kiểm tra bản sao trước, và giữ dữ liệu đang có trong <code>backups/before-restore-&lt;thời điểm&gt;</code>. Lần khôi phục bị ngắt do mất điện hoặc tiến trình bị tắt sẽ được hoàn tất ở lần khởi động sau. Nếu không hoàn tất được, Clark không khởi động và nói lý do; Clark không bao giờ bắt đầu lại với dữ liệu trống. Lệnh khôi phục bị từ chối khi Clark đang chạy hoặc đang khởi động trên thư mục đó, và mỗi lần chỉ một lần khởi động được nâng cấp dữ liệu.</p>
 <ul>
   <li>Những gì bạn gỡ sau bản sao lưu, như máy đã ghép hay một khoá, sẽ có lại. Hãy gỡ lại.</li>
   <li>Các trình duyệt phải đăng nhập lại. Hãy chạy thêm <code>clarkcant web revoke --all</code>.</li>
