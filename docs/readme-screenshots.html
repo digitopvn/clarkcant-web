@@ -67,6 +67,7 @@
           <li><a href="from-your-computer.html">Bring things in from your desktop</a></li>
           <li><a href="orb-tray.html">The Orb’s tray and quiet mode</a></li>
           <li><a href="photo-service.html">Photo edits with a service</a></li>
+          <li><a href="backups.html">Backups and updates</a></li>
       </ul>
     </nav>
 
@@ -75,6 +76,7 @@
 <h1>Put screenshots in a README</h1>
 <p class="lede">Ask Clark for pictures of your project’s website, keep the good ones and have them added to the README. You get a draft in a separate copy to look at first.</p>
 <p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1101" rel="noopener">screenshots from any signed-in browser</a>. It isn’t in a stable release yet, and details can still change.</p>
+<p>Parts of this page need ClarkCant 0.3.0-beta.6 or later.</p>
 
 <h2 id="before">Before you start</h2>
 <p>You can ask from the desktop app or from any <a href="browser-sign-in.html">browser you signed in with</a>. The computer that runs Clark needs:</p>
@@ -90,10 +92,12 @@
   <li>Say or type “Take some screenshots of the Atlas website.” Use your project’s exact name.</li>
   <li>If Clark asks, check the addresses it will open and confirm.</li>
   <li>Choose <strong>Preview screenshot</strong> or <strong>Preview 2 screenshots</strong> and look at each one.</li>
-  <li>Use <strong>Swap order</strong>, <strong>Omit</strong> or <strong>Retake</strong> until you like them. <strong>Undo</strong> takes back the last change.</li>
-  <li>Choose <strong>Attach both screenshots</strong> or <strong>Attach to next message</strong>.</li>
+  <li>Use <strong>Move earlier</strong>, <strong>Omit</strong> or <strong>Retake</strong> until you like them. <strong>Undo</strong> takes back the last change. You can also say it: “Swap pictures 1 and 3”, “Leave out the second picture”, “Bring back the homepage picture”.</li>
+  <li>Choose <strong>Attach all 2 screenshots</strong> (the number matches) or <strong>Attach to next message</strong>. When your request named the README, <strong>Put in the Atlas README</strong> attaches them and asks for the draft in one press.</li>
 </ol>
 <p>Previews last ten minutes at most. After that, ask for new ones. The overview has <a href="./#homepage-preview">the details of capturing and retaking</a>.</p>
+
+<p>A page that shows nothing without scripts is loaded a second time in a fresh, sandboxed browser profile where its own code may run. That code can only read from the page’s own address, with plain GET requests. One gap is known: what a page asks the browser to read ahead can reach that same address without being counted. The report says when something was refused.</p>
 
 <h2 id="add">Add them to the README</h2>
 <ol>
@@ -105,10 +109,21 @@
 <p>Your own README isn’t touched. Nothing is committed and nothing is pushed. To drop the draft’s changes, choose <strong>Undo edit in the separate checkout</strong>. You can attach one to eight PNG pictures, 8 MiB together.</p>
 <p>If the work stopped half way, ask again. Clark recognizes the pictures the README already shows and adds only the missing ones. Your other edits stay.</p>
 
+<h2 id="update">Update the pictures</h2>
+<p>Say “Update the screenshots in the README”. Clark takes new pictures of the homepage and a guide for you to review; name the pricing page to include it. A new picture replaces the line where Clark had put the earlier one. A line you wrote or changed stays, so that page then appears twice. The old picture files stay in the repository, and Undo brings the old lines back.</p>
+
+<h2 id="which">Which README, where and in what language</h2>
+<ul>
+  <li><strong>Which file:</strong> <code>README.md</code> by default. Ask for “the Vietnamese README”, “both READMEs” or, in a monorepo, “the README of packages/web in Atlas”. If that is unclear, Clark asks once.</li>
+  <li><strong>Where:</strong> at the end of your screenshots, gallery or demo section, also one laid out as an HTML or Markdown table. With no such section, or both a Demo and a Preview section, a new Screenshots section follows the introduction.</li>
+  <li><strong>Words:</strong> the heading and descriptions use the language of the README.</li>
+  <li><strong>Files:</strong> where the repository already keeps pictures, otherwise <code>docs/images/</code>. Nothing existing is overwritten.</li>
+</ul>
+
 <h2 id="dashboard">A page behind your own sign-in</h2>
 <p>Ask for both at once: “Take screenshots of the Atlas website and Atlas dashboard.” The website part finishes. The dashboard picture waits for you, because Clark never asks for your password. There are two ways to go on:</p>
 <ul>
-  <li><strong>From your screen.</strong> Open the same conversation in the desktop app, sign in to the dashboard yourself, then choose <strong>Capture the dashboard from my screen</strong> and drag a frame. First turn on <strong>Take a picture of an area</strong>, <strong>Keep a copy</strong> and <strong>Put it in messages</strong> under <a href="from-your-computer.html#permissions">From your computer</a>.</li>
+  <li><strong>From your screen.</strong> Open the same conversation in the desktop app, sign in to the dashboard yourself, then choose <strong>Add the dashboard picture</strong> in the preview and draw a frame (a browser that can share a screen asks which tab). <strong>Choose a picture I have</strong> takes a PNG, JPEG or WebP file instead. First turn on <strong>Take a picture of an area</strong>, <strong>Keep a copy</strong> and <strong>Put it in messages</strong> under <a href="from-your-computer.html#permissions">From your computer</a>.</li>
   <li><strong>In a terminal.</strong> Use <a href="./#dashboard-review">the masked dashboard review</a> on the computer that runs Clark.</li>
 </ul>
 <p>A picture from your screen is exactly what you framed. Clark covers nothing for you, so look for names, email addresses and numbers before you attach it. It expires together with the website pictures.</p>

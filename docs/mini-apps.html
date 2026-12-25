@@ -67,6 +67,7 @@
           <li><a href="from-your-computer.html">Bring things in from your desktop</a></li>
           <li><a href="orb-tray.html">The Orb’s tray and quiet mode</a></li>
           <li><a href="photo-service.html">Photo edits with a service</a></li>
+          <li><a href="backups.html">Backups and updates</a></li>
       </ul>
     </nav>
 
@@ -75,12 +76,15 @@
 <h1>Edit a mini-app and save it as a tool</h1>
 <p class="lede">When Clark answers with a table, a plan or a calculation, change it right there. Then keep it as a tool for the next set of data.</p>
 <p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1084" rel="noopener">editable tables</a>, <a href="https://github.com/digitopvn/clarkcant/pull/1085" rel="noopener">saved tools</a> and <a href="https://github.com/digitopvn/clarkcant/pull/1098" rel="noopener">units and dates in tables</a>. It isn’t in a stable release yet, and details can still change.</p>
+<p>Parts of this page need ClarkCant 0.3.0-beta.6 or later.</p>
 
 <h2 id="edit">Change a value</h2>
 <p>Type a new value in the table, or tell Clark what to change. Totals, charts and calculations that use it follow. In a <strong>Track</strong>, drag an item, or use <kbd>←</kbd> <kbd>→</kbd> to move it, <kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd> to change its length and <kbd>Esc</kbd> to cancel.</p>
 <p>A value marked <strong>assumed by Clark</strong> isn’t something you wrote, put in a text, CSV or PDF file, or typed in. Choose <strong>That’s right</strong> if it is correct, or change it. A value marked <strong>from a file, Clark says</strong> is one Clark says it read in a file it can’t check, such as a picture, a scan, a spreadsheet or a recording. Compare it with the file. Open <strong>Rules and where the data came from</strong> to see them all.</p>
 <p><strong>Undo</strong> and <strong>Redo</strong> go one step at a time through the last 50 changes. They still work after a restart.</p>
 <p>The conversation also keeps the mini-app as it first looked. If you are looking at that copy, choose <strong>Open current view</strong> to edit.</p>
+
+<p>Chips, a multi-select or the rows you select in one part can filter another. A bar, line or donut chart can group rows by a column, adding up a value or counting rows. A pick longer than 50 rows isn’t applied to the parts that follow, and Clark says so.</p>
 
 <h2 id="units-dates">Units and dates</h2>
 <p>A column can have a unit or a currency. Clark refuses a calculation that adds, subtracts or compares two different ones, and names both. To convert, multiply by a rate you trust, in a column or a number of its own.</p>

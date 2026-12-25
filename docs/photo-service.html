@@ -67,6 +67,7 @@
           <li><a href="from-your-computer.html">Bring things in from your desktop</a></li>
           <li><a href="orb-tray.html">The Orb’s tray and quiet mode</a></li>
           <li><a href="photo-service.html" aria-current="page">Photo edits with a service</a></li>
+          <li><a href="backups.html">Backups and updates</a></li>
       </ul>
     </nav>
 
@@ -75,6 +76,7 @@
 <h1>Remove things from a photo with an image service</h1>
 <p class="lede">Clark can fix brightness and fill simple backgrounds on your own device. For a busy background, you can let an outside image service do the removal. This is off until you set it up.</p>
 <p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1068" rel="noopener">the image service</a>. It isn’t in a stable release yet, and details can still change.</p>
+<p>Parts of this page need ClarkCant 0.3.0-beta.6 or later.</p>
 
 <p class="note">No paid service has been called in ClarkCant’s own tests. They used a local stand-in, so try it on a photo that doesn’t matter first.</p>
 
@@ -87,12 +89,12 @@
 
 <h2 id="remove">Remove something</h2>
 <ol>
-  <li>Attach a PNG, wait for the upload and open its editor, or type “Brighten this photo and remove the trash can”. Brightness changes at once on your device.</li>
+  <li>Attach a PNG, JPEG or WebP, wait for the upload and open its editor, or type “Brighten this photo and remove the trash can”. Brightness changes at once on your device.</li>
   <li>Draw a box around the object.</li>
   <li>Under <strong>Remove it with an image service</strong>, read what will be sent, where to and the listed price.</li>
   <li>The first time, choose <strong>Allow and send</strong>. After that Clark doesn’t ask again for this service.</li>
 </ol>
-<p>The service gets this version of the photo and the marked area. It doesn’t get the file name, your words or the conversation.</p>
+<p>The service gets this version of the photo and the marked area. It doesn’t get the file name, your words or the conversation. The service takes PNG, so for a JPEG or WebP your device makes a PNG copy first. Of a cropped photo only the visible part leaves, and of a photo too large for the service only the area around the object. Every send says which of these it is, with the size.</p>
 <p>You can go on editing or close the editor while you wait. The result is a separate version. Compare it, then choose <strong>Use this version</strong> or <strong>Discard result</strong>. Your original file never changes. Undo brings back the earlier edit, but no money.</p>
 <p>Photos with unfinished edits are listed above the message box under <strong>Photo edits to finish</strong>, also after a restart. Export the edited photo to keep it.</p>
 
@@ -104,7 +106,7 @@
 
 <h2 id="limits">Good to know</h2>
 <ul>
-  <li>Only PNG files work, with the same <a href="index.html#png-limits">limits as other photo edits</a>. The service takes photos of up to 4 million pixels.</li>
+  <li>PNG, JPEG and still WebP files work, with the same <a href="index.html#png-limits">limits as other photo edits</a>. The service takes photos of up to 4 million pixels.</li>
   <li>If you choose <strong>Stop waiting</strong>, the service may still charge you.</li>
 </ul>
     </main>

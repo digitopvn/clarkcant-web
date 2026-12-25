@@ -67,6 +67,7 @@
           <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
           <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
           <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
+          <li><a href="backups.html">Sao lưu và cập nhật</a></li>
       </ul>
     </nav>
 
@@ -75,10 +76,11 @@
 <h1>Giao việc cho Claude Code hoặc Codex</h1>
 <p class="lede">Nhờ Clark giao việc lập trình cho một agent bạn đã cài. Agent làm trong một bản sao riêng của dự án, còn bạn quyết định đưa gì về.</p>
 <p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1069" rel="noopener">agent lập trình</a>, <a href="https://github.com/digitopvn/clarkcant/pull/1083" rel="noopener">agent được giữ trong bản sao</a> và <a href="https://github.com/digitopvn/clarkcant/pull/1099" rel="noopener">bắt đầu từ nhánh bạn gọi tên</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
+<p>Một số phần trong trang này cần ClarkCant 0.3.0-beta.6 trở lên.</p>
 
 <h2 id="start">Giao một việc</h2>
 <ol>
-  <li>Cài Claude Code hoặc Codex trên máy chạy Clark, rồi đăng nhập một lần trong terminal.</li>
+  <li>Cài Claude Code hoặc Codex trên máy chạy Clark, rồi đăng nhập một lần trong terminal. Trên Windows, bản cài bằng npm hoặc pnpm cũng dùng được.</li>
   <li>Mở Cài đặt → Kiểm soát, tìm phần <strong>Agent lập trình trên máy này</strong>. Agent phải hiện <strong>Sẵn sàng</strong>.</li>
   <li>Gọi tên agent và dự án trong tin nhắn: “Nhờ Codex sửa test ngày tháng đang lỗi trong Atlas.”</li>
 </ol>
@@ -110,13 +112,28 @@
 <p>Dừng việc này như dừng mọi việc khác trong Clark. “Đã yêu cầu dừng” nghĩa là Clark đã gửi yêu cầu. “Đã dừng” nghĩa là agent và các lệnh nó chạy đã kết thúc. Khi có hai agent đang chạy mà bạn chỉ nói “dừng”, Clark hỏi dừng agent nào. Hãy trả lời bằng số hoặc tên của nó, agent còn lại vẫn làm tiếp.</p>
 <p>Nếu Clark khởi động lại giữa chừng, Clark không tự chạy lại agent. Kết quả được ghi là chưa rõ và bạn chọn: tiếp tục phiên cũ, hoặc bắt đầu phiên mới từ các tệp nó để lại.</p>
 
+<p>Khi agent đang làm, danh sách việc đang chạy, thẻ của nó trên canvas và điện thoại hiện dòng cuối nó viết, đặt trong dấu trích kèm tên agent. Đó là lời của agent, không phải của Clark.</p>
+
 <h2 id="review">Xem đúng phần thay đổi</h2>
 <ol>
   <li>Ở kết quả, chọn <strong>Đối chiếu phiên bản Git</strong>. Clark kiểm tra bản sao còn khớp với lúc agent làm xong hay không.</li>
   <li>Chọn <strong>Xem bản vá hiện tại</strong> để đọc từng dòng thay đổi. Bản vá trên 32 KiB không mở được ở đây. Hãy mở thư mục của bản sao và đọc tại đó.</li>
   <li>Muốn có thêm ý kiến, hãy nhờ agent còn lại: “Nhờ Claude xem lại phần Codex vừa làm.”</li>
 </ol>
-<p>Mỗi lần xem lại gắn với đúng một thay đổi, tối đa 128 KiB. Nếu sau đó tệp đổi, nhận xét được ghi là dành cho bản trước. Việc xem lại không bao giờ sửa dự án của bạn: bạn tự đưa phần đã làm vào.</p>
+<p>Mỗi lần xem lại gắn với đúng một thay đổi, tối đa 128 KiB. Nếu sau đó tệp đổi, nhận xét được ghi là dành cho bản trước. Việc xem lại không bao giờ sửa dự án của bạn.</p>
+
+<h2 id="bring">Đưa thay đổi vào dự án</h2>
+<p>Những gì agent làm chưa nằm trong thư mục của bạn cho tới khi bạn đưa vào. Hãy nhờ Clark, hoặc ở kết quả chọn <strong>Dùng thay đổi này trong dự án</strong>. Bạn thấy từng tệp đã đổi và bỏ bớt được.</p>
+<ul>
+  <li>Tệp được ghi vào thư mục dự án, trên nhánh đang mở. Không commit gì, và phần bạn đang làm dở vẫn còn.</li>
+  <li>Nếu bạn và agent sửa cùng một tệp ở những chỗ khác nhau, hai phần được ghép lại. Nếu bạn đã sửa đúng những dòng đó, chưa ghi gì và Clark nêu tên tệp. Bỏ chọn chúng để đưa phần còn lại vào.</li>
+  <li>Một số tệp không ghi thay bạn được, như liên kết hoặc tệp quá lớn. Danh sách nói rõ lý do.</li>
+  <li><strong>Lấy ra khỏi dự án</strong> gỡ những gì đã đưa vào. Tệp bạn đã sửa tiếp được giữ nguyên.</li>
+</ul>
+
+<h2 id="follow-up">Agent này xong rồi tới agent kia</h2>
+<p>Hãy nói “Khi Claude xong thì Codex rà lại”. Việc thứ hai chờ, và chỉ bắt đầu khi việc đầu thành công. Nó nằm trong danh sách việc đang chạy, bạn dừng được ở đó, và khởi động lại Clark thì nó vẫn chờ.</p>
+<p>Nếu việc đầu thất bại, bị dừng hoặc chưa rõ kết quả, không có gì bắt đầu. Clark nói lý do và đưa một nút để vẫn chạy. Nói cho Clark biết cũng được, nhưng phải là lời nhờ rõ ràng. Tối đa mười việc được chờ.</p>
 
 <h2 id="copies">Dọn các bản sao</h2>
 <p>Bản sao ở lại cho tới khi bạn xoá, cùng với các gói agent đã tải về cho nó. <strong>Bản sao agent đã làm việc</strong>, trong Cài đặt → Kiểm soát, liệt kê từng bản kèm dung lượng và phần việc chỉ có ở đó. Chọn <strong>Mở thư mục</strong> hoặc <strong>Xoá</strong>.</p>

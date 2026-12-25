@@ -67,6 +67,7 @@
           <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
           <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
           <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
+          <li><a href="backups.html">Sao lưu và cập nhật</a></li>
       </ul>
     </nav>
 
@@ -75,6 +76,7 @@
 <h1>Dùng hai máy cùng nhau</h1>
 <p class="lede">Ghép hai máy đều có Clark thì Clark chạy được việc trên máy có sẵn tệp hoặc công cụ cần dùng. Mỗi máy vẫn giữ tệp, khoá và quyền riêng.</p>
 <p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1086" rel="noopener">tính năng ghép máy</a> và <a href="https://github.com/digitopvn/clarkcant/pull/1097" rel="noopener">con số để so</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
+<p>Một số phần trong trang này cần ClarkCant 0.3.0-beta.6 trở lên.</p>
 
 <h2 id="before">Trước khi bắt đầu</h2>
 <p>Cài Clark trên cả hai máy, mỗi máy có dữ liệu riêng. Đừng bao giờ chép thư mục dữ liệu từ máy này sang máy kia. Hai máy phải gọi được tới nhau qua một mạng bạn tin tưởng, ví dụ VPN. Trong thư mục mã nguồn, khởi động Clark trên mỗi máy với một tên và địa chỉ của chính nó trong mạng đó:</p>
@@ -97,7 +99,10 @@
 <p>Chọn <strong>Ngừng ghép</strong> ở cùng chỗ đó. Việc ghép kết thúc trên cả hai máy: việc đã giao qua lại được dừng, và những gì bạn từng cho phép bị rút lại. Nếu máy kia đang tắt, Clark báo cho nó khi gọi được trở lại, trong vài giờ và chỉ khi Clark ở máy này vẫn chạy. Nếu bạn ghép lại hai máy, chưa có gì được phép cho tới khi bạn nói.</p>
 
 <h2 id="allow">Cho phép chạy việc trên máy kia</h2>
-<p>Ghép máy chưa cho phép điều gì. Trên máy sẽ làm việc, hãy nói cho Clark biết máy kia được dùng gì, ví dụ: “Cho máy studio chạy việc ở đây trong thư mục Atlas.” Hãy nêu rõ thư mục hoặc kho mã, và nói kết quả có được gửi về hay không. Nói lại lần nữa sẽ thay điều đã cho phép. “Thôi cho máy studio chạy việc ở đây” sẽ rút lại.</p>
+<p>Ghép máy chưa cho phép điều gì. Trên máy sẽ làm việc, mở Cài đặt → Thiết bị &amp; Giọng nói rồi chọn <strong>Cho chạy việc ở đây</strong> dưới tên máy kia. Chọn một dự án hoặc thư mục, và chọn <strong>Chỉ xem</strong> hoặc <strong>Xem và sửa</strong>. Với <strong>Xem và sửa</strong>, việc máy đó giao được sửa tệp trong thư mục này mà không hỏi bạn. Các việc khác, như gửi đi hay xoá, vẫn chờ bạn đồng ý.</p>
+<p>Bạn cũng có thể nói với Clark: “Cho máy studio chạy việc ở đây trong thư mục Atlas.” Việc cho gửi kết quả về thì chỉ nói bằng lời mới cho được.</p>
+<p><strong>Thôi cho phép</strong> rút lại. Việc chưa bắt đầu sẽ không bắt đầu, việc đang làm vẫn chạy tới khi bạn dừng, và Clark nói có bao nhiêu việc mỗi loại. <strong>Cho phép lại như cũ</strong> khôi phục.</p>
+<p class="note">Máy đã ghép không bao giờ được vào thư mục dữ liệu của Clark, mọi thứ bên trong nó, hay một thư mục chứa nó, chẳng hạn thư mục người dùng của bạn. Thư mục đó giữ khoá truy cập của Clark và các cuộc trò chuyện của bạn.</p>
 
 <h2 id="run">Chọn máy làm việc</h2>
 <ul>
