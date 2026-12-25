@@ -67,6 +67,7 @@
           <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
           <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
           <li><a href="photo-service.html" aria-current="page">Chỉnh ảnh bằng dịch vụ</a></li>
+          <li><a href="backups.html">Sao lưu và cập nhật</a></li>
       </ul>
     </nav>
 
@@ -75,6 +76,7 @@
 <h1>Xóa vật thể khỏi ảnh bằng dịch vụ ảnh</h1>
 <p class="lede">Clark chỉnh được độ sáng và lấp nền đơn giản ngay trên thiết bị của bạn. Với nền phức tạp, bạn có thể để một dịch vụ ảnh bên ngoài xóa giúp. Tính năng này tắt cho tới khi bạn thiết lập.</p>
 <p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1068" rel="noopener">dịch vụ ảnh</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
+<p>Một số phần trong trang này cần ClarkCant 0.3.0-beta.6 trở lên.</p>
 
 <p class="note">Các bài thử của ClarkCant chưa gọi dịch vụ trả phí nào. Chúng dùng một bản giả lập trên máy, nên trước hết hãy thử với một ảnh không quan trọng.</p>
 
@@ -87,12 +89,12 @@
 
 <h2 id="remove">Xóa một vật thể</h2>
 <ol>
-  <li>Đính kèm một ảnh PNG, đợi tải lên xong rồi mở trình chỉnh ảnh, hoặc gõ “Làm sáng ảnh này, xoá thùng rác bên cạnh”. Độ sáng đổi ngay trên thiết bị của bạn.</li>
+  <li>Đính kèm một ảnh PNG, JPEG hoặc WebP, đợi tải lên xong rồi mở trình chỉnh ảnh, hoặc gõ “Làm sáng ảnh này, xoá thùng rác bên cạnh”. Độ sáng đổi ngay trên thiết bị của bạn.</li>
   <li>Khoanh vùng quanh vật thể.</li>
   <li>Ở phần <strong>Xóa bằng dịch vụ ảnh</strong>, đọc xem sẽ gửi gì, gửi đi đâu và giá niêm yết.</li>
   <li>Lần đầu, chọn <strong>Cho phép và gửi</strong>. Từ lần sau, Clark không hỏi lại với dịch vụ này.</li>
 </ol>
-<p>Dịch vụ nhận bản ảnh này và vùng đã khoanh. Dịch vụ không nhận tên tệp, lời của bạn hay cuộc trò chuyện.</p>
+<p>Dịch vụ nhận bản ảnh này và vùng đã khoanh. Dịch vụ không nhận tên tệp, lời của bạn hay cuộc trò chuyện. Dịch vụ nhận PNG, nên với JPEG hoặc WebP, thiết bị của bạn tạo trước một bản PNG. Ảnh đã cắt thì chỉ phần đang hiện được gửi, ảnh quá lớn thì chỉ vùng quanh vật thể. Lần gửi nào cũng nói rõ gửi phần nào và kích thước.</p>
 <p>Trong lúc chờ, bạn chỉnh tiếp hoặc đóng trình chỉnh ảnh đều được. Kết quả là một bản riêng. Hãy so sánh rồi chọn <strong>Dùng bản này</strong> hoặc <strong>Bỏ kết quả</strong>. Tệp gốc của bạn không bao giờ thay đổi. Hoàn tác đưa lại bản chỉnh trước, nhưng không hoàn tiền.</p>
 <p>Ảnh đang chỉnh dở nằm phía trên ô soạn tin, ở mục <strong>Ảnh đang chỉnh dở</strong>, kể cả sau khi khởi động lại. Hãy xuất ảnh đã sửa để giữ nó.</p>
 
@@ -104,7 +106,7 @@
 
 <h2 id="limits">Nên biết</h2>
 <ul>
-  <li>Chỉ dùng được tệp PNG, với cùng <a href="index.html#png-limits">giới hạn như các lần chỉnh ảnh khác</a>. Dịch vụ nhận ảnh tối đa 4 triệu điểm ảnh.</li>
+  <li>Dùng được tệp PNG, JPEG và WebP tĩnh, với cùng <a href="index.html#png-limits">giới hạn như các lần chỉnh ảnh khác</a>. Dịch vụ nhận ảnh tối đa 4 triệu điểm ảnh.</li>
   <li>Nếu bạn chọn <strong>Không chờ nữa</strong>, dịch vụ vẫn có thể tính phí.</li>
 </ul>
     </main>

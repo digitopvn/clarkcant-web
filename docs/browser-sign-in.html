@@ -67,6 +67,7 @@
           <li><a href="from-your-computer.html">Bring things in from your desktop</a></li>
           <li><a href="orb-tray.html">The Orb’s tray and quiet mode</a></li>
           <li><a href="photo-service.html">Photo edits with a service</a></li>
+          <li><a href="backups.html">Backups and updates</a></li>
       </ul>
     </nav>
 
@@ -75,6 +76,7 @@
 <h1>Use Clark on a server from your browser</h1>
 <p class="lede">Run Clark on a server or a computer without a screen, and use it from a browser on your laptop or phone. Work goes on after you close the browser.</p>
 <p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1067" rel="noopener">browser sign-in</a>. It isn’t in a stable release yet, and details can still change.</p>
+<p>Parts of this page need ClarkCant 0.3.0-beta.6 or later.</p>
 
 <h2 id="reach">Make Clark reachable</h2>
 <p>By default Clark answers only on the computer it runs on. Choose one way in:</p>
@@ -86,7 +88,7 @@
     <tr><td>Private network, such as a VPN</td><td>Start Clark with <code>--host &lt;the server’s address on it&gt; --trusted-network</code>. The microphone and the copy buttons need HTTPS, so they don’t work this way.</td></tr>
   </tbody>
 </table></div>
-<p>The <a href="https://github.com/digitopvn/clarkcant/blob/dev/docs/installation.md#headless-server-and-a-browser" rel="noopener">installation guide</a> has the proxy settings and a Docker setup with a domain name.</p>
+<p>The <a href="https://github.com/digitopvn/clarkcant/blob/dev/docs/installation.md#headless-server-and-a-browser" rel="noopener">installation guide</a> has the proxy settings, a Docker setup with a domain name, and ready Caddy, nginx and systemd examples without Docker.</p>
 
 <h2 id="sign-in">Sign in</h2>
 <ol>
@@ -103,6 +105,14 @@
   <li>Open the link it prints in your browser. If the page asks for a code, enter the one printed with the link and choose <strong>Sign in</strong>.</li>
 </ol>
 <p>Each code signs in one browser, once, within 10 minutes. If you open Clark at another address than the link shows, add it to the command, for example <code>--origin http://127.0.0.1:9000</code>. On a private network, add <code>--url http://&lt;the server’s address&gt;:8765</code>.</p>
+
+<h2 id="phone">Add a phone</h2>
+<p>In the desktop app, or in the window that opens at the node’s own address on that computer, open Settings → Devices &amp; Voice and choose <strong>Add a phone</strong>. Clark shows a one-time sign-in link as a QR code and as text, with the minutes left. It disappears once it is used, expires or you cancel it. Anyone who opens it gets into your Clark, so don’t send it to anyone else.</p>
+<p>The phone needs an address it can open: <code>--public-origin</code>, or <code>--trusted-network</code> with the phone on the same private network. Without one, Clark says so. A browser that signed in with a code can’t add another device. There, and on a server without a screen, use the command above.</p>
+
+<h2 id="desktop">Open it in the desktop app</h2>
+<p>The desktop app can open a Clark that runs on another computer. In Settings → Devices &amp; Voice, under <strong>Clark on another computer</strong>, paste the sign-in link or the server’s address. It opens in its own window that names that computer. Clark there uses that computer’s files and apps, and the page gets nothing from your desktop app. The app keeps the address, never the code. <strong>Forget</strong> removes its sign-in. This doesn’t pair the two computers.</p>
+<p>It opens <code>https://</code> addresses with a certificate it can check, and plain <code>http://</code> only on this computer or a private network. This was tested with two nodes on one Linux machine, not yet on two computers, macOS or Windows.</p>
 
 <h2 id="end">End a session</h2>
 <p>Open Settings → Devices &amp; Voice → <strong>Signed-in browsers</strong>. Choose <strong>Sign out</strong> beside a browser, <strong>Sign out every other browser</strong> or <strong>Sign out every browser</strong>. From the server, use:</p>

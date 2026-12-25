@@ -67,6 +67,7 @@
           <li><a href="from-your-computer.html">Bring things in from your desktop</a></li>
           <li><a href="orb-tray.html">The Orb’s tray and quiet mode</a></li>
           <li><a href="photo-service.html">Photo edits with a service</a></li>
+          <li><a href="backups.html">Backups and updates</a></li>
       </ul>
     </nav>
 
@@ -75,6 +76,7 @@
 <h1>Use two computers together</h1>
 <p class="lede">Pair two computers that both run Clark, and Clark can run work on the one that has the files or the tools for it. Each computer keeps its own files, keys and permissions.</p>
 <p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1086" rel="noopener">paired computers</a> and <a href="https://github.com/digitopvn/clarkcant/pull/1097" rel="noopener">the number to compare</a>. It isn’t in a stable release yet, and details can still change.</p>
+<p>Parts of this page need ClarkCant 0.3.0-beta.6 or later.</p>
 
 <h2 id="before">Before you start</h2>
 <p>Install Clark on both computers, each with its own data. Never copy the data folder from one to the other. Each has to reach the other over a network you trust, such as a VPN. From a checkout, start Clark on each with a name and its own address on that network:</p>
@@ -97,7 +99,10 @@
 <p>Choose <strong>Stop pairing</strong> in the same place. It ends on both computers: work handed over between them is stopped, and what you allowed is taken back. If the other computer is off, Clark tells it when it can be reached again, for some hours and only while Clark keeps running here. If you pair the two again, nothing is allowed until you say so.</p>
 
 <h2 id="allow">Allow work on the other computer</h2>
-<p>Pairing alone allows nothing. On the computer that will do the work, tell Clark what the other one may use, for example: “Let the studio computer run work here in the Atlas folder.” Name the folders or repositories, and say whether results may be sent back. Saying it again replaces what you allowed. “Stop letting the studio computer run work here” takes it back.</p>
+<p>Pairing alone allows nothing. On the computer that will do the work, open Settings → Devices &amp; Voice and choose <strong>Let it work here</strong> under the other computer. Pick a project or a folder, and <strong>Look only</strong> or <strong>Look and change</strong>. With <strong>Look and change</strong>, work it hands over may change files in that folder without asking you. Anything else, such as sending or deleting, still waits for your yes.</p>
+<p>You can also just tell Clark: “Let the studio computer run work here in the Atlas folder.” Only words can allow sending results back.</p>
+<p><strong>Stop allowing</strong> takes it back. Work that hasn’t started won’t start, work already running goes on until you stop it, and Clark says how much of each there is. <strong>Allow again as before</strong> restores it.</p>
+<p class="note">A paired computer is never let into Clark’s data folder, anything inside it, or a folder that contains it, such as your home folder. That folder holds Clark’s access token and your conversations.</p>
 
 <h2 id="run">Choose which computer does the work</h2>
 <ul>

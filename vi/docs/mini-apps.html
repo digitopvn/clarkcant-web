@@ -67,6 +67,7 @@
           <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
           <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
           <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
+          <li><a href="backups.html">Sao lưu và cập nhật</a></li>
       </ul>
     </nav>
 
@@ -75,12 +76,15 @@
 <h1>Sửa mini-app và lưu thành công cụ</h1>
 <p class="lede">Khi Clark trả lời bằng một bảng, một kế hoạch hay một phép tính, bạn sửa được ngay tại đó. Sau đó hãy lưu thành công cụ để dùng cho bộ dữ liệu tiếp theo.</p>
 <p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1084" rel="noopener">bảng sửa được</a>, <a href="https://github.com/digitopvn/clarkcant/pull/1085" rel="noopener">công cụ đã lưu</a> và <a href="https://github.com/digitopvn/clarkcant/pull/1098" rel="noopener">đơn vị và ngày trong bảng</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
+<p>Một số phần trong trang này cần ClarkCant 0.3.0-beta.6 trở lên.</p>
 
 <h2 id="edit">Sửa một giá trị</h2>
 <p>Gõ giá trị mới vào bảng, hoặc nói cho Clark biết cần đổi gì. Tổng, biểu đồ và phép tính dùng giá trị đó sẽ đổi theo. Trong <strong>Dải thời gian</strong>, hãy kéo một mục, hoặc dùng <kbd>←</kbd> <kbd>→</kbd> để dời, <kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd> để đổi độ dài và <kbd>Esc</kbd> để bỏ.</p>
 <p>Giá trị có ghi <strong>Clark giả định</strong> là giá trị bạn không viết ra, không có trong tệp văn bản, CSV hay PDF bạn gửi, và cũng không tự gõ vào. Chọn <strong>Đúng rồi</strong> nếu nó đúng, hoặc sửa lại. Giá trị có ghi <strong>Clark nói là từ tệp</strong> là giá trị Clark nói đã đọc trong một tệp mà nó không kiểm tra lại được, như ảnh, bản quét, bảng tính hay bản ghi âm. Hãy so lại với tệp. Mở <strong>Quy tắc và nguồn dữ liệu</strong> để xem tất cả.</p>
 <p><strong>Hoàn tác</strong> và <strong>Làm lại</strong> đi từng bước qua 50 thay đổi gần nhất. Khởi động lại rồi vẫn dùng được.</p>
 <p>Cuộc trò chuyện cũng giữ mini-app như lúc đầu. Nếu bạn đang xem bản đó, chọn <strong>Mở bản hiện tại</strong> để sửa.</p>
+
+<p>Thẻ lọc, ô chọn nhiều giá trị hoặc các dòng bạn chọn ở phần này có thể lọc phần khác. Biểu đồ cột, đường hay tròn khuyết có thể nhóm dòng theo một cột, cộng một giá trị hoặc đếm số dòng. Chọn quá 50 dòng thì phần sau không đổi theo, và Clark báo cho bạn.</p>
 
 <h2 id="units-dates">Đơn vị và ngày</h2>
 <p>Một cột có thể có đơn vị hoặc loại tiền. Clark từ chối phép tính cộng, trừ hay so sánh hai đơn vị khác nhau, và nêu tên cả hai. Muốn quy đổi, hãy nhân với một tỷ lệ bạn tin, đặt ở một cột hoặc một số riêng.</p>

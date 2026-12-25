@@ -67,6 +67,7 @@
           <li><a href="from-your-computer.html">Bring things in from your desktop</a></li>
           <li><a href="orb-tray.html">The Orb’s tray and quiet mode</a></li>
           <li><a href="photo-service.html">Photo edits with a service</a></li>
+          <li><a href="backups.html">Backups and updates</a></li>
       </ul>
     </nav>
 
@@ -75,6 +76,7 @@
 <h1>The canvas</h1>
 <p class="lede">Lay out results, files and notes side by side, and come back to them later. You never have to use it: everything still works in chat.</p>
 <p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1088" rel="noopener">the canvas</a>. It isn’t in a stable release yet, and details can still change.</p>
+<p>Parts of this page need ClarkCant 0.3.0-beta.6 or later.</p>
 
 <h2 id="open">Open and close it</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -102,7 +104,7 @@
     <tr><td>Select</td><td><kbd>Space</kbd>; <kbd>Shift</kbd> + <kbd>Space</kbd> for a range; <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>A</kbd> for all</td><td>“Select 2 to 5 except 3 on the canvas”</td></tr>
     <tr><td>Group</td><td><kbd>G</kbd>; <kbd>Shift</kbd> + <kbd>G</kbd> to ungroup</td><td>“Group the selected items”</td></tr>
     <tr><td>Tidy up</td><td><kbd>T</kbd></td><td>“Tidy the canvas”</td></tr>
-    <tr><td>Undo</td><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Z</kbd></td><td>“Undo the layout”, for the last arrangement</td></tr>
+    <tr><td>Undo</td><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Z</kbd></td><td>“Undo”, with the canvas in front. <kbd>Shift</kbd> with the shortcut does it again</td></tr>
     <tr><td>Move or resize</td><td><kbd>Shift</kbd> + arrows; <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Shift</kbd> + arrows</td><td>–</td></tr>
     <tr><td>Open, rename, remove</td><td><kbd>Enter</kbd>, <kbd>F2</kbd>, <kbd>Delete</kbd></td><td>–</td></tr>
     <tr><td>See everything</td><td><kbd>0</kbd></td><td>–</td></tr>
@@ -110,6 +112,16 @@
 </table></div>
 <p>With a mouse, drag items, or choose <strong>Drag to select</strong> and draw around them. Choose <strong>Show as a list</strong> to see the number of each item and to work without dragging. <strong>Pin in place</strong> keeps an item where it is when you tidy up. <strong>Note beside it</strong> writes a note about the selected item.</p>
 <p>You can also say “delete the one on the left”, or choose <strong>Number things to choose</strong> to number everything you see. See <a href="pointing.html">Point and choose by number</a>.</p>
+
+<h2 id="ask">Ask for changes</h2>
+<p>What your hand can do on the canvas, you can also ask for, typed or spoken: remove one thing, several or all of them, move them to a side or beside another thing, resize, pin, unpin, rename, group, ungroup, tidy up, choose, bring to the front or send behind, and write a note. There are no phrases to learn. A sentence the canvas knows is done at once, and Clark handles the rest.</p>
+<ul>
+  <li><strong>One request is one step.</strong> “Open the price table, then remove the note” is done in that order. If one part is unclear or can’t be done, Clark asks first and nothing changes.</li>
+  <li><strong>No confirmation, also when you remove everything.</strong> Clark says how many things it changed, and one “Undo” brings all of it back. What comes back is the same thing, so whatever pointed at it still does.</li>
+  <li><strong>Pinned things stay put.</strong> Clark says so when you name one, and leaves them out when you mean everything.</li>
+  <li><strong>Only you can ask.</strong> Background work, a button in a mini-app, a paired computer, a program and a coding agent can’t change the canvas this way.</li>
+</ul>
+<p>Correct yourself in the same sentence (“delete the one on the left, no, the one on the right”), or say “never mind”. Undo and redo still work after you reload. They only take back changes this screen made, and leave alone what was changed since. “Restore what I deleted” brings back what you removed last.</p>
 
 <h2 id="limits">Good to know</h2>
 <ul>

@@ -67,6 +67,7 @@
           <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
           <li><a href="orb-tray.html" aria-current="page">Khay trên Orb và tắt tiếng</a></li>
           <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
+          <li><a href="backups.html">Sao lưu và cập nhật</a></li>
       </ul>
     </nav>
 
@@ -75,6 +76,7 @@
 <h1>Nói về tệp ngay trên Orb, hoặc để Clark im lặng</h1>
 <p class="lede">Khi khung chat đang đóng, Orb có một khay nhỏ giữ những thứ mà câu tiếp theo của bạn nói tới. Chọn bốn ảnh, nói việc cần làm, rồi nhận kết quả ngay ở đó.</p>
 <p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1105" rel="noopener">khay ngữ cảnh</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
+<p>Một số phần trong trang này cần ClarkCant 0.3.0-beta.6 trở lên.</p>
 
 <h2 id="try">Thử với vài ảnh chụp màn hình</h2>
 <ol>
@@ -87,6 +89,8 @@
 <p>Câu trả lời của Clark hiện thành phụ đề trên Orb. Khi có câu hỏi cần trả lời, việc cần duyệt hoặc bản nháp đã xong, nó hiện bên dưới phụ đề kèm các nút của nó. Mini-app vẫn nằm trong chat và trên <a href="canvas.html">canvas</a>.</p>
 <p>Lấy được phần đang chọn từ ứng dụng nào thì <a href="from-your-computer.html#systems">tùy hệ điều hành</a>. Trên Linux, hãy mở <strong>Thêm ảnh hoặc tệp</strong> trên Orb rồi chọn <strong>Ảnh chụp mới nhất</strong>.</p>
 <p>Muốn nói thì cần có khoá của một dịch vụ giọng nói, có thể tốn phí, và quyền dùng micro.</p>
+
+<p>Các nút trên Orb nhỏ là một hàng biểu tượng đều nhau. Rê chuột vào nút để xem tên.</p>
 
 <h2 id="tray">Đọc khay ngữ cảnh</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -106,6 +110,7 @@
   <tbody>
     <tr><td>Đính kèm những mục đang chờ</td><td><code>/tray attach</code></td></tr>
     <tr><td>Bỏ một mục</td><td>“Bỏ ảnh thứ hai” hoặc <code>/tray remove 2</code></td></tr>
+    <tr><td>Bỏ nhiều mục</td><td>“Bỏ ảnh 2 và 3” hoặc “Bỏ hai ảnh cuối”; cũng có thể nói bỏ tất cả trừ vài số. Bỏ hết các mục được gọi, hoặc không bỏ gì nếu có số không tồn tại</td></tr>
     <tr><td>Ghim một mục</td><td>“Ghim ảnh thứ nhất” hoặc <code>/tray pin 1</code></td></tr>
     <tr><td>Bỏ ghim</td><td><code>/tray unpin</code></td></tr>
     <tr><td>Bỏ tất cả</td><td>“Dọn khay” hoặc <code>/tray clear</code></td></tr>

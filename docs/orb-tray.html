@@ -67,6 +67,7 @@
           <li><a href="from-your-computer.html">Bring things in from your desktop</a></li>
           <li><a href="orb-tray.html" aria-current="page">The Orb’s tray and quiet mode</a></li>
           <li><a href="photo-service.html">Photo edits with a service</a></li>
+          <li><a href="backups.html">Backups and updates</a></li>
       </ul>
     </nav>
 
@@ -75,6 +76,7 @@
 <h1>Talk about files on the Orb, or keep Clark quiet</h1>
 <p class="lede">With the chat closed, the Orb carries a small tray of what your next sentence is about. Select four pictures, say what you want, and get the answer in the same place.</p>
 <p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1105" rel="noopener">the context tray</a>. It isn’t in a stable release yet, and details can still change.</p>
+<p>Parts of this page need ClarkCant 0.3.0-beta.6 or later.</p>
 
 <h2 id="try">Try it with a few screenshots</h2>
 <ol>
@@ -87,6 +89,8 @@
 <p>Clark’s reply shows as a caption on the Orb. When there is a question to answer, something to approve or a finished draft to look at, it appears below the caption with its own buttons. Mini-apps stay in chat and on <a href="canvas.html">the canvas</a>.</p>
 <p>Which apps you can take a selection from <a href="from-your-computer.html#systems">depends on your system</a>. On Linux, open <strong>Add a picture or file</strong> on the Orb and choose <strong>Latest screenshots</strong> instead.</p>
 <p>Speaking needs a key for a voice service, which may cost money, and permission to use the microphone.</p>
+
+<p>The buttons on the small Orb are one even row of icons. Point at one to see its name.</p>
 
 <h2 id="tray">Read the tray</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -106,6 +110,7 @@
   <tbody>
     <tr><td>Attach what waits</td><td><code>/tray attach</code></td></tr>
     <tr><td>Remove one</td><td>“Remove the second picture” or <code>/tray remove 2</code></td></tr>
+    <tr><td>Remove several</td><td>“Remove pictures 2 and 3”, “Remove the last two pictures” or “everything but the first”. All of them go, or none if a number isn’t there</td></tr>
     <tr><td>Pin one</td><td>“Pin the first picture” or <code>/tray pin 1</code></td></tr>
     <tr><td>Unpin</td><td><code>/tray unpin</code></td></tr>
     <tr><td>Remove everything</td><td>“Clear the tray” or <code>/tray clear</code></td></tr>

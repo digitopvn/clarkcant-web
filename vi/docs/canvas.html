@@ -67,6 +67,7 @@
           <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
           <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
           <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
+          <li><a href="backups.html">Sao lưu và cập nhật</a></li>
       </ul>
     </nav>
 
@@ -75,6 +76,7 @@
 <h1>Canvas</h1>
 <p class="lede">Đặt kết quả, tệp và ghi chú cạnh nhau rồi quay lại khi cần. Bạn không bắt buộc phải dùng canvas: mọi việc vẫn làm được trong chat.</p>
 <p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1088" rel="noopener">canvas</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
+<p>Một số phần trong trang này cần ClarkCant 0.3.0-beta.6 trở lên.</p>
 
 <h2 id="open">Mở và đóng</h2>
 <div class="table-wrap" tabindex="0"><table>
@@ -102,7 +104,7 @@
     <tr><td>Chọn</td><td><kbd>Space</kbd>; <kbd>Shift</kbd> + <kbd>Space</kbd> để chọn một dải; <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>A</kbd> để chọn hết</td><td>“Chọn 2 đến 5 trừ 3 trên canvas”</td></tr>
     <tr><td>Nhóm</td><td><kbd>G</kbd>; <kbd>Shift</kbd> + <kbd>G</kbd> để tách nhóm</td><td>“Nhóm các mục đã chọn”</td></tr>
     <tr><td>Sắp xếp gọn</td><td><kbd>T</kbd></td><td>“Dọn gọn canvas”</td></tr>
-    <tr><td>Hoàn tác</td><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Z</kbd></td><td>“Hoàn tác sắp xếp”, cho lần sắp xếp gần nhất</td></tr>
+    <tr><td>Hoàn tác</td><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Z</kbd></td><td>“Hoàn tác”, khi đang ở canvas. Thêm <kbd>Shift</kbd> vào phím tắt để làm lại</td></tr>
     <tr><td>Di chuyển hoặc đổi cỡ</td><td><kbd>Shift</kbd> + phím mũi tên; <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Shift</kbd> + phím mũi tên</td><td>–</td></tr>
     <tr><td>Mở, đổi tên, gỡ</td><td><kbd>Enter</kbd>, <kbd>F2</kbd>, <kbd>Delete</kbd></td><td>–</td></tr>
     <tr><td>Xem toàn bộ</td><td><kbd>0</kbd></td><td>–</td></tr>
@@ -110,6 +112,16 @@
 </table></div>
 <p>Dùng chuột thì kéo các mục, hoặc chọn <strong>Khoanh để chọn</strong> rồi vẽ quanh chúng. Chọn <strong>Xem dạng danh sách</strong> để thấy số của từng mục và làm việc mà không cần kéo. <strong>Ghim tại chỗ</strong> giữ nguyên chỗ của một mục khi bạn sắp xếp gọn lại. <strong>Ghi chú bên cạnh</strong> viết ghi chú về mục đang chọn.</p>
 <p>Bạn cũng có thể nói “xóa cái bên trái”, hoặc chọn <strong>Đánh số để chọn</strong> để đánh số mọi thứ đang thấy. Xem <a href="pointing.html">Chỉ vào và chọn theo số</a>.</p>
+
+<h2 id="ask">Nhờ thay đổi canvas</h2>
+<p>Việc gì tay bạn làm được trên canvas thì bạn cũng nhờ được, bằng chữ hoặc lời nói: gỡ một, vài hoặc tất cả mục, dời sang một phía hoặc đến cạnh mục khác, đổi cỡ, ghim, bỏ ghim, đổi tên, nhóm, tách nhóm, sắp xếp gọn, chọn, đưa lên trước hoặc ra sau, và viết ghi chú. Không có câu lệnh nào phải học. Câu canvas hiểu được thì làm ngay, phần còn lại Clark lo.</p>
+<ul>
+  <li><strong>Một lời nhờ là một bước.</strong> “Mở bảng giá rồi xóa ghi chú” được làm đúng theo thứ tự đó. Nếu có một phần chưa rõ hoặc không làm được, Clark hỏi trước và chưa đổi gì.</li>
+  <li><strong>Không hỏi xác nhận, kể cả khi gỡ hết.</strong> Clark nói đã đổi bao nhiêu mục, và một lần “hoàn tác” đưa lại tất cả. Mục quay lại đúng là mục cũ, nên những gì trỏ tới nó vẫn đúng.</li>
+  <li><strong>Mục đã ghim đứng yên.</strong> Clark báo khi bạn gọi đúng mục đó, và chừa nó ra khi bạn nói tất cả.</li>
+  <li><strong>Chỉ bạn nhờ được.</strong> Việc chạy nền, nút trong mini-app, máy đã ghép, chương trình và agent lập trình không đổi canvas được theo cách này.</li>
+</ul>
+<p>Bạn sửa lời ngay trong câu (“xóa cái bên trái, à nhầm, cái bên phải”), hoặc nói “thôi khỏi”. Hoàn tác và làm lại vẫn dùng được sau khi tải lại trang. Chúng chỉ lấy lại thay đổi do chính màn hình này làm, và để nguyên những gì đã bị sửa sau đó. “Lấy lại mục vừa xoá” đưa lại những gì bạn gỡ gần nhất.</p>
 
 <h2 id="limits">Nên biết</h2>
 <ul>

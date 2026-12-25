@@ -67,6 +67,7 @@
           <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
           <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
           <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
+          <li><a href="backups.html">Sao lưu và cập nhật</a></li>
       </ul>
     </nav>
 
@@ -75,6 +76,7 @@
 <h1>Đưa ảnh chụp vào README</h1>
 <p class="lede">Nhờ Clark chụp trang web của dự án, giữ ảnh ưng ý rồi thêm vào README. Bạn nhận một bản nháp trong bản sao riêng để xem trước.</p>
 <p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1101" rel="noopener">phần chụp ảnh từ mọi trình duyệt đã đăng nhập</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
+<p>Một số phần trong trang này cần ClarkCant 0.3.0-beta.6 trở lên.</p>
 
 <h2 id="before">Trước khi bắt đầu</h2>
 <p>Bạn có thể yêu cầu từ ứng dụng trên máy hoặc từ <a href="browser-sign-in.html">trình duyệt đã đăng nhập</a> bất kỳ. Máy chạy Clark cần có:</p>
@@ -90,10 +92,12 @@
   <li>Nói hoặc gõ “Chụp vài ảnh trang web của Atlas.” Hãy dùng đúng tên dự án của bạn.</li>
   <li>Nếu Clark hỏi, kiểm tra các địa chỉ sẽ mở rồi xác nhận.</li>
   <li>Chọn <strong>Xem trước ảnh chụp</strong> hoặc <strong>Xem trước 2 ảnh chụp</strong> và xem từng ảnh.</li>
-  <li>Dùng <strong>Đổi thứ tự</strong>, <strong>Bỏ ảnh</strong> hoặc <strong>Chụp lại</strong> cho đến khi ưng ý. <strong>Hoàn tác</strong> bỏ thay đổi gần nhất.</li>
-  <li>Chọn <strong>Đính kèm cả 2 ảnh</strong> hoặc <strong>Đính kèm vào tin nhắn tiếp theo</strong>.</li>
+  <li>Dùng <strong>Đưa lên trước</strong>, <strong>Bỏ ảnh</strong> hoặc <strong>Chụp lại</strong> cho đến khi ưng ý. <strong>Hoàn tác</strong> bỏ thay đổi gần nhất. Bạn cũng có thể nói hoặc gõ, ví dụ “bỏ ảnh dashboard”.</li>
+  <li>Chọn <strong>Đính kèm cả 2 ảnh</strong> (số ảnh tương ứng) hoặc <strong>Đính kèm vào tin nhắn tiếp theo</strong>. Khi lời nhờ của bạn đã nêu README, nút <strong>Đưa vào README của Atlas</strong> đính kèm và nhờ tạo bản nháp chỉ với một lần bấm.</li>
 </ol>
 <p>Bản xem trước chỉ giữ nhiều nhất mười phút. Hết hạn thì bạn yêu cầu chụp lại. Trang tổng quan có <a href="./#homepage-preview">chi tiết về việc chụp và chụp lại</a>.</p>
+
+<p>Trang không hiện gì khi tắt script sẽ được tải lần hai trong một hồ sơ trình duyệt mới, có sandbox, nơi mã của chính trang được chạy. Mã đó chỉ đọc được từ địa chỉ của chính trang, bằng yêu cầu GET thường. Có một khe hở đã biết: những gì trang bảo trình duyệt đọc trước vẫn tới được đúng địa chỉ đó mà không được đếm. Báo cáo cho biết khi có thứ bị từ chối.</p>
 
 <h2 id="add">Thêm vào README</h2>
 <ol>
@@ -105,10 +109,21 @@
 <p>README của bạn không bị động tới. Clark không commit và không push gì. Muốn bỏ thay đổi trong bản nháp, chọn <strong>Hoàn tác chỉnh sửa trong bản sao riêng</strong>. Mỗi lần đính kèm được từ một đến tám ảnh PNG, tổng cộng 8 MiB.</p>
 <p>Nếu việc dừng giữa chừng, hãy yêu cầu lại. Clark nhận ra ảnh nào README đã có và chỉ thêm ảnh còn thiếu. Các chỉnh sửa khác của bạn vẫn giữ nguyên.</p>
 
+<h2 id="update">Cập nhật ảnh</h2>
+<p>Nói “Cập nhật ảnh trong README”. Clark chụp mới trang chủ và một trang hướng dẫn để bạn xem; muốn có trang giá thì nêu tên. Ảnh mới thay vào đúng dòng Clark từng đặt ảnh cũ. Dòng do bạn viết hoặc đã sửa được giữ nguyên, nên trang đó sẽ xuất hiện hai lần. Tệp ảnh cũ vẫn ở trong kho, và Hoàn tác đưa lại các dòng cũ.</p>
+
+<h2 id="which">README nào, đặt ở đâu, viết bằng tiếng gì</h2>
+<ul>
+  <li><strong>Tệp nào:</strong> mặc định là <code>README.md</code>. Bạn có thể nhờ “README tiếng Việt”, “cả hai README” hoặc, trong monorepo, “README của packages/web trong Atlas”. Nếu chưa rõ, Clark hỏi một lần.</li>
+  <li><strong>Đặt ở đâu:</strong> cuối mục ảnh chụp, thư viện ảnh hoặc demo, kể cả mục trình bày bằng bảng HTML hay Markdown. Khi không có mục nào, hoặc có cả Demo lẫn Preview, một mục ảnh chụp mới nằm sau phần giới thiệu.</li>
+  <li><strong>Chữ viết:</strong> tiêu đề và mô tả ảnh dùng ngôn ngữ của README.</li>
+  <li><strong>Tệp ảnh:</strong> vào nơi kho đã để ảnh, nếu không thì <code>docs/images/</code>. Không ghi đè tệp có sẵn.</li>
+</ul>
+
 <h2 id="dashboard">Trang cần chính bạn đăng nhập</h2>
 <p>Yêu cầu cả hai cùng lúc: “Chụp vài ảnh website và dashboard của Atlas để đưa vào README.” Phần trang web vẫn làm xong. Ảnh dashboard chờ bạn, vì Clark không bao giờ hỏi mật khẩu. Có hai cách để đi tiếp:</p>
 <ul>
-  <li><strong>Từ màn hình của bạn.</strong> Mở đúng cuộc trò chuyện đó trong ứng dụng trên máy, tự đăng nhập vào dashboard, rồi chọn <strong>Chụp dashboard trên màn hình của tôi</strong> và kéo khung. Trước đó cần bật <strong>Chụp một vùng màn hình</strong>, <strong>Giữ bản sao</strong> và <strong>Đưa vào tin nhắn</strong> ở mục <a href="from-your-computer.html#permissions">Từ máy của bạn</a>.</li>
+  <li><strong>Từ màn hình của bạn.</strong> Mở đúng cuộc trò chuyện đó trong ứng dụng trên máy, tự đăng nhập vào dashboard, rồi chọn <strong>Thêm ảnh dashboard</strong> trong phần xem trước và kéo khung (trình duyệt chia sẻ được màn hình sẽ hỏi chọn thẻ nào). <strong>Chọn ảnh có sẵn</strong> thì dùng một tệp PNG, JPEG hoặc WebP. Trước đó cần bật <strong>Chụp một vùng màn hình</strong>, <strong>Giữ bản sao</strong> và <strong>Đưa vào tin nhắn</strong> ở mục <a href="from-your-computer.html#permissions">Từ máy của bạn</a>.</li>
   <li><strong>Trong cửa sổ dòng lệnh.</strong> Dùng <a href="./#dashboard-review">cách xem và che dashboard</a> trên máy chạy Clark.</li>
 </ul>
 <p>Ảnh từ màn hình là đúng những gì bạn khoanh. Clark không che gì giúp bạn, nên hãy tìm tên, địa chỉ email và con số riêng tư trước khi đính kèm. Ảnh này hết hạn cùng lúc với ảnh trang web.</p>

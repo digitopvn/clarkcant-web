@@ -67,6 +67,7 @@
           <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
           <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
           <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
+          <li><a href="backups.html">Sao lưu và cập nhật</a></li>
       </ul>
     </nav>
 
@@ -75,6 +76,7 @@
 <h1>Dùng Clark trên máy chủ từ trình duyệt</h1>
 <p class="lede">Chạy Clark trên máy chủ hoặc một máy không có màn hình, rồi dùng từ trình duyệt trên laptop hay điện thoại. Đóng trình duyệt thì việc vẫn chạy tiếp.</p>
 <p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1067" rel="noopener">đăng nhập bằng trình duyệt</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
+<p>Một số phần trong trang này cần ClarkCant 0.3.0-beta.6 trở lên.</p>
 
 <h2 id="reach">Mở đường vào Clark</h2>
 <p>Mặc định, Clark chỉ trả lời trên chính máy nó đang chạy. Hãy chọn một đường vào:</p>
@@ -86,7 +88,7 @@
     <tr><td>Mạng riêng, ví dụ VPN</td><td>Khởi động Clark với <code>--host &lt;địa chỉ của máy chủ trong mạng đó&gt; --trusted-network</code>. Micro và các nút sao chép cần HTTPS nên không dùng được theo cách này.</td></tr>
   </tbody>
 </table></div>
-<p><a href="https://github.com/digitopvn/clarkcant/blob/dev/docs/installation.vi.md#máy-chủ-không-màn-hình-và-trình-duyệt" rel="noopener">Hướng dẫn cài đặt</a> có cấu hình proxy và cách dùng Docker với tên miền.</p>
+<p><a href="https://github.com/digitopvn/clarkcant/blob/dev/docs/installation.vi.md#máy-chủ-không-màn-hình-và-trình-duyệt" rel="noopener">Hướng dẫn cài đặt</a> có cấu hình proxy, cách dùng Docker với tên miền, và ví dụ sẵn cho Caddy, nginx và systemd khi không dùng Docker.</p>
 
 <h2 id="sign-in">Đăng nhập</h2>
 <ol>
@@ -103,6 +105,14 @@
   <li>Mở liên kết được in ra trong trình duyệt. Nếu trang hỏi mã, nhập mã in kèm liên kết rồi chọn <strong>Đăng nhập</strong>.</li>
 </ol>
 <p>Mỗi mã đăng nhập một trình duyệt, một lần, trong 10 phút. Nếu bạn mở Clark ở địa chỉ khác với địa chỉ trong liên kết, hãy thêm nó vào lệnh, ví dụ <code>--origin http://127.0.0.1:9000</code>. Trong mạng riêng, thêm <code>--url http://&lt;địa chỉ của máy chủ&gt;:8765</code>.</p>
+
+<h2 id="phone">Thêm điện thoại</h2>
+<p>Trong ứng dụng trên máy, hoặc trong cửa sổ mở ở địa chỉ của chính node trên máy đó, mở Cài đặt → Thiết bị &amp; Giọng nói rồi chọn <strong>Thêm điện thoại</strong>. Clark hiện một liên kết đăng nhập dùng một lần, dạng mã QR và dạng chữ, kèm số phút còn lại. Nó biến mất khi đã được dùng, hết hạn hoặc bạn huỷ. Ai mở nó cũng vào được Clark của bạn, nên đừng gửi cho người khác.</p>
+<p>Điện thoại cần một địa chỉ mở được: <code>--public-origin</code>, hoặc <code>--trusted-network</code> với điện thoại cùng mạng riêng. Nếu không có, Clark báo cho bạn. Trình duyệt đăng nhập bằng mã không thêm được thiết bị khác. Ở đó, và trên máy chủ không có màn hình, hãy dùng lệnh ở trên.</p>
+
+<h2 id="desktop">Mở trong ứng dụng trên máy</h2>
+<p>Ứng dụng trên máy mở được một Clark đang chạy trên máy khác. Trong Cài đặt → Thiết bị &amp; Giọng nói, ở mục <strong>Clark trên máy khác</strong>, dán liên kết đăng nhập hoặc địa chỉ máy chủ. Nó mở trong một cửa sổ riêng có ghi tên máy đó. Ở đó Clark dùng tệp và ứng dụng của máy đó, và trang không nhận được gì từ ứng dụng trên máy bạn. Ứng dụng chỉ giữ địa chỉ, không giữ mã. <strong>Quên</strong> xoá đăng nhập của nó. Việc này không ghép hai máy với nhau.</p>
+<p>Nó mở địa chỉ <code>https://</code> có chứng chỉ kiểm tra được, và <code>http://</code> chỉ cho máy này hoặc trong mạng riêng. Phần này mới được thử với hai node trên một máy Linux, chưa thử trên hai máy, macOS hay Windows.</p>
 
 <h2 id="end">Kết thúc một phiên</h2>
 <p>Mở Cài đặt → Thiết bị &amp; Giọng nói → <strong>Trình duyệt đã đăng nhập</strong>. Chọn <strong>Đăng xuất</strong> cạnh một trình duyệt, <strong>Đăng xuất mọi trình duyệt khác</strong> hoặc <strong>Đăng xuất mọi trình duyệt</strong>. Từ máy chủ, dùng:</p>
