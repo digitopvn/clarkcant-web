@@ -153,6 +153,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li id="current-voice-question">Trong <a href="https://github.com/digitopvn/clarkcant/issues/954">bản dựng từ mã nguồn có bước kiểm tra xác nhận này</a>, Clark có thể bỏ qua câu trả lời nếu câu hỏi thay đổi khi bạn đang nói hoặc thời điểm bạn bắt đầu trả lời không rõ. Hãy xem câu hỏi hiện tại trước khi trả lời lại. Nếu tình trạng này lặp lại, hãy mở phiên thoại mới. Nếu không còn câu hỏi, hãy xem lại cuộc trò chuyện trước khi lặp lại yêu cầu ban đầu.</li>
   <li id="quiet-replies">Trong <a href="https://github.com/digitopvn/clarkcant/issues/1000">bản thử từ mã nguồn</a>, chọn <strong>Tắt tiếng Clark</strong> để đọc câu trả lời trong im lặng. Nếu đang ở dạng Orb, hãy mở rộng trước. Tiếng phát dừng ngay. Bạn vẫn có thể nói hoặc tắt micro riêng. Bấm lại cùng nút để nghe âm thanh mới. Phần đã bỏ qua sẽ không phát lại. Khi bạn kết thúc phiên rồi mở lại trong cùng cửa sổ, Clark vẫn nhớ lựa chọn này.</li>
   <li><strong>Tắt micro</strong> tạm dừng thu âm. Chọn <strong>Bật micro</strong> để nói tiếp trong cùng phiên.</li>
+  <li id="one-microphone">Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1209" rel="noopener">MCP Apps và các bản sửa mini-app</a>, mỗi lúc chỉ một thứ dùng micro. Mở phiên thoại sẽ lấy micro từ phần kiểm tra micro trong Cài đặt, còn nếu kiểm tra khi đang trò chuyện thì ứng dụng báo Clark đang dùng micro.</li>
   <li><strong>Kết thúc</strong> đóng phiên giọng nói và ngừng sử dụng micro. Trong <a href="https://github.com/digitopvn/clarkcant/issues/926">bản dựng từ mã nguồn đã sửa lỗi phát âm thanh</a>, nút này còn ngắt tiếng Clark ngay trên thiết bị, kể cả khi mạng chậm. Bạn cũng có thể bấm nút này khi Clark đang kết nối. Để thử lại, hãy chọn <strong>Nói bằng giọng nói</strong> rồi chờ Clark bắt đầu lắng nghe trước khi nói.</li>
   <li>Bạn có thể thấy câu trả lời trước khi nghe Clark đọc. Nếu bạn bắt đầu hỏi câu mới trong lúc câu trước còn chờ đọc, Clark sẽ bỏ qua phần đọc đang chờ. Nội dung vẫn còn trong cuộc trò chuyện. Với cấu hình Gemini Live mặc định, mỗi lần đọc dùng một kết nối riêng chỉ nhận nội dung câu trả lời, không nhận âm thanh micro. Việc này có thể tốn thêm hạn mức của nhà cung cấp. Nếu kết nối đó gặp lỗi, bạn vẫn có thể nói tiếp hoặc xem câu trả lời bằng chữ.</li>
   <li>Nếu phiên bản bạn dùng hỗ trợ ngắt lời, bạn có thể lên tiếng khi Clark đang nói. Khi dịch vụ giọng nói nhận ra bạn ngắt lời, Clark dừng phát câu trả lời, bỏ phần âm thanh còn chờ phát và tiếp tục lắng nghe.</li>
@@ -393,7 +394,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p>Chọn một node sẽ gửi <code>diagram.select</code> với <code>{ selectedId }</code>. Node kiểm tra giá trị này với sơ đồ hiện tại và giữ nó trong trạng thái widget, nên lựa chọn vẫn còn sau khi tải lại; ID đã khôi phục mà sơ đồ không còn chứa sẽ bị bỏ qua.</p>
 <p>Mỗi node là một nút, và chỉ một node nằm trong thứ tự tab. Phím theo chiều luồng (Xuống với <code>TB</code>, Phải với <code>LR</code>) đi theo một cạnh về phía trước, còn phím ngược lại đi theo cạnh quay về. Các phím ngang đi trong cùng một lớp, Home và End tới node đầu và node cuối. Enter hoặc Space chọn node đang có tiêu điểm, hoặc bỏ chọn nếu node đó đã được chọn, còn Escape bỏ chọn. Tên truy cập của node nói rõ nhãn, hình và nhóm, cùng các node nó dẫn tới, đến từ và nối với, mỗi node kèm nhãn của cạnh nối chúng (“dẫn tới Ship (yes)”). Node được chọn làm nổi các cạnh và node kề bằng độ dày nét và nét đứt chứ không chỉ bằng màu, và một vùng live thông báo thay đổi. Hình vẽ rộng giữ nguyên kích thước và cuộn bên trong thẻ, nên trang không bao giờ cuộn ngang. Sơ đồ không tự tạo chuyển động và theo cả hai theme.</p>
 <p>Tài liệu semantic báo số node và cạnh, bố cục và hướng, cùng node được chọn với các node kề và nhãn cạnh của chúng. Phần thay thế dạng chữ, cũng hiện dưới hình vẽ, liệt kê mọi node cùng các cạnh đi ra của nó. Xem <a href="https://github.com/digitopvn/clarkcant/blob/main/packages/contracts/src/diagram-mermaid.ts" rel="noopener">bộ đọc tập con Mermaid</a> và <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/widget-development.vi.md#812-sơ-đồ-và-đồ-thị" rel="noopener">tiêu chuẩn phát triển widget (§8.12)</a>.</p>
-<p class="note"><strong>Giới hạn hiện tại.</strong> Khi hai cạnh có nhãn cùng rời một node vào cùng một khoảng trống, các nhãn có thể nằm sát nhau; nhãn luôn tránh xa các node. Giống cây phân cấp, sơ đồ chưa thể được đặt làm một phần của giao diện Clark dựng sẵn.</p>
+<p class="note"><strong>Giới hạn hiện tại.</strong> Khi hai cạnh có nhãn cùng rời một node vào cùng một khoảng trống, các nhãn có thể nằm sát nhau; nhãn luôn tránh xa các node. Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1209" rel="noopener">MCP Apps và các bản sửa mini-app</a>, giao diện Clark dựng sẵn chứa được cây hoặc sơ đồ làm một phần. Trước bản đó, mỗi thứ được hiển thị riêng.</p>
 
 <h2 id="map-view">Bản đồ</h2>
 <p>Khi Clark có những địa điểm cần cho bạn xem, nó có thể vẽ chúng trên bản đồ bằng <code>canvas.map@1</code>: các điểm có nhãn, các đường như lộ trình, và các vùng. Bản đồ được vẽ trên một bản đồ nền ngoại tuyến đi kèm ứng dụng, nên với thiết lập mặc định, bản đồ không gửi yêu cầu nào ra ngoài node của bạn và không ai biết bạn đang xem phần nào của thế giới.</p>
@@ -449,7 +450,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <h3 id="document-preview">Xem trước tài liệu</h3>
 <p>Clark nêu tên một tệp PDF hoặc tệp văn bản trong cuộc hội thoại này (văn bản thuần, Markdown, CSV, giá trị phân tách bằng tab hoặc JSON), theo ID artifact hoặc ID tệp đính kèm. Node của bạn đọc văn bản của nó, với PDF thì qua bộ đọc riêng của node, và giữ tối đa 20.000 ký tự trong tối đa 10 trang, mỗi trang tối đa 2.000 ký tự, ngắt ở cuối dòng hoặc ở một khoảng trắng. Một thông báo cho biết khi bản xem trước bị cắt bớt và đang hiển thị bao nhiêu. Bản xem trước chỉ là văn bản: hình ảnh và bố cục không được hiển thị, và <strong>không gì trong tệp được coi là markup hay được chạy</strong>. Ký tự ẩn được vẽ thành dấu hiệu, kèm cảnh báo.</p>
 <p>Văn bản của trang nằm trong một vùng mà bàn phím có thể tới. Tab chuyển tới các nút Trước và Sau, còn Enter lật trang. Ở trang đầu hoặc trang cuối, nút vẫn giữ tiêu điểm và được thông báo là không khả dụng, trang mới mở từ đầu, và số trang trên tổng số trang được thông báo một cách nhẹ nhàng. Trang bạn đang xem được lưu cùng widget, nên vẫn mở sau khi tải lại, và giọng nói, ghi chú cho lượt hỏi kế tiếp và <code>inspect_ui</code> đều biết nó. Tệp WAV không phải tài liệu, và bản xem trước từ chối nó.</p>
-<p>Cả hai widget theo cả hai theme và vừa khít ở 390 px. Khi giảm chuyển động, chúng không thêm hiệu ứng động hay chuyển tiếp nào. Hiện chưa widget nào có thể được đặt làm một phần của giao diện Clark dựng sẵn: mỗi widget được hiển thị riêng, nơi node của bạn kiểm tra nguồn của nó. Thư viện Widget hiển thị các thẻ mẫu; thẻ âm thanh mẫu nói rằng nó không phát được thay vì giả vờ.</p>
+<p>Cả hai widget theo cả hai theme và vừa khít ở 390 px. Khi giảm chuyển động, chúng không thêm hiệu ứng động hay chuyển tiếp nào. Trình phát âm thanh được hiển thị riêng, nơi node của bạn kiểm tra nguồn của nó. Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1209" rel="noopener">MCP Apps và các bản sửa mini-app</a>, bản xem trước tài liệu cũng làm được một phần của giao diện Clark dựng sẵn, và trình phát nói rõ khi trình duyệt không phát được tệp của nó. Thư viện Widget hiển thị các thẻ mẫu; thẻ âm thanh mẫu nói rằng nó không phát được thay vì giả vờ.</p>
 <h3 id="media-policy">Chính sách nội dung media</h3>
 <p>Node của bạn chỉ tải âm thanh từ web về từ những origin bạn liệt kê trong <code>CC_MEDIA_ORIGINS</code>, một danh sách các origin <code>https</code> trần phân tách bằng dấu phẩy, tối đa 32 mục. <strong>Danh sách này mặc định để trống, nên node của bạn không tải gì</strong> cho tới khi bạn nêu tên một origin. Một danh sách có bất kỳ mục nào không phải origin <code>https</code> trần sẽ bị bỏ qua toàn bộ: node của bạn không cho phép gì và nói lý do một lần khi khởi động. Mỗi lần tải tuân theo các quy tắc sau:</p>
 <ul>
@@ -461,14 +462,14 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li>Tối đa 25 MiB và dài một giờ. Tệp không nêu độ dài của nó bị từ chối, vì một giới hạn không kiểm tra được thì không phải là giới hạn. Toàn bộ lần tải phải xong trong 30 giây.</li>
 </ul>
 <p>Mỗi lần từ chối kết thúc bằng quy tắc bị vi phạm, dạng <code>(media policy rule: &lt;rule&gt;)</code>, để Clark có thể nói cho bạn biết cần đổi gì. Tệp vượt qua kiểm tra được tính vào dung lượng lưu trữ của bạn. Chính sách nội dung của trang không đổi. Xem <a href="api.html#media-policy">tên các quy tắc</a>, <a href="https://github.com/digitopvn/clarkcant/blob/main/packages/contracts/src/media-content.ts" rel="noopener">hợp đồng nội dung media</a> và <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/widget-development.vi.md#814-trình-phát-âm-thanh-và-xem-trước-tài-liệu" rel="noopener">tiêu chuẩn phát triển widget (§8.14 và §14.5)</a>.</p>
-<p class="note"><strong>Giới hạn hiện tại.</strong> Khi một cuộc hội thoại được tải, trang đọc toàn bộ tệp của mọi trình phát đã đặt, dù nó không phát gì cho tới khi bạn nhấn phát; việc chỉ đọc khi cần được theo dõi ở <a href="https://github.com/digitopvn/clarkcant/issues/403" rel="noopener">#403</a>. Mỗi lần lưu vị trí phát là một lần ghi trọn trạng thái widget, chi phí này được theo dõi ở <a href="https://github.com/digitopvn/clarkcant/issues/380" rel="noopener">#380</a>.</p>
+<p>Trang chỉ đọc tệp của một trình phát khi trình phát đến gần màn hình hoặc khi bạn nhấn phát. Lưu vị trí phát chỉ ghi trạng thái của chính trình phát.</p>
 
 <h2 id="media-widgets">Ảnh và video trong hội thoại</h2>
 <p>Gallery hoặc carousel giữ lại ảnh bạn đã chọn. Lựa chọn được lưu cùng widget, nên vẫn còn sau khi tải lại trang hoặc khôi phục pin. Video cục bộ giữ lại trạng thái đang phát hay không, vị trí đang xem và độ dài. Khi mở lại, video dừng ở đúng vị trí đó và không bao giờ tự phát.</p>
 <p>Clark biết bạn đang xem gì. Giọng nói, ghi chú thêm vào lượt hỏi kế tiếp và công cụ <code>inspect_ui</code> của Clark mô tả ảnh đang chọn (ảnh thứ mấy trên tổng số, kèm văn bản thay thế) hoặc trạng thái phát của video. Khi video đang phát, vị trí được lưu tối đa ba giây một lần, và lưu ngay khi bạn tạm dừng, tua hoặc video kết thúc. Việc lưu khi bạn rời trang chỉ là cố gắng tốt nhất, nên trạng thái “đang phát” cũ hơn tám giây được báo là đã dừng tại vị trí lưu gần nhất. Nếu máy của bạn từ chối một lần lưu, widget nói lý do ngay bên cạnh: gallery hoặc carousel hiện lại ảnh đã lưu, còn video giữ nguyên vị trí.</p>
 <p>Giao diện Clark dựng cho bạn có thể chứa gallery hoặc carousel gồm các ảnh bạn đã nhập. Theo mặc định, ảnh mới nhất hiện trước. Trong bản xem trước từ mã nguồn, bạn có thể <a href="#map-overview">chọn ảnh và sắp xếp thứ tự theo mô tả</a>. Chọn một ảnh sẽ gửi <code>media.select</code> với <code>{ selectedIndex }</code>, đếm từ 0, nên phần khác của giao diện nối cùng giá trị đó sẽ đi theo và trạng thái của giao diện báo lại giá trị này.</p>
 <p>Chính sách của trang và cửa sổ desktop cho phép <code>media-src 'self' blob:</code>, chỉ để video phát được từ object URL mà ứng dụng tạo ra từ dữ liệu đã tải bằng token của node. Không cho phép nguồn media từ xa và không cho phép media <code>data:</code>.</p>
-<p class="note"><strong>Giới hạn hiện tại.</strong> Node chưa nhập được tệp video, nên video cục bộ chỉ phát từ tham chiếu mà node đã phục vụ sẵn. Thư viện ảnh hoặc trình chiếu trong giao diện đã tạo giữ các tham chiếu ảnh ban đầu. Ảnh nhập sau chỉ xuất hiện trong giao diện mới. Trong bản xem trước, khi bạn tải lại trang sau khi xoá ảnh đã nhập, ứng dụng kiểm tra lại với máy chủ và bỏ ảnh đã xoá. Trang đang mở vẫn có thể hiển thị bản cũ. Việc xoá không thu hồi các bản bạn đã lưu ở nơi khác. Mỗi lần lưu vị trí phát vẫn là một action đầy đủ của widget; việc giảm chi phí này được theo dõi ở <a href="https://github.com/digitopvn/clarkcant/issues/380" rel="noopener">#380</a>. Xem <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/widget-development.vi.md#811-widget-media-và-trạng-thái-semantic" rel="noopener">tiêu chuẩn phát triển widget (§8.11)</a>.</p>
+<p class="note"><strong>Giới hạn hiện tại.</strong> Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1209" rel="noopener">MCP Apps và các bản sửa mini-app</a>, bạn có thể đính kèm tệp mp4 hoặc webm tối đa 25 MiB rồi nhờ Clark hiển thị; tệp chỉ có âm thanh và tệp <code>.mov</code> bị từ chối. Clark chỉ nhận tên, loại và kích thước tệp: nó không xem hay nghe video. Node không chuyển đổi video, nên trình duyệt có thể không phát được, và trình phát sẽ nói rõ. Khi chưa có các bản sửa đó, video cục bộ chỉ phát từ tham chiếu mà node đã phục vụ sẵn. Thư viện ảnh hoặc trình chiếu trong giao diện đã tạo giữ các tham chiếu ảnh ban đầu. Ảnh nhập sau chỉ xuất hiện trong giao diện mới. Trong bản xem trước, khi bạn tải lại trang sau khi xoá ảnh đã nhập, ứng dụng kiểm tra lại với máy chủ và bỏ ảnh đã xoá. Trang đang mở vẫn có thể hiển thị bản cũ. Việc xoá không thu hồi các bản bạn đã lưu ở nơi khác. Xem <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/widget-development.vi.md#811-widget-media-và-trạng-thái-semantic" rel="noopener">tiêu chuẩn phát triển widget (§8.11)</a>.</p>
 
 <h2 id="installed-widgets">Widget đã cài và marketplace (Beta)</h2>
 <p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1173" rel="noopener">các bản sửa cho widget và marketplace</a>:</p>
@@ -480,6 +481,53 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li>Khi widget muốn mở trang web, bạn thấy địa chỉ trước. Không có gì mở ra cho tới khi bạn bấm <strong>Mở trang</strong> (<a href="cli.html#widget-links">liên kết từ widget</a>).</li>
   <li>Tin nhắn dài hơn 20.000 ký tự không được gửi. Bản nháp vẫn còn trong ô soạn tin để bạn rút ngắn hoặc đính kèm thành tệp.</li>
 </ul>
+
+<p>Từ ClarkCant 0.3.0-beta.14, khoá đã lưu, kết nối tài khoản, thư mục dữ liệu, widget và trạng thái widget của một gói đi theo nguồn mà gói được cài từ đó (<a href="api.html#package-identity">định danh gói</a>). Từ 0.3.0-beta.15, các skill, prompt và bước thiết lập của gói được cài nhưng chưa được nạp, và câu hỏi cài đặt nói rõ điều này.</p>
+
+<h2 id="widget-work">Làm việc với widget hoặc giao diện (Beta)</h2>
+<p>Từ ClarkCant 0.3.0-beta.15, chạy từ mã nguồn:</p>
+<ul>
+  <li><strong>Clark đọc được bảng và biểu đồ.</strong> Hỏi bằng chữ hoặc giọng nói về bảng hay biểu đồ trước mặt, ví dụ “Khoản nào tốn nhất ở đây?”. Clark nhận số dòng, cách bạn sắp xếp, tìm, lọc và chọn, tên cột, tổng, và tối đa 8 dòng đầu theo thứ tự bạn đang xem, hoặc các chuỗi và điểm của biểu đồ. Phần mẫu này được gửi cùng yêu cầu đến nhà cung cấp AI của bạn. Sau khi khởi động lại, bảng được mô tả theo thứ tự mặc định cho tới khi bạn đổi cách xem.</li>
+  <li><strong>“Hoàn tác” là thay đổi gần nhất của bạn.</strong> Clark lấy lại điều bạn vừa đổi, trên canvas hoặc trong một giao diện, kể cả khi nó đã cuộn khuất. Clark chỉ báo xong khi việc đã thật sự xong.</li>
+  <li><strong>Thay đổi chưa lưu được vẫn còn.</strong> Khi không liên lạc được với Clark, giao diện nói rõ và giữ thay đổi ở tab này, kể cả sau khi tải lại trang. Có kết nối lại, trang sẽ đối chiếu. Nếu thay đổi chưa được lưu, bạn sửa lại hoặc bỏ nó.</li>
+  <li><strong>Bảng có thể bắt đầu trống</strong> để bạn tự điền.</li>
+</ul>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1209" rel="noopener">MCP Apps và các bản sửa mini-app</a>:</p>
+<ul>
+  <li><strong>Ghi chú.</strong> Nhờ Clark tạo ghi chú, gõ vào rồi chọn <strong>Lưu</strong>. Chữ chưa lưu được giữ làm bản nháp, kể cả sau khi tải lại trang hay khởi động lại. Form chưa gửi cũng vậy. Nếu ghi chú đã đổi ở nơi khác, bạn thấy cả hai bản và chọn.</li>
+  <li><strong>Giao diện đã ghim.</strong> Giao diện đã ghim có hiện việc cần làm hoặc lịch ghi <strong>Đọc lại mỗi khi mở.</strong> Chọn <strong>Kiểm tra mỗi 15 phút</strong> để nó được cập nhật khi đang hiện trên màn hình.</li>
+  <li><strong>Nhiều phần hơn trong một giao diện.</strong> Giao diện Clark dựng còn chứa được mã, diff, cây, sơ đồ, biểu đồ vùng hoặc phân tán và bản xem trước tài liệu.</li>
+  <li><strong>Công cụ đã lưu</strong> giữ được một số phần đó cùng nội dung (<a href="mini-apps.html#save">lưu công cụ</a>).</li>
+</ul>
+
+<h2 id="widget-asks">Khi widget hỏi xin điều gì (Beta)</h2>
+<p>Widget chạy code của một gói, nên nó không được quyết định thay bạn.</p>
+<p>Từ ClarkCant 0.3.0-beta.15:</p>
+<ul>
+  <li>Khi widget muốn mở trang web, lưu hoặc chọn tệp, hay tự ghim, Clark hỏi bạn trong một khung riêng, nằm ngoài widget, mỗi lần một câu. Nút trong đó chỉ nhận một lần bấm có chủ ý: bấm đúp nhanh không trả lời gì.</li>
+  <li>Widget lỗi khi vẽ chỉ làm hỏng đúng chỗ của nó. Bạn có thể thử lại hoặc bỏ ghim.</li>
+  <li>Widget gửi quá nhiều cùng lúc bị làm chậm, và ứng dụng báo đã bỏ qua một phần.</li>
+</ul>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1209" rel="noopener">MCP Apps và các bản sửa mini-app</a>:</p>
+<ul>
+  <li>Khi bạn chưa bấm gì bên trong, widget hay MCP app chỉ đọc được. Mọi việc khác hỏi bạn trên một thẻ nêu tên widget và gói của nó.</li>
+  <li>Sau khi bạn bấm, một thay đổi được chạy theo cài đặt của bạn. Xoá, thanh toán, gửi tin nhắn và thu âm, ghi hình vẫn phải hỏi.</li>
+  <li>Nếu bạn từ chối, yêu cầu giống hệt từ giao diện đó bị từ chối trong năm phút.</li>
+  <li>Nút do Clark vẽ, giọng nói và yêu cầu gõ vẫn như trước. Lọc hay sắp xếp không hỏi gì.</li>
+  <li>Nút của Clark nằm ở chỗ widget vừa đứng, hoặc chỗ bạn vừa bấm, chờ một giây mới nhận. Nút Dừng không bao giờ phải chờ.</li>
+</ul>
+<p>Tác giả gói xem <a href="api.html#widget-calls">lời gọi từ script của widget</a>.</p>
+
+<h2 id="mcp-apps">Ứng dụng từ service của gói: MCP Apps (Beta)</h2>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1209" rel="noopener">MCP Apps và các bản sửa mini-app</a>, service của một gói có thể hiện kết quả của một tool bằng giao diện riêng, theo phần mở rộng MCP Apps.</p>
+<ul>
+  <li>Cài gói đó. Service của gói chạy trong container, nên máy cần Docker hoặc Podman.</li>
+  <li>Khi Clark chạy tool đó cho bạn, cuộc trò chuyện giữ kết quả bằng chữ và có nút <strong>Mở bản hiện tại</strong>.</li>
+  <li>App chạy trong sandbox. Nó không đọc được trang Clark, cookie hay bộ lưu trữ của trình duyệt. Chính sách trang chỉ cho nó tới địa chỉ web mà gói đã khai báo, nhưng hãy coi mọi thứ bạn đưa cho app là thứ nó có thể gửi đi.</li>
+  <li>Bên ngoài khung, bạn thấy tên, phiên bản và nguồn của gói; app không sửa được dòng này.</li>
+  <li>Nút trong app đi theo chính sách thực thi của bạn, và thay đổi mà bạn chưa bấm sẽ hỏi trên thẻ.</li>
+</ul>
+<p>Chưa hỗ trợ: camera, micro, vị trí, ghi clipboard, toàn màn hình, app đọc tệp của bạn hoặc gửi tin nhắn vào chat, và app từ MCP server bạn tự nối. Xem <a href="api.html#mcp-apps">danh sách đầy đủ</a>.</p>
 
 <h2 id="quickstart">Bắt đầu nhanh</h2>
 <ol>
