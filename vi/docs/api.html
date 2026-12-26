@@ -446,7 +446,7 @@ api.lifecycle.onDispose(unbind);</code></pre>
   <li><code>APPROVAL_EXPIRED</code>: đã quá mười phút.</li>
 </ul>
 <p>Lần cài không ai quyết định sẽ hết hạn sau mười phút. Không cài gì, và một thông báo nói rõ điều đó. Mọi kết quả (đã hỏi, đã cài, đã từ chối, hết hạn, bị từ chối, thất bại) được ghi vào luồng sự kiện <code>package.install-approval</code>. Nút Cập nhật trên thông báo và nút Cài trong marketplace đều dẫn tới mục chờ này và nói nơi để quyết định.</p>
-<p>Từ ClarkCant 0.3.0-beta.15, các phần <code>skills</code>, <code>prompts</code>, <code>setup</code>, <code>driver</code> và <code>voice</code> của gói được cài nhưng chưa được nạp. <code>GET /packages</code> và mục <code>install-approval</code> nêu chúng trong <code>notLoaded</code>; cả hai bỏ trường này khi mọi phần đều được nạp.</p>
+<p>Các phần <code>skills</code>, <code>prompts</code>, <code>setup</code>, <code>driver</code> và <code>voice</code> của gói được cài nhưng không được nạp, và chưa bản phát hành nào nạp chúng. Từ ClarkCant 0.3.0-beta.15, <code>GET /packages</code> và mục <code>install-approval</code> nêu chúng trong <code>notLoaded</code>; cả hai bỏ trường này khi mọi phần đều được nạp.</p>
 <p>Trước khi bạn cài, thẻ thư mục gói và câu hỏi cài đặt liệt kê những gì gói chạm tới bên ngoài vùng cách ly (xem <a href="#package-reach">những gì một gói chạm tới</a>). Một artifact có manifest khai báo phạm vi khác với những gì trang gói đã hiện sẽ bị từ chối với <code>409 DECLARED_REACH_MISMATCH</code> trước khi có bất cứ điều gì được ghi lại.</p>
 
 <h3 id="package-identity">Một widget id một chủ, một gói một nguồn (Beta)</h3>
@@ -611,7 +611,7 @@ const stop = api.jobs.subscribe(jobId, (job) =&gt; render(job));</code></pre>
 </table></div>
 
 <h2 id="widget-calls">Lời gọi từ script của widget (Beta)</h2>
-<p>Từ ClarkCant 0.3.0-beta.16, lời gọi mà widget chạy cách ly hay MCP app thực hiện từ script của nó không được coi là yêu cầu của người dùng, vì không cần ai bấm. Chính trang của ứng dụng báo có thấy một lần bấm mới bên trong frame hay không. Bên gọi không có báo cáo này, như chương trình dùng route action, được tính là không có lần bấm.</p>
+<p>Từ ClarkCant 0.3.0-beta.16, lời gọi một action đã gắn mà widget chạy cách ly hay MCP app thực hiện từ script của nó không được coi là yêu cầu của người dùng, vì không cần ai bấm. Chính trang của ứng dụng báo có thấy một lần bấm mới bên trong frame hay không. Bên gọi không có báo cáo này, như chương trình dùng route action, được tính là không có lần bấm.</p>
 <ul>
   <li>Không có lần bấm, thao tác <code>read</code> chạy như trước. Mọi việc khác hỏi trên thẻ nêu tên widget và gói của nó.</li>
   <li>Có lần bấm, <code>local-write</code> và <code>external-write</code> chạy theo chính sách thực thi của bạn. <code>destructive</code>, <code>financial</code>, <code>communication</code> và <code>media-capture</code> vẫn hỏi.</li>

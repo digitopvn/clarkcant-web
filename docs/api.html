@@ -446,7 +446,7 @@ api.lifecycle.onDispose(unbind);</code></pre>
   <li><code>APPROVAL_EXPIRED</code>: the ten minutes have passed.</li>
 </ul>
 <p>An install nobody decides expires after ten minutes. Nothing is installed, and a notice says so. Every outcome (asked, installed, denied, expired, refused, failed) is recorded on the <code>package.install-approval</code> event stream. A notice's Update and the marketplace's Install both lead to the waiting item and say where to decide it.</p>
-<p>From ClarkCant 0.3.0-beta.15, a package’s <code>skills</code>, <code>prompts</code>, <code>setup</code>, <code>driver</code> and <code>voice</code> parts are installed but not loaded. <code>GET /packages</code> and the <code>install-approval</code> item name them in <code>notLoaded</code>; both leave it out when every part loads.</p>
+<p>A package’s <code>skills</code>, <code>prompts</code>, <code>setup</code>, <code>driver</code> and <code>voice</code> parts are installed but not loaded, and no release has loaded them. From ClarkCant 0.3.0-beta.15, <code>GET /packages</code> and the <code>install-approval</code> item name them in <code>notLoaded</code>; both leave it out when every part loads.</p>
 <p>Before you install, the directory card and the install question list what the package reaches outside its sandbox (see <a href="#package-reach">what a package reaches</a>). An artifact whose manifest declares other reach than its listing showed is refused with <code>409 DECLARED_REACH_MISMATCH</code> before anything is recorded.</p>
 
 <h3 id="package-identity">One holder per widget id, one source per package (Beta)</h3>
@@ -611,7 +611,7 @@ const stop = api.jobs.subscribe(jobId, (job) =&gt; render(job));</code></pre>
 </table></div>
 
 <h2 id="widget-calls">Calls from a widget’s own script (Beta)</h2>
-<p>From ClarkCant 0.3.0-beta.16, a call an isolated widget or an MCP app makes from its own script isn’t taken as the person’s instruction, because it needs no click. The app’s own page reports whether it saw a fresh press inside the frame. A caller without that report, such as a program using the action route, counts as no press.</p>
+<p>From ClarkCant 0.3.0-beta.16, a call to a bound action that an isolated widget or an MCP app makes from its own script isn’t taken as the person’s instruction, because it needs no click. The app’s own page reports whether it saw a fresh press inside the frame. A caller without that report, such as a program using the action route, counts as no press.</p>
 <ul>
   <li>Without a press, a <code>read</code> runs as before. Anything else asks on a card that names the widget and its package.</li>
   <li>With a press, <code>local-write</code> and <code>external-write</code> run as your execution policy allows. <code>destructive</code>, <code>financial</code>, <code>communication</code> and <code>media-capture</code> still ask.</li>

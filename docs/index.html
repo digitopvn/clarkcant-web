@@ -481,13 +481,13 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li>A message over 20,000 characters isn't sent. Your draft stays in the composer so you can shorten it or attach it as a file.</li>
 </ul>
 
-<p>In ClarkCant 0.3.0-beta.14 or later, a package’s stored keys, account connections, data folder, widgets and widget state follow the source it was installed from (<a href="api.html#package-identity">package identity</a>). In 0.3.0-beta.15 or later, a package’s skills, prompts and setup steps are installed but not loaded yet, and the install question says so.</p>
+<p>In ClarkCant 0.3.0-beta.14 or later, a package’s stored keys, account connections, data folder, widgets and widget state follow the source it was installed from (<a href="api.html#package-identity">package identity</a>). A package’s skills, prompts and setup steps are installed but no release loads them yet. From 0.3.0-beta.15, the install question says so.</p>
 
 <h2 id="widget-work">Work with a widget or view (Beta)</h2>
 <p>In ClarkCant 0.3.0-beta.15 or later, run from source:</p>
 <ul>
   <li><strong>Clark can read tables and charts.</strong> By chat or voice, ask about the table or chart in front of you, such as “What is the biggest cost here?” Clark gets the row count, your sort, search, filters and selection, column names, totals and up to the first 8 rows in your order, or a chart’s series and points. That sample goes to your AI provider with your request. After a restart, a table is described in its default order until you change the view again.</li>
-  <li><strong>“Undo” means your latest change.</strong> It takes back the newest thing you changed, on the canvas or inside a view, even one scrolled out of sight. Clark says it’s done only once it is.</li>
+  <li><strong>“Undo” covers the canvas and data edits.</strong> It takes back your newest change on the canvas, or your newest edit of a table’s or mini-app’s data, even one scrolled out of sight. Pressing Save in a note or choosing a picture doesn’t count, so after those it takes back something older. Clark says it’s done only once it is.</li>
   <li><strong>A change that can’t be saved stays.</strong> If Clark can’t be reached, the view says so and keeps your change in this tab, even after a reload. When the connection is back, the page checks. If the change wasn’t saved, you make it again or drop it.</li>
   <li><strong>A table can start empty</strong> for you to fill in.</li>
 </ul>
@@ -509,11 +509,11 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 </ul>
 <p>From ClarkCant 0.3.0-beta.16:</p>
 <ul>
-  <li>Unless you press something inside it, a widget or MCP app can only read. Anything else asks you on a card that names the widget and its package.</li>
+  <li>When a widget or MCP app calls an action through Clark without your press, only reading runs. Anything else asks you on a card that names the widget and its package. Saving its own state, and requests to the web addresses its package declared, need no press and show no card.</li>
   <li>After your press, one change can run as your settings allow. Deleting, paying, sending a message and recording still ask.</li>
   <li>If you say no, the same request from that view is refused for five minutes. After three refusals in that time, whatever it would ask you without your press is refused too. What needs no question still runs.</li>
   <li>Buttons Clark draws, voice and typed requests work as before. Filtering or sorting asks nothing.</li>
-  <li>A button of Clark’s that stands where a widget just was, or where you just pressed, waits a second before it works. Stop never waits.</li>
+  <li>A button on one of Clark’s cards, such as an approval or the marketplace, or one that downloads or exports a file, waits a second when it stands where a widget just was or where you just pressed. Stop never waits.</li>
 </ul>
 <p>Package authors: see <a href="api.html#widget-calls">calls from a widget’s own script</a>.</p>
 
@@ -524,7 +524,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li>When Clark runs that tool for you, the conversation keeps the text result and offers <strong>Open current view</strong>.</li>
   <li>The app runs in a sandbox. It can’t read your Clark page, cookies or browser storage. Its page policy lets it reach only web addresses its package declared, but treat whatever you give it as something it could send.</li>
   <li>Outside its frame you see the package’s name, version and source, which the app can’t change.</li>
-  <li>Its buttons follow your execution policy, and a change you haven’t pressed for asks on a card.</li>
+  <li>Its buttons follow your execution policy. A tool call that would change something without your press asks on a card.</li>
 </ul>
 <p>Not supported: camera, microphone, location, clipboard writing, full screen, an app reading your files or sending chat messages, and apps from an MCP server you connected yourself. See the <a href="api.html#mcp-apps">full list</a>.</p>
 

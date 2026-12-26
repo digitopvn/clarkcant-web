@@ -482,13 +482,13 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li>Tin nhắn dài hơn 20.000 ký tự không được gửi. Bản nháp vẫn còn trong ô soạn tin để bạn rút ngắn hoặc đính kèm thành tệp.</li>
 </ul>
 
-<p>Từ ClarkCant 0.3.0-beta.14, khoá đã lưu, kết nối tài khoản, thư mục dữ liệu, widget và trạng thái widget của một gói đi theo nguồn mà gói được cài từ đó (<a href="api.html#package-identity">định danh gói</a>). Từ 0.3.0-beta.15, các skill, prompt và bước thiết lập của gói được cài nhưng chưa được nạp, và câu hỏi cài đặt nói rõ điều này.</p>
+<p>Từ ClarkCant 0.3.0-beta.14, khoá đã lưu, kết nối tài khoản, thư mục dữ liệu, widget và trạng thái widget của một gói đi theo nguồn mà gói được cài từ đó (<a href="api.html#package-identity">định danh gói</a>). Các skill, prompt và bước thiết lập của gói được cài nhưng chưa bản phát hành nào nạp chúng. Từ 0.3.0-beta.15, câu hỏi cài đặt nói rõ điều này.</p>
 
 <h2 id="widget-work">Làm việc với widget hoặc giao diện (Beta)</h2>
 <p>Từ ClarkCant 0.3.0-beta.15, chạy từ mã nguồn:</p>
 <ul>
   <li><strong>Clark đọc được bảng và biểu đồ.</strong> Hỏi bằng chữ hoặc giọng nói về bảng hay biểu đồ trước mặt, ví dụ “Khoản nào tốn nhất ở đây?”. Clark nhận số dòng, cách bạn sắp xếp, tìm, lọc và chọn, tên cột, tổng, và tối đa 8 dòng đầu theo thứ tự bạn đang xem, hoặc các chuỗi và điểm của biểu đồ. Phần mẫu này được gửi cùng yêu cầu đến nhà cung cấp AI của bạn. Sau khi khởi động lại, bảng được mô tả theo thứ tự mặc định cho tới khi bạn đổi cách xem.</li>
-  <li><strong>“Hoàn tác” là thay đổi gần nhất của bạn.</strong> Clark lấy lại điều bạn vừa đổi, trên canvas hoặc trong một giao diện, kể cả khi nó đã cuộn khuất. Clark chỉ báo xong khi việc đã thật sự xong.</li>
+  <li><strong>“Hoàn tác” áp dụng cho canvas và việc sửa dữ liệu.</strong> Clark lấy lại thay đổi gần nhất của bạn trên canvas, hoặc lần sửa dữ liệu gần nhất trong bảng hay mini-app, kể cả khi nó đã cuộn khuất. Bấm Lưu trong ghi chú hay chọn ảnh không được tính, nên sau các việc đó Clark lấy lại điều cũ hơn. Clark chỉ báo xong khi việc đã thật sự xong.</li>
   <li><strong>Thay đổi chưa lưu được vẫn còn.</strong> Khi không liên lạc được với Clark, giao diện nói rõ và giữ thay đổi ở tab này, kể cả sau khi tải lại trang. Có kết nối lại, trang sẽ đối chiếu. Nếu thay đổi chưa được lưu, bạn sửa lại hoặc bỏ nó.</li>
   <li><strong>Bảng có thể bắt đầu trống</strong> để bạn tự điền.</li>
 </ul>
@@ -510,11 +510,11 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 </ul>
 <p>Từ ClarkCant 0.3.0-beta.16:</p>
 <ul>
-  <li>Khi bạn chưa bấm gì bên trong, widget hay MCP app chỉ đọc được. Mọi việc khác hỏi bạn trên một thẻ nêu tên widget và gói của nó.</li>
+  <li>Khi widget hay MCP app gọi một action qua Clark mà bạn chưa bấm gì, chỉ thao tác đọc được chạy. Mọi việc khác hỏi bạn trên một thẻ nêu tên widget và gói của nó. Việc nó lưu trạng thái của chính nó và gửi yêu cầu tới các địa chỉ web mà gói đã khai báo thì không cần bấm và không hiện thẻ.</li>
   <li>Sau khi bạn bấm, một thay đổi được chạy theo cài đặt của bạn. Xoá, thanh toán, gửi tin nhắn và thu âm, ghi hình vẫn phải hỏi.</li>
   <li>Nếu bạn từ chối, yêu cầu giống hệt từ giao diện đó bị từ chối trong năm phút. Sau ba lần từ chối trong khoảng đó, mọi việc nó định hỏi mà bạn chưa bấm gì cũng bị từ chối. Việc không cần hỏi vẫn chạy.</li>
   <li>Nút do Clark vẽ, giọng nói và yêu cầu gõ vẫn như trước. Lọc hay sắp xếp không hỏi gì.</li>
-  <li>Nút của Clark nằm ở chỗ widget vừa đứng, hoặc chỗ bạn vừa bấm, chờ một giây mới nhận. Nút Dừng không bao giờ phải chờ.</li>
+  <li>Nút trên thẻ của Clark, như thẻ phê duyệt hay marketplace, và nút tải xuống hay xuất tệp, chờ một giây mới nhận khi nằm ở chỗ widget vừa đứng hoặc chỗ bạn vừa bấm. Nút Dừng không bao giờ phải chờ.</li>
 </ul>
 <p>Tác giả gói xem <a href="api.html#widget-calls">lời gọi từ script của widget</a>.</p>
 
@@ -525,7 +525,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li>Khi Clark chạy tool đó cho bạn, cuộc trò chuyện giữ kết quả bằng chữ và có nút <strong>Mở bản hiện tại</strong>.</li>
   <li>App chạy trong sandbox. Nó không đọc được trang Clark, cookie hay bộ lưu trữ của trình duyệt. Chính sách trang chỉ cho nó tới địa chỉ web mà gói đã khai báo, nhưng hãy coi mọi thứ bạn đưa cho app là thứ nó có thể gửi đi.</li>
   <li>Bên ngoài khung, bạn thấy tên, phiên bản và nguồn của gói; app không sửa được dòng này.</li>
-  <li>Nút trong app đi theo chính sách thực thi của bạn, và thay đổi mà bạn chưa bấm sẽ hỏi trên thẻ.</li>
+  <li>Nút trong app đi theo chính sách thực thi của bạn. Lời gọi tool sẽ thay đổi dữ liệu mà bạn chưa bấm thì hỏi trên thẻ.</li>
 </ul>
 <p>Chưa hỗ trợ: camera, micro, vị trí, ghi clipboard, toàn màn hình, app đọc tệp của bạn hoặc gửi tin nhắn vào chat, và app từ MCP server bạn tự nối. Xem <a href="api.html#mcp-apps">danh sách đầy đủ</a>.</p>
 
