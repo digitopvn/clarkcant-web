@@ -92,6 +92,7 @@ docker compose exec clarkcant clarkcant backup</code></pre>
 
 <h2 id="update">Update</h2>
 <p>Make a backup, then update the code and run <code>node tools/setup.mjs</code>. When an update changes the data so that the older version can no longer open it, its first start copies the data to <code>backups/before-update-&lt;time&gt;</code> before changing anything. A large data folder takes some minutes. The log and your inbox say how to put it back. Only the newest of these automatic copies is kept. An update that only adds something makes no copy.</p>
+<p>If an update is interrupted, Clark checks the backup again before using it. If the backup is damaged, Clark makes another while the old version can still open the original data. After an irreversible change, Clark stops instead. Keep both folders and recover the original backup before retrying.</p>
 <p>If the copy can’t be made, for example on a full disk, Clark doesn’t start, changes nothing and says why. To update without a backup, start once with <code>--update-without-backup</code>.</p>
 
 <h2 id="restore">Put a backup back</h2>
