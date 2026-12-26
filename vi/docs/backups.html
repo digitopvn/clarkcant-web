@@ -88,6 +88,7 @@ docker compose exec clarkcant clarkcant backup</code></pre>
 </div>
 <p>Bản sao nằm trong <code>backups</code> ở thư mục dữ liệu. <code>--to &lt;thư mục&gt;</code> đặt bản sao ở nơi khác, chẳng hạn ổ đĩa khác. <code>backup list</code> liệt kê các bản, còn <code>backup check &lt;tên&gt;</code> cho biết một bản có đầy đủ không.</p>
 <p class="note">Bản sao lưu chứa dữ liệu ở dạng đọc được, nên hãy giữ cho riêng mình. Nó không gồm thư mục dự án, các bản sao trước, thông tin đăng nhập, hồ sơ trình duyệt Clark dùng và tệp <code>.env</code>. Hãy tự chép <code>.env</code>. Đừng tự chép thư mục dữ liệu khi Clark đang chạy.</p>
+<p>Bản sao lưu gồm cả dữ liệu mà service của các gói giữ trong <code>services/</code>. Từ ClarkCant 0.3.0-beta.16, bản sao nêu tên những gì không chép được rồi bỏ chúng ra: tệp mà lệnh không được đọc, pipe và socket, tên không phải văn bản hợp lệ (UTF-8), thư mục lồng sâu hơn 256 cấp, đường dẫn quá dài để khôi phục, và tệp trong <code>services/</code> lớn hơn chỗ trống còn lại. Khi ổ đĩa không chứa hết dữ liệu của các service, mỗi service được một phần bằng nhau, để không service nào chiếm hết chỗ. Liên kết nằm ngay trong thư mục dữ liệu, như <code>blobs</code> đặt ở ổ lớn hơn, được đi theo. Liên kết sâu hơn được chép nguyên là liên kết, không chép thứ nó trỏ tới.</p>
 
 <h2 id="update">Cập nhật</h2>
 <p>Tạo bản sao lưu, cập nhật mã rồi chạy <code>node tools/setup.mjs</code>. Khi bản cập nhật đổi dữ liệu tới mức bản cũ không mở được nữa, lần khởi động đầu tiên sẽ chép dữ liệu vào <code>backups/before-update-&lt;thời điểm&gt;</code> trước khi đổi bất cứ gì. Dữ liệu lớn thì mất vài phút. Nhật ký và hộp thư cho biết cách khôi phục. Chỉ giữ bản tự động mới nhất. Bản cập nhật chỉ thêm mới thì không tạo bản sao.</p>
@@ -105,6 +106,7 @@ docker compose stop clarkcant
 docker compose run --rm --entrypoint clarkcant clarkcant backup restore &lt;name&gt;</code></pre>
 </div>
 <p>Clark kiểm tra bản sao trước, và giữ dữ liệu đang có trong <code>backups/before-restore-&lt;thời điểm&gt;</code>. Lần khôi phục bị ngắt do mất điện hoặc tiến trình bị tắt sẽ được hoàn tất ở lần khởi động sau. Nếu không hoàn tất được, Clark không khởi động và nói lý do; Clark không bao giờ bắt đầu lại với dữ liệu trống. Lệnh khôi phục bị từ chối khi Clark đang chạy hoặc đang khởi động trên thư mục đó, và mỗi lần chỉ một lần khởi động được nâng cấp dữ liệu.</p>
+<p>Từ ClarkCant 0.3.0-beta.16, bản sao có liên kết ở chỗ đáng lẽ là tệp thì không được khôi phục, bản sao liệt kê thứ không bản sao nào giữ, như cơ sở dữ liệu hay <code>web-sessions.seal</code>, cũng vậy. Lệnh khôi phục không tạo liên kết ở chỗ thư mục của service. Bên ngoài thư mục riêng của service, nó cũng không tạo liên kết dẫn ra khỏi thư mục dữ liệu, hoặc dẫn vào <code>services/</code>, <code>locks/</code> hay chỗ khác mà nó không khôi phục. Ngoại lệ là liên kết đã có sẵn. Lệnh khôi phục nêu tên những liên kết nó bỏ ra. Trên Windows, bước kiểm tra liên kết này yếu hơn.</p>
 <ul>
   <li>Những gì bạn gỡ sau bản sao lưu, như máy đã ghép hay một khoá, sẽ có lại. Hãy gỡ lại.</li>
   <li>Các trình duyệt phải đăng nhập lại. Hãy chạy thêm <code>clarkcant web revoke --all</code>.</li>

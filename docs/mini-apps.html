@@ -82,6 +82,7 @@
 <p>Type a new value in the table, or tell Clark what to change. Totals, charts and calculations that use it follow. In a <strong>Track</strong>, drag an item, or use <kbd>←</kbd> <kbd>→</kbd> to move it, <kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd> to change its length and <kbd>Esc</kbd> to cancel.</p>
 <p>A value marked <strong>assumed by Clark</strong> isn’t something you wrote, put in a text, CSV or PDF file, or typed in. Choose <strong>That’s right</strong> if it is correct, or change it. A value marked <strong>from a file, Clark says</strong> is one Clark says it read in a file it can’t check, such as a picture, a scan, a spreadsheet or a recording. Compare it with the file. Open <strong>Rules and where the data came from</strong> to see them all.</p>
 <p><strong>Undo</strong> and <strong>Redo</strong> go one step at a time through the last 50 changes. They still work after a restart.</p>
+<p>In ClarkCant 0.3.0-beta.15 or later, if Clark can’t be reached, the mini-app says your change was not saved and keeps it in this tab, even after a reload. When the connection is back, the page checks. If it still isn’t saved, choose <strong>Change it again on the newest version</strong> or <strong>Drop my change</strong>. A table can also start empty for you to fill in.</p>
 <p>The conversation also keeps the mini-app as it first looked. If you are looking at that copy, choose <strong>Open current view</strong> to edit.</p>
 
 <p>Chips, a multi-select or the rows you select in one part can filter another. A bar, line or donut chart can group rows by a column, adding up a value or counting rows. A pick longer than 50 rows isn’t applied to the parts that follow, and Clark says so.</p>
@@ -101,6 +102,7 @@
 <h2 id="save">Save it as a tool</h2>
 <p>Choose <strong>Save as a tool</strong> under the mini-app, say “Save this as a tool” or type <code>/tools save</code>. “This” is the mini-app you have open or selected, or else the newest one. A form shows what the tool will keep. Nothing is saved until you choose <strong>Save</strong>.</p>
 <p>A tool keeps the layout and the columns it needs. It keeps none of your rows unless you pick a few as a sample. If its words repeat something from your data, Clark asks you to change them or keep them. It also lists column names that say more than the heading you see, such as a client’s name.</p>
+<p>From ClarkCant 0.3.0-beta.16, a tool can also keep a code block, diff, tree, diagram or document preview with what it shows now. It does so only when you choose it under <strong>Parts with their own content</strong>. That content stays on your node, and exported files and variants leave it out.</p>
 
 <h2 id="reuse">Open it on other data</h2>
 <ol>
@@ -111,6 +113,7 @@
   <li>Choose <strong>Open in this conversation</strong>. To remember these choices for next time, choose <strong>Save as a variant</strong>.</li>
 </ol>
 <p>If a tool can read your to-dos, calendar or pictures, that permission is off each time you open it, until you turn it on.</p>
+<p>In ClarkCant 0.3.0-beta.15 or later, if your table has more rows than a part shows, Clark says how many to remove. From ClarkCant 0.3.0-beta.16, a status, progress or timeline card filled with your new data says <strong>From your data</strong>, and one filled from the kept sample rows says <strong>Sample</strong>.</p>
 <p>Under <strong>History</strong> you can compare versions, restore one or choose <strong>Undo the last change</strong>. After you delete a tool, <strong>Undo</strong> brings it back.</p>
 
 <h2 id="share">Share the file</h2>
