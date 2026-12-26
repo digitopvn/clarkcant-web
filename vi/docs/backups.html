@@ -91,6 +91,7 @@ docker compose exec clarkcant clarkcant backup</code></pre>
 
 <h2 id="update">Cập nhật</h2>
 <p>Tạo bản sao lưu, cập nhật mã rồi chạy <code>node tools/setup.mjs</code>. Khi bản cập nhật đổi dữ liệu tới mức bản cũ không mở được nữa, lần khởi động đầu tiên sẽ chép dữ liệu vào <code>backups/before-update-&lt;thời điểm&gt;</code> trước khi đổi bất cứ gì. Dữ liệu lớn thì mất vài phút. Nhật ký và hộp thư cho biết cách khôi phục. Chỉ giữ bản tự động mới nhất. Bản cập nhật chỉ thêm mới thì không tạo bản sao.</p>
+<p>Khi cập nhật bị gián đoạn, Clark kiểm tra bản sao trước khi dùng lại. Nếu bản sao hỏng, Clark tạo lại khi phiên bản cũ vẫn mở được dữ liệu gốc. Nếu đã qua bước không thể đảo ngược, Clark dừng cập nhật. Hãy giữ cả hai thư mục và khôi phục bản sao ban đầu trước khi thử lại.</p>
 <p>Nếu không tạo được bản sao, ví dụ đĩa đầy, Clark không khởi động, không đổi gì và nói lý do. Muốn cập nhật mà không sao lưu, khởi động một lần với <code>--update-without-backup</code>.</p>
 
 <h2 id="restore">Khôi phục một bản sao lưu</h2>
