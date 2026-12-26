@@ -125,10 +125,10 @@
 <h2 id="bring">Put the changes into your project</h2>
 <p>Nothing the agent did is in your own folder until you put it there. Ask Clark, or on the result choose <strong>Use these changes in the project</strong>. You see every changed file and can leave some out.</p>
 <ul>
-  <li>The files are written into the project folder, on the branch you have open. Nothing is committed, and your unfinished work stays.</li>
+  <li>Clark writes to the project folder and branch you reviewed. If you switch branches or the commit changes, review the list again before applying it. Nothing is committed, and your unfinished work stays.</li>
   <li>If you and the agent changed the same file in different places, both are combined. If you changed the same lines, nothing is written and Clark names the files. Leave them out to put the rest in.</li>
   <li>Some files can’t be written for you, such as a link or a very large file. The list says why.</li>
-  <li><strong>Take them out of the project</strong> removes what was put in. Files you have edited since stay.</li>
+  <li><strong>Take them out of the project</strong> works only in the original folder, on the same branch and commit. Files you’ve edited since stay. If an older version of Clark didn’t record the destination, review the changes in Git and undo them manually.</li>
 </ul>
 
 <h2 id="follow-up">One agent after another</h2>
