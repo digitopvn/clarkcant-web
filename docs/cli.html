@@ -152,7 +152,7 @@ node packages/widget-cli/src/cli.ts widget pack ./my-widget</code></pre>
   <li><code>lifecycle.canSuspend()</code> is <code>false</code>, so keep what must survive with <code>state.update</code>.</li>
   <li>State writes, presses, publishes, events and host requests share one rate: 200 at once, then 30 a second. Past it, <code>state.update</code> rejects with <code>MESSAGE_RATE_LIMITED</code>. A write or press over 64 KiB rejects with <code>TOO_LARGE</code>.</li>
 </ul>
-<p>In source builds that include <a href="https://github.com/digitopvn/clarkcant/pull/1209" rel="noopener">the MCP Apps and mini-app fixes</a>:</p>
+<p>From ClarkCant 0.3.0-beta.16:</p>
 <ul>
   <li>The node removes WebRTC and nested frames (<code>iframe</code>, <code>object</code>, <code>embed</code>), and with them <code>document.write</code>, <code>setHTMLUnsafe</code> and declarative shadow roots. Build your content with the ordinary DOM.</li>
   <li>Calls from your script aren’t the person’s instruction. One press lets one call that changes something run without asking (<a href="api.html#widget-calls">the rules</a>).</li>
@@ -327,7 +327,7 @@ clarkcant status</code></pre>
     <tr><td><code>clarkcant web code [--label &lt;name&gt;] [--origin &lt;url&gt;]</code></td><td>Beta. Prints a link and a code that <a href="browser-sign-in.html">sign one browser in</a>: once, within 10 minutes. Run it on the computer that runs Clark.</td></tr>
     <tr><td><code>clarkcant web sessions</code></td><td>Beta. Lists the signed-in browsers and when each was last used.</td></tr>
     <tr><td><code>clarkcant web revoke &lt;id&gt;|--all</code></td><td>Beta. Signs one browser out, or all of them.</td></tr>
-    <tr><td><code>clarkcant api &lt;METHOD&gt; &lt;path&gt; [jsonBody]</code></td><td>Raw call to any <a href="api.html#routes">REST route</a> except a person's decision (approving a guarded action, deciding a package capability, confirming an app intent, reporting what the app did with an action the agent asked for, trusting a paired peer or issuing a grant, installing the update a notice names, and, in source builds that include <a href="https://github.com/digitopvn/clarkcant/pull/1209" rel="noopener">the MCP Apps and mini-app fixes</a>, reading or writing an unsaved note or form and keeping a pinned view up to date) or a table's CSV export, which answers <code>403 PERSON_ONLY</code>.</td></tr>
+    <tr><td><code>clarkcant api &lt;METHOD&gt; &lt;path&gt; [jsonBody]</code></td><td>Raw call to any <a href="api.html#routes">REST route</a> except a person's decision (approving a guarded action, deciding a package capability, confirming an app intent, reporting what the app did with an action the agent asked for, trusting a paired peer or issuing a grant, installing the update a notice names, and, from ClarkCant 0.3.0-beta.16, reading or writing an unsaved note or form and keeping a pinned view up to date) or a table's CSV export, which answers <code>403 PERSON_ONLY</code>.</td></tr>
     <tr><td><code>clarkcant mcp</code></td><td>stdio MCP server bridged to the node's <code>/mcp</code> (see <a href="mcp.html#connect">MCP</a>).</td></tr>
     <tr><td><code>clarkcant discover</code></td><td>Prints <code>/.well-known/clarkcant.json</code>.</td></tr>
     <tr><td><code>clarkcant instructions check [file|folder]</code></td><td>Checks a <a href="index.html#context-project-instructions">project instructions file</a> against the shared contract. It is the one command that runs offline, without a node.</td></tr>
