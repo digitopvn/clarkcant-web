@@ -189,6 +189,16 @@ npm publish ./my-widget/dist/my-widget-0.1.0.tgz</code></pre>
 </div>
 <p>Publish that file rather than running <code>npm publish</code> in the package folder, so the registry serves exactly the bytes the entry names. A Marketplace then lists npm packages that carry the <code>clarkcant</code> keyword. <code>--source local</code> prepares an entry for the package's own folder instead, which needs no npm account.</p>
 
+<h3 id="seat-ledger-journey">Try Seat Ledger from the Marketplace</h3>
+<p>The Marketplace automatically listed <a href="https://marketplace.clarkcant.cc/packages/clarkcant-seat-ledger" rel="noopener">Seat Ledger 1.0.0</a> after it passed automated checks. A listing does not imply human review. Compare the <a href="https://www.npmjs.com/package/clarkcant-seat-ledger/v/1.0.0" rel="noopener">npm package <code>clarkcant-seat-ledger</code></a> with its <a href="https://github.com/digitopvn/clarkcant/tree/256b699f5825e575dbebf318b7d26acf69a44e3d/examples/seat-ledger" rel="noopener">source and manifest</a>.</p>
+<p>To try it in a ClarkCant build from the <code>dev</code> branch, follow these steps.</p>
+<ol>
+  <li>Ask Clark, “Find Seat Ledger in the ClarkCant Marketplace and show me the Install card.” Select <strong>Install</strong> on the card in ClarkCant.</li>
+  <li>Open <strong>Settings → Extensions → Browse</strong>. In the Widget Library, choose <strong>Seat Ledger</strong> and then <strong>Add to conversation</strong>.</li>
+  <li>On the conversation card, select <strong>Open current view</strong>. Click inside the widget to focus it. Use voice or the controls to add a class called Pottery with 18 seats and 11 booked. Book one more seat, then cancel one booking. The number of open seats should change from 7 to 6 and back to 7.</li>
+  <li>Remove the class, check that the list is empty, then choose <strong>Undo</strong>. Reopen the widget and verify that 11 of 18 seats are still booked.</li>
+</ol>
+
 <h2 id="reference-text-editor">Reference app: a text editor</h2>
 <p><code>examples/reference-apps/text-editor</code> is a whole widget built only on the public widget contracts: one isolated UI facet, with no service, no permissions and no requested capabilities. You open a text file, edit it, save it and ask Clark to rewrite a selection, and the widget never learns where the file lives.</p>
 <ul>

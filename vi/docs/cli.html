@@ -189,6 +189,16 @@ npm publish ./my-widget/dist/my-widget-0.1.0.tgz</code></pre>
 </div>
 <p>Hãy phát hành tệp đó thay vì chạy <code>npm publish</code> trong thư mục package, để registry phục vụ đúng các byte mà entry nêu. Sau đó Marketplace liệt kê các package npm mang keyword <code>clarkcant</code>. <code>--source local</code> chuẩn bị entry cho chính thư mục của package, không cần tài khoản npm.</p>
 
+<h3 id="seat-ledger-journey">Thử Sổ chỗ từ Marketplace</h3>
+<p>Marketplace tự động đưa <a href="https://marketplace.clarkcant.cc/packages/clarkcant-seat-ledger" rel="noopener">Sổ chỗ 1.0.0</a> vào danh mục sau khi gói vượt qua các bước kiểm tra tự động. Việc có tên trong danh mục không đồng nghĩa với việc đã có người duyệt. Bạn có thể đối chiếu <a href="https://www.npmjs.com/package/clarkcant-seat-ledger/v/1.0.0" rel="noopener">gói <code>clarkcant-seat-ledger</code> trên npm</a> với <a href="https://github.com/digitopvn/clarkcant/tree/256b699f5825e575dbebf318b7d26acf69a44e3d/examples/seat-ledger" rel="noopener">mã nguồn và tệp khai báo</a>.</p>
+<p>Để thử trên bản ClarkCant chạy từ nhánh <code>dev</code>, hãy làm theo các bước sau.</p>
+<ol>
+  <li>Yêu cầu Clark “Tìm Seat Ledger trong Marketplace của ClarkCant và hiện thẻ Cài.” Bấm <strong>Cài</strong> trên thẻ trong ClarkCant.</li>
+  <li>Mở <strong>Cài đặt → Tiện ích → Duyệt</strong>. Trong Thư viện widget, chọn <strong>Seat Ledger</strong> rồi chọn <strong>Thêm vào cuộc trò chuyện</strong>.</li>
+  <li>Trên thẻ trong cuộc trò chuyện, bấm <strong>Mở bản hiện tại</strong>. Chạm vào bên trong tiện ích để chọn. Dùng giọng nói hoặc các nút để thêm lớp Gốm có 18 chỗ, đã đặt 11 chỗ. Đặt thêm một chỗ rồi hủy một chỗ. Số chỗ trống sẽ giảm từ 7 xuống 6 rồi trở lại 7.</li>
+  <li>Xóa lớp, kiểm tra danh sách trống rồi bấm <strong>Hoàn tác</strong>. Mở lại tiện ích và kiểm tra lớp vẫn có 11 trên 18 chỗ đã đặt.</li>
+</ol>
+
 <h2 id="reference-text-editor">Ứng dụng mẫu: trình soạn thảo văn bản</h2>
 <p><code>examples/reference-apps/text-editor</code> là một widget hoàn chỉnh chỉ dựng trên các hợp đồng widget công khai: một facet UI cách ly, không có service, không xin quyền nào và không yêu cầu capability nào. Bạn mở một tệp văn bản, sửa, lưu và nhờ Clark viết lại một đoạn đang chọn, còn widget không bao giờ biết tệp nằm ở đâu.</p>
 <ul>
