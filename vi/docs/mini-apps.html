@@ -120,6 +120,21 @@
 <p><strong>Xuất ra tệp</strong> ghi công cụ ra mà không kèm dữ liệu, dòng mẫu, đường dẫn thư mục hay quyền. Nếu thấy có khoá, thông tin cá nhân hoặc địa chỉ web trong đó, Clark không tạo tệp.</p>
 <p>Người nhận mở phần công cụ đã lưu của họ rồi chọn <strong>Nhập từ tệp</strong>. Clark kiểm tra tệp và cho xem bên trong có gì trước khi nhập. Tệp bị sửa sau khi xuất sẽ bị từ chối. Việc kiểm tra này không cho biết ai đã tạo tệp.</p>
 
+<h2 id="publish">Đăng thành gói</h2>
+<p><strong>Beta.</strong> Cần ClarkCant build từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1253" rel="noopener">gói công cụ đã lưu</a>. Ứng dụng không có nút đăng: bạn dùng terminal trong thư mục mã nguồn ClarkCant.</p>
+<ol>
+  <li>Chọn <strong>Xuất ra tệp</strong>, rồi biến tệp đó thành một gói:
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Đã chép" data-failed-label="Hãy chọn và chép">Sao chép</button>
+<pre><code>node packages/widget-cli/src/cli.ts widget init ./my-tool --from-tool ./my-tool.clark-tool.json</code></pre>
+</div>
+  </li>
+  <li>Đọc các chữ và số mà lệnh in ra. Khi đăng, tất cả sẽ công khai.</li>
+  <li>Điền nhà phát hành của bạn vào <code>clarkcant.json</code> và tên gói của bạn vào <code>package.json</code>.</li>
+  <li>Đóng gói, chuẩn bị entry và đăng lên npm, giống như với <a href="cli.html#widget-npm">gói widget</a>.</li>
+</ol>
+<p>Cài một gói như vậy chưa thêm công cụ nào. Người nhận mở <code>/tools</code>, thấy nó ở mục <strong>Từ gói đã cài</strong>, đọc xem nó cần gì rồi bấm <strong>Thêm</strong>. Bản đó là của họ: gỡ gói thì công cụ vẫn còn.</p>
+
 <h2 id="limits">Nên biết</h2>
 <ul>
   <li>Một mini-app chứa tối đa 6 bảng, mỗi bảng 300 dòng và 24 cột. Một công cụ đã lưu đọc tối đa 500 dòng từ một bảng, có công cụ đọc ít hơn.</li>
