@@ -120,6 +120,21 @@
 <p><strong>Export to a file</strong> writes the tool without data, sample rows, folder paths or permissions. If Clark finds a key, personal details or a web address in it, it refuses to make the file.</p>
 <p>The other person opens their saved tools and chooses <strong>Import from a file</strong>. Clark checks the file and shows what is in it before anything is imported. A file that was changed after it was exported is refused. The check doesn’t tell you who made the file.</p>
 
+<h2 id="publish">Publish it as a package</h2>
+<p><strong>Beta.</strong> This needs ClarkCant built from source with <a href="https://github.com/digitopvn/clarkcant/pull/1253" rel="noopener">saved tool packages</a>. The app has no publish button: you use a terminal in the ClarkCant source folder.</p>
+<ol>
+  <li><strong>Export to a file</strong>, then turn the file into a package:
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Copied" data-failed-label="Select and copy">Copy</button>
+<pre><code>node packages/widget-cli/src/cli.ts widget init ./my-tool --from-tool ./my-tool.clark-tool.json</code></pre>
+</div>
+  </li>
+  <li>Read the words and numbers it prints. Publishing makes all of them public.</li>
+  <li>Put your own publisher in <code>clarkcant.json</code> and your own package name in <code>package.json</code>.</li>
+  <li>Pack, prepare the entry and publish to npm, as for a <a href="cli.html#widget-npm">widget package</a>.</li>
+</ol>
+<p>Installing such a package adds no tool by itself. The other person opens <code>/tools</code>, finds it under <strong>From your packages</strong>, reads what it asks for and presses <strong>Add</strong>. The copy is theirs: it stays if the package is removed.</p>
+
 <h2 id="limits">Good to know</h2>
 <ul>
   <li>A mini-app holds up to 6 tables of 300 rows and 24 columns. A saved tool reads at most 500 rows from a table, and some tools read fewer.</li>
