@@ -86,6 +86,8 @@
 </ol>
 <p>Dự án phải là một kho Git mà Clark được phép làm việc. Agent bắt đầu trong bản sao riêng của nó, và Clark không tự push gì. Với toàn quyền, tức là mức mặc định, chính agent vẫn có thể sửa thư mục dự án của bạn hoặc push. Hãy <a href="#freedom">chọn mức tự do</a> trước. Thay đổi bạn chưa commit không có trong bản sao đó.</p>
 
+<p id="agent-unknown">Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1255">bản cập nhật kiểm tra agent</a>, agent đã cài nhưng không trả lời khi Clark kiểm tra, do quá chậm, kết thúc sớm hoặc lỗi, được hiển thị là chưa rõ chứ không phải không được hỗ trợ. Lần sau Clark kiểm tra lại.</p>
+
 <h2 id="target">Nói rõ làm ở chỗ nào</h2>
 <ul>
   <li><strong>Một nhánh:</strong> “Nhờ Codex sửa test ngày tháng trong Atlas trên nhánh dev.” Agent bắt đầu từ nhánh đó. Nếu bạn không nói nhánh nào, nó bắt đầu từ nhánh đang mở. Nếu bạn chỉ nói “đừng làm trên main” khi <code>main</code> đang mở, Clark hỏi bạn muốn nhánh nào.</li>
@@ -121,6 +123,8 @@
   <li>Muốn có thêm ý kiến, hãy nhờ agent còn lại: “Nhờ Claude xem lại phần Codex vừa làm.”</li>
 </ol>
 <p>Mỗi lần xem lại gắn với đúng một thay đổi, tối đa 128 KiB. Nếu sau đó tệp đổi, nhận xét được ghi là dành cho bản trước. Việc xem lại không bao giờ sửa dự án của bạn.</p>
+
+<p id="review-additions">Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1255">bản cập nhật phần bổ sung khi review</a>, agent review còn được cho biết những gì bạn đã bổ sung trong lúc công việc đang chạy, chẳng hạn “Thêm cả unit test”, để nó không coi phần đó là việc không ai yêu cầu. Agent review nhận nội dung này theo cách Clark diễn đạt, không phải nguyên văn lời bạn, và được biết phần nào agent làm việc đã xác nhận, phần nào mới chỉ được gửi đi. Chỉ dẫn bị từ chối, hoặc bị giữ lại vì chứa bí mật, không được chuyển tiếp.</p>
 
 <h2 id="bring">Đưa thay đổi vào dự án</h2>
 <p>Những gì agent làm chưa nằm trong thư mục của bạn cho tới khi bạn đưa vào. Hãy nhờ Clark, hoặc ở kết quả chọn <strong>Dùng thay đổi này trong dự án</strong>. Bạn thấy từng tệp đã đổi và bỏ bớt được.</p>
