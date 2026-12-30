@@ -535,7 +535,7 @@ api.lifecycle.onDispose(unbind);</code></pre>
   -H "Authorization: Bearer $CLARKCANT_TOKEN"</code></pre>
 </div>
 
-<p id="stop-latch">In source builds with <a href="https://github.com/digitopvn/clarkcant/issues/1254">the latched emergency stop</a>, <code>POST /stop</code> also holds new tasks and automation runs, across restarts, until the person resumes. <code>GET /stop</code> returns <code>{ stopped, requestedAt? }</code>. <code>POST /stop/resume</code> returns <code>{ stopped, resumed }</code> and restarts nothing that was stopped. Only your own app and <code>clarkcant resume</code> can resume; MCP, the WebSocket relay and <code>clarkcant api</code> can’t.</p>
+<p id="stop-latch">In source builds with <a href="https://github.com/digitopvn/clarkcant/issues/1254">the latched emergency stop</a>, <code>POST /stop</code> also holds new tasks and automation runs, across restarts, until the person resumes. <code>GET /stop</code> returns <code>{ stopped, requestedAt? }</code>. <code>POST /stop/resume</code> returns <code>{ stopped, resumed }</code> and restarts nothing that was stopped. Only your own app can resume; MCP, the WebSocket relay, <code>clarkcant api</code> and <code>clarkcant resume</code> can’t.</p>
 <p id="permission-grants">In source builds with <a href="https://github.com/digitopvn/clarkcant/issues/1254">remembered permissions</a>, <code>GET /permission-grants</code> lists the <a href="index.html#saved-permissions">saved permissions</a> as <code>{ grants }</code>, and <code>DELETE /permission-grants/{grantId}</code> revokes one. No route creates a permission: only your answer on an approval card does.</p>
 
 <h2 id="conversation-deletion">Delete a conversation</h2>

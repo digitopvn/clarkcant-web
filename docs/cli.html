@@ -338,7 +338,7 @@ clarkcant status</code></pre>
     <tr><td><code>clarkcant new [title]</code></td><td>Creates a conversation.</td></tr>
     <tr><td><code>clarkcant read &lt;conversationId&gt;</code></td><td>Prints the conversation.</td></tr>
     <tr><td><code>clarkcant stop</code></td><td>Emergency stop.</td></tr>
-    <tr><td><code>clarkcant resume</code></td><td>In source builds with <a href="https://github.com/digitopvn/clarkcant/issues/1254">the latched emergency stop</a>: allow new tasks and automations again after a stop, which otherwise keeps holding them.</td></tr>
+    <tr><td><code>clarkcant resume</code></td><td>In source builds with <a href="https://github.com/digitopvn/clarkcant/issues/1254">the latched emergency stop</a>: does not resume from a terminal. A stop keeps holding new tasks and automations until you press Resume in the app; this command says so.</td></tr>
     <tr><td><code>clarkcant web code [--label &lt;name&gt;] [--origin &lt;url&gt;]</code></td><td>Beta. Prints a link and a code that <a href="browser-sign-in.html">sign one browser in</a>: once, within 10 minutes. Run it on the computer that runs Clark.</td></tr>
     <tr><td><code>clarkcant web sessions</code></td><td>Beta. Lists the signed-in browsers and when each was last used.</td></tr>
     <tr><td><code>clarkcant web revoke &lt;id&gt;|--all</code></td><td>Beta. Signs one browser out, or all of them.</td></tr>
