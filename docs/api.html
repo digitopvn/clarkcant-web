@@ -233,6 +233,40 @@ for (;;) {
 <p>The timeline returns every step as stored. When the app shows a reply, three or more consecutive working steps (tool calls, reasoning and the checks under them) fold into one line, “Worked through N steps”, which opens on click onto every step in order. If a step failed, the line adds “· N failed” in red, and inside, the failed step opens on its reason. While a reply is still being written, its newest step stays outside the fold.</p>
 <p>After you approve a command on a card, Clark starts a new turn so it can read what the command returned and carry on. Nobody typed the user message that turn answers, so it carries <code>hostWritten: { "kind": "host-continuation", "version": 1 }</code>. Show such a message as a line from ClarkCant ("Approved — Clark carries on"), not as words the person wrote, and do the same for any <code>kind</code> or <code>version</code> you do not recognise. Its text is what the model read. It does not appear in search results, and <code>clarkcant read</code> prints it as <code>(approved, Clark carries on)</code>.</p>
 
+<h2 id="node-events">Follow what changed (node event stream)</h2>
+<p>In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1260" rel="noopener">the node event stream</a>, <code>GET /events</code> is one Server-Sent Events stream for a whole page or program, so nothing has to ask every few seconds. An event says that something changed, never what: read the ordinary route again. It carries at most a conversation id.</p>
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Copied" data-failed-label="Select and copy">Copy</button>
+<pre><code>curl -N "$CLARKCANT_URL/events" \
+  -H "Authorization: Bearer $CLARKCANT_TOKEN"
+
+event: ready
+data: {"v":1,"resumed":false,"cursor":"3f9c01aa-4"}
+
+id: 3f9c01aa-5
+event: conversation.updated
+data: {"v":1,"type":"conversation.updated","conversationId":"conv_…"}</code></pre>
+</div>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th>Event</th><th>Read again</th></tr></thead>
+  <tbody>
+    <tr><td><code>inbox.changed</code></td><td><code>/inbox</code>, <code>/inbox/summary</code></td></tr>
+    <tr><td><code>work.changed</code></td><td><code>/work</code>, <code>/background-sessions</code>, <code>/terminals</code></td></tr>
+    <tr><td><code>conversation.updated</code></td><td>the timeline of <code>conversationId</code>, or of every open conversation when there is none</td></tr>
+    <tr><td><code>workspace.changed</code></td><td>the workspace scene on the canvas and its contents</td></tr>
+    <tr><td><code>model.changed</code></td><td><code>/node</code>, <code>/readiness</code></td></tr>
+    <tr><td><code>readiness.changed</code></td><td><code>/readiness</code>, and whether a widget’s service is still there</td></tr>
+    <tr><td><code>emergency-stop.changed</code></td><td><code>GET /stop</code>, and what was running</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><code>ready</code> comes first. With <code>resumed: false</code>, read everything again. When you reconnect, send the last <code>id</code> you read as <code>Last-Event-ID</code> (or <code>?after=</code>). If the node still holds what came after it, it answers <code>resumed: true</code> and replays those events. It holds 512 events, kept while someone listened in the last minute, never across a restart.</li>
+  <li>Ignore an event type you don’t know.</li>
+  <li>A comment line every 15 seconds keeps the connection open. Changes are gathered for about 0.3 seconds; what only time changes, such as a snooze ending or an approval expiring, is noticed within about 5 seconds.</li>
+  <li>Only the owner’s token or a signed-in browser may read it, and a browser’s stream ends with its session. A node holds at most 64 streams (<code>TOO_MANY_EVENT_STREAMS</code>).</li>
+  <li><code>clarkcant api</code> and MCP refuse it with <code>403 EVENT_STREAM_NOT_RELAYED</code>. A program on the WebSocket <a href="websocket.html#node-events">subscribes</a> instead. The app uses the WebSocket, so open pages don’t use up the browser’s HTTP connections.</li>
+</ul>
+
 <h2 id="questions">Answer Clark's questions</h2>
 <p>When Clark needs something from you it asks with <code>ask_user_question</code> and ends its turn. Your answer starts a new turn. Send <code>text</code>, <code>optionIds</code> or <code>confirmed</code>, whichever the question calls for, or cancel it with <code>…/cancel</code>. The answer comes back as <code>{ ok, note, timeline, hostControl? }</code> once the turn is over. With <code>Accept: text/event-stream</code> it is a stream instead: <code>host-control</code> events while the turn goes on (see <a href="#host-control">When the agent changes the app</a>), then <code>done</code> with <code>{ ok, note, timeline }</code>, or <code>error</code> with <code>{ status, code, message }</code>.</p>
 <div class="code" data-code>
@@ -272,7 +306,7 @@ for (;;) {
   -H "Authorization: Bearer $CLARKCANT_TOKEN"</code></pre>
 </div>
 <h3 id="notice-action-route">One route for any of a notice's actions</h3>
-<p><code>POST /inbox/notices/{id}/actions/{action}</code> carries out any of these by name, and it is the route the app's inbox buttons, a typed or spoken request, Clark's own agents, the <a href="mcp.html#tools">MCP tool</a> <code>act_on_notice</code> and <code>clarkcant api</code> all use. The action is one of <code>mark-read</code>, <code>mark-unread</code>, <code>dismiss</code>, <code>restore</code> (undoes a dismissal within five minutes), <code>snooze</code>, <code>unsnooze</code>, <code>suppress</code>, <code>unsuppress</code>, <code>retry</code>, <code>update</code>, <code>skip-version</code> or <code>ask-again</code>. The body is <code>{}</code>; <code>snooze</code> needs <code>{ "until": "&lt;ISO instant&gt;" }</code>, at most 30 days away.</p>
+<p><code>POST /inbox/notices/{id}/actions/{action}</code> carries out any of these by name, and it is the route the app's inbox buttons, a typed or spoken request, Clark's own agents, the <a href="mcp.html#tools">MCP tool</a> <code>act_on_notice</code> and <code>clarkcant api</code> all use. The action is one of <code>mark-read</code>, <code>mark-unread</code>, <code>dismiss</code>, <code>restore</code> (undoes a dismissal within five minutes), <code>snooze</code>, <code>unsnooze</code>, <code>suppress</code>, <code>unsuppress</code>, <code>retry</code>, <code>update</code>, <code>skip-version</code> or <code>ask-again</code>. Source builds add <code>turn-on-parts</code>, which is person-only like <code>update</code> (<a href="index.html#new-parts">new package parts</a>). The body is <code>{}</code>; <code>snooze</code> needs <code>{ "until": "&lt;ISO instant&gt;" }</code>, at most 30 days away.</p>
 <div class="code" data-code>
 <button class="code__copy" type="button" data-copy data-copied-label="Copied" data-failed-label="Select and copy">Copy</button>
 <pre><code>curl -s -X POST "$CLARKCANT_URL/inbox/notices/&lt;noticeId&gt;/actions/dismiss" \

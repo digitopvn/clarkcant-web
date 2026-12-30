@@ -233,6 +233,40 @@ for (;;) {
 <p>Timeline trả về mọi bước đúng như đã lưu. Khi ứng dụng hiển thị một câu trả lời, từ ba bước làm việc liên tiếp trở lên (lệnh gọi tool, suy luận và các bước kiểm tra đi kèm) được gộp thành một dòng, “Đã làm N bước”, bấm vào để mở ra mọi bước theo đúng thứ tự. Nếu có bước lỗi, dòng đó thêm “· N bước lỗi” màu đỏ, và bên trong, bước lỗi mở sẵn ở lý do của nó. Khi câu trả lời còn đang được viết, bước mới nhất của nó nằm ngoài phần gộp.</p>
 <p>Sau khi bạn duyệt một lệnh trên thẻ, Clark bắt đầu một lượt mới để đọc kết quả của lệnh và làm tiếp. Không ai gõ tin nhắn người dùng mà lượt đó trả lời, nên tin nhắn ấy mang <code>hostWritten: { "kind": "host-continuation", "version": 1 }</code>. Hãy hiển thị tin nhắn như vậy thành một dòng của ClarkCant ("Đã duyệt — Clark tiếp tục"), không phải lời người dùng đã viết, và làm y như vậy với mọi <code>kind</code> hoặc <code>version</code> bạn không nhận ra. Nội dung của nó là thứ model đã đọc. Nó không xuất hiện trong kết quả tìm kiếm, và <code>clarkcant read</code> in nó thành <code>(approved, Clark carries on)</code>.</p>
 
+<h2 id="node-events">Theo dõi thay đổi (luồng sự kiện của node)</h2>
+<p>Ở bản chạy từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1260" rel="noopener">luồng sự kiện của node</a>, <code>GET /events</code> là một luồng Server-Sent Events chung cho cả một trang hay một chương trình, nên không gì phải hỏi lại vài giây một lần. Mỗi sự kiện chỉ nói rằng có thay đổi, không nói thay đổi gì: hãy đọc lại route thông thường. Nó mang nhiều nhất là id của một cuộc trò chuyện.</p>
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Đã chép" data-failed-label="Hãy chọn và chép">Sao chép</button>
+<pre><code>curl -N "$CLARKCANT_URL/events" \
+  -H "Authorization: Bearer $CLARKCANT_TOKEN"
+
+event: ready
+data: {"v":1,"resumed":false,"cursor":"3f9c01aa-4"}
+
+id: 3f9c01aa-5
+event: conversation.updated
+data: {"v":1,"type":"conversation.updated","conversationId":"conv_…"}</code></pre>
+</div>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th>Sự kiện</th><th>Đọc lại</th></tr></thead>
+  <tbody>
+    <tr><td><code>inbox.changed</code></td><td><code>/inbox</code>, <code>/inbox/summary</code></td></tr>
+    <tr><td><code>work.changed</code></td><td><code>/work</code>, <code>/background-sessions</code>, <code>/terminals</code></td></tr>
+    <tr><td><code>conversation.updated</code></td><td>timeline của <code>conversationId</code>, hoặc của mọi cuộc trò chuyện đang mở khi không có id</td></tr>
+    <tr><td><code>workspace.changed</code></td><td>scene của workspace trên canvas và nội dung của nó</td></tr>
+    <tr><td><code>model.changed</code></td><td><code>/node</code>, <code>/readiness</code></td></tr>
+    <tr><td><code>readiness.changed</code></td><td><code>/readiness</code>, và dịch vụ của widget còn đó không</td></tr>
+    <tr><td><code>emergency-stop.changed</code></td><td><code>GET /stop</code>, và những việc đang chạy</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><code>ready</code> đến trước tiên. Khi <code>resumed: false</code>, hãy đọc lại mọi thứ. Khi kết nối lại, gửi <code>id</code> cuối cùng đã đọc qua <code>Last-Event-ID</code> (hoặc <code>?after=</code>). Nếu node còn giữ những gì đến sau đó, node trả <code>resumed: true</code> và phát lại các sự kiện ấy. Node giữ 512 sự kiện, chỉ khi có người nghe trong phút gần nhất, và không giữ qua lần khởi động lại.</li>
+  <li>Bỏ qua loại sự kiện bạn không biết.</li>
+  <li>Cứ 15 giây có một dòng chú thích để giữ kết nối. Thay đổi được gom trong khoảng 0,3 giây; những gì chỉ thời gian làm thay đổi, như hết hạn tạm ẩn hay phê duyệt hết hạn, được nhận ra trong khoảng 5 giây.</li>
+  <li>Chỉ token của chủ sở hữu hoặc trình duyệt đã đăng nhập được đọc, và luồng của trình duyệt kết thúc cùng phiên đăng nhập. Một node giữ tối đa 64 luồng (<code>TOO_MANY_EVENT_STREAMS</code>).</li>
+  <li><code>clarkcant api</code> và MCP từ chối với <code>403 EVENT_STREAM_NOT_RELAYED</code>. Chương trình dùng WebSocket thì <a href="websocket.html#node-events">đăng ký nhận</a>. Ứng dụng dùng WebSocket, nên các trang đang mở không chiếm hết số kết nối HTTP của trình duyệt.</li>
+</ul>
+
 <h2 id="questions">Trả lời câu hỏi của Clark</h2>
 <p>Khi cần bạn quyết định điều gì, Clark hỏi bằng <code>ask_user_question</code> rồi kết thúc lượt. Câu trả lời của bạn mở một lượt mới. Gửi <code>text</code>, <code>optionIds</code> hoặc <code>confirmed</code> tuỳ theo câu hỏi, hoặc huỷ bằng <code>…/cancel</code>. Câu trả lời trả về <code>{ ok, note, timeline, hostControl? }</code> khi lượt đã xong. Với <code>Accept: text/event-stream</code> thì trả về dạng luồng: các sự kiện <code>host-control</code> ngay khi lượt còn đang chạy (xem <a href="#host-control">phần agent đổi ứng dụng</a>), rồi <code>done</code> kèm <code>{ ok, note, timeline }</code>, hoặc <code>error</code> kèm <code>{ status, code, message }</code>.</p>
 <div class="code" data-code>
@@ -272,7 +306,7 @@ for (;;) {
   -H "Authorization: Bearer $CLARKCANT_TOKEN"</code></pre>
 </div>
 <h3 id="notice-action-route">Một route cho mọi thao tác của một thông báo</h3>
-<p><code>POST /inbox/notices/{id}/actions/{action}</code> thực hiện bất kỳ thao tác nào ở trên theo tên. Đây là route mà các nút trong hộp thư của ứng dụng, một yêu cầu gõ hoặc nói, các agent của chính Clark, <a href="mcp.html#tools">MCP tool</a> <code>act_on_notice</code> và <code>clarkcant api</code> đều dùng. Thao tác là một trong <code>mark-read</code>, <code>mark-unread</code>, <code>dismiss</code>, <code>restore</code> (hoàn tác việc bỏ trong năm phút), <code>snooze</code>, <code>unsnooze</code>, <code>suppress</code>, <code>unsuppress</code>, <code>retry</code>, <code>update</code>, <code>skip-version</code> hoặc <code>ask-again</code>. Body là <code>{}</code>; <code>snooze</code> cần <code>{ "until": "&lt;ISO instant&gt;" }</code>, tối đa 30 ngày sau.</p>
+<p><code>POST /inbox/notices/{id}/actions/{action}</code> thực hiện bất kỳ thao tác nào ở trên theo tên. Đây là route mà các nút trong hộp thư của ứng dụng, một yêu cầu gõ hoặc nói, các agent của chính Clark, <a href="mcp.html#tools">MCP tool</a> <code>act_on_notice</code> và <code>clarkcant api</code> đều dùng. Thao tác là một trong <code>mark-read</code>, <code>mark-unread</code>, <code>dismiss</code>, <code>restore</code> (hoàn tác việc bỏ trong năm phút), <code>snooze</code>, <code>unsnooze</code>, <code>suppress</code>, <code>unsuppress</code>, <code>retry</code>, <code>update</code>, <code>skip-version</code> hoặc <code>ask-again</code>. Bản chạy từ mã nguồn thêm <code>turn-on-parts</code>, chỉ dành cho người dùng như <code>update</code> (<a href="index.html#new-parts">phần mới của gói</a>). Body là <code>{}</code>; <code>snooze</code> cần <code>{ "until": "&lt;ISO instant&gt;" }</code>, tối đa 30 ngày sau.</p>
 <div class="code" data-code>
 <button class="code__copy" type="button" data-copy data-copied-label="Đã chép" data-failed-label="Hãy chọn và chép">Sao chép</button>
 <pre><code>curl -s -X POST "$CLARKCANT_URL/inbox/notices/&lt;noticeId&gt;/actions/dismiss" \
