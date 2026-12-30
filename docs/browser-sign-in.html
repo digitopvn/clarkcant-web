@@ -101,7 +101,8 @@
 <div class="code" data-code>
 <button class="code__copy" type="button" data-copy data-copied-label="Copied" data-failed-label="Select and copy">Copy</button>
 <pre><code>docker compose exec clarkcant clarkcant web code</code></pre>
-</div></li>
+</div>
+  <p class="note">In source builds, only you can ask for a code: run <code>web code</code> in a terminal of your own, outside ClarkCant. It is refused in ClarkCant’s own terminals, including one you type in, and for commands a turn runs (Clark’s or its agents’), and it asks the node for nothing. Removing the <code>CLARKCANT_AGENT_SHELL</code> mark does not help a script started from such a shell on Linux. This guards the command, not the token: a program that can read <code>identity.json</code> can still ask the node for a code itself.</p></li>
   <li>Open the link it prints in your browser. If the page asks for a code, enter the one printed with the link and choose <strong>Sign in</strong>.</li>
 </ol>
 <p>Each code signs in one browser, once, within 10 minutes. If you open Clark at another address than the link shows, add it to the command, for example <code>--origin http://127.0.0.1:9000</code>. On a private network, add <code>--url http://&lt;the server’s address&gt;:8765</code>.</p>
