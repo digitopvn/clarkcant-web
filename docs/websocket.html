@@ -142,6 +142,20 @@ ws.onclose = (event) =&gt; { if (event.code === 4401) console.log("token missing
 </div>
 <p class="note"><strong>Do not ship the token in a public page.</strong> Whoever holds it can drive your Clark. Use this from your own machine or behind your own login.</p>
 
+<h2 id="node-events">Follow what changed</h2>
+<p>In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1260" rel="noopener">the node event stream</a>, one authenticated socket can also carry the <a href="api.html#node-events">node event stream</a>. Send <code>subscribe</code>, with the last <code>cursor</code> you read when you reconnect.</p>
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Copied" data-failed-label="Select and copy">Copy</button>
+<pre><code>→ { "type": "subscribe", "cursor": "3f9c01aa-5" }
+← { "type": "subscribed", "v": 1, "resumed": true, "cursor": "3f9c01aa-5" }
+← { "type": "node-event", "cursor": "3f9c01aa-6", "data": { "v": 1, "type": "inbox.changed" } }
+← { "type": "keepalive" }
+→ { "type": "unsubscribe" }
+← { "type": "unsubscribed" }</code></pre>
+</div>
+<p>The data of each <code>node-event</code> is the same as on <code>GET /events</code>. A subscription holds none of the 16 request places, and a subscribed socket is sent <code>keepalive</code> every 15 seconds. A <code>request</code> frame for <code>/events</code> gets <code>USE_SUBSCRIBE</code>.</p>
+<p class="note" id="reverse-proxy"><strong>Behind a reverse proxy,</strong> pass WebSocket upgrades on <code>/ws</code> to the node. Without them the app still works, but it asks on a timer instead of hearing changes.</p>
+
 <h2 id="other">Other sockets</h2>
 <p id="other-sockets">The node also serves <code>/voice</code> (a voice session) and <code>/terminal</code> (the <a href="./#terminal">Terminal card</a>). These are app sockets, not public integration surfaces or part of this frame protocol.</p>
     </main>
