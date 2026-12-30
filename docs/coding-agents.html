@@ -86,6 +86,8 @@
 </ol>
 <p>The project has to be a Git repository Clark may work in. The agent starts in its own copy, and Clark pushes nothing for you. With full access, which is the default, the agent itself can still change your project folder or push. <a href="#freedom">Choose how freely it works</a> first. Changes you haven’t committed aren’t in that copy.</p>
 
+<p id="agent-unknown">In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1255">the agent check update</a>, an agent that is installed but doesn’t answer Clark’s check, because it is too slow, ends early or fails, is shown as unknown, not as unsupported. Clark checks it again the next time.</p>
+
 <h2 id="target">Say where in the project</h2>
 <ul>
   <li><strong>A branch:</strong> “Have Codex fix the date test in Atlas on the dev branch.” The agent starts from that branch. If you name none, it starts from the branch you have open. If you only say “not on main” while <code>main</code> is open, Clark asks which one you want.</li>
@@ -121,6 +123,8 @@
   <li>For a second opinion, ask the other agent: “Have Claude review what Codex did.”</li>
 </ol>
 <p>A review covers one exact change, up to 128 KiB. If the files change afterwards, the review is marked as being about the earlier version. Reviewing never changes your project.</p>
+
+<p id="review-additions">In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1255">the review additions update</a>, the reviewer is also told what you added while the work ran, such as “Add unit tests too”, so it doesn’t take that work for something nobody asked for. The reviewer gets this as Clark’s wording, not your exact words, and is told which additions the agent confirmed and which were only sent. Guidance that was refused, or held back because it contained a secret, is not passed on.</p>
 
 <h2 id="bring">Put the changes into your project</h2>
 <p>Nothing the agent did is in your own folder until you put it there. Ask Clark, or on the result choose <strong>Use these changes in the project</strong>. You see every changed file and can leave some out.</p>
