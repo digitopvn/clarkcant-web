@@ -101,7 +101,8 @@
 <div class="code" data-code>
 <button class="code__copy" type="button" data-copy data-copied-label="Đã chép" data-failed-label="Hãy chọn và chép">Sao chép</button>
 <pre><code>docker compose exec clarkcant clarkcant web code</code></pre>
-</div></li>
+</div>
+  <p class="note">Trong bản chạy từ mã nguồn, chỉ bạn mới xin được mã: hãy chạy <code>web code</code> trong terminal của riêng bạn, bên ngoài ClarkCant. Lệnh bị từ chối trong các terminal của ClarkCant, kể cả terminal do chính bạn đang gõ, và với các lệnh do một lượt chạy (của Clark hoặc các agent của Clark), đồng thời không gửi yêu cầu nào tới node. Trên Linux, gỡ dấu <code>CLARKCANT_AGENT_SHELL</code> cũng không giúp được một script được khởi chạy từ shell như vậy. Cách này chặn lệnh, không bảo vệ token: chương trình nào đọc được <code>identity.json</code> vẫn có thể tự xin mã từ node.</p></li>
   <li>Mở liên kết được in ra trong trình duyệt. Nếu trang hỏi mã, nhập mã in kèm liên kết rồi chọn <strong>Đăng nhập</strong>.</li>
 </ol>
 <p>Mỗi mã đăng nhập một trình duyệt, một lần, trong 10 phút. Nếu bạn mở Clark ở địa chỉ khác với địa chỉ trong liên kết, hãy thêm nó vào lệnh, ví dụ <code>--origin http://127.0.0.1:9000</code>. Trong mạng riêng, thêm <code>--url http://&lt;địa chỉ của máy chủ&gt;:8765</code>.</p>
