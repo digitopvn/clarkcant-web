@@ -329,7 +329,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p class="note"><strong>Phê duyệt (approval) cố ý không có trên MCP.</strong> Quyết định phê duyệt là việc của con người. Một client AI không được phép tự phê duyệt hành động cần kiểm soát của chính nó, nên không có tool MCP nào cho việc này.</p>
 
 <h2 id="slash-commands">Lệnh gạch chéo</h2>
-<p>Gõ <kbd>/</kbd> trong ô soạn tin để xem các lệnh, xếp trước các skill. Clark trả lời mỗi lệnh ngay trong cuộc trò chuyện, bằng một tin nhắn kèm thẻ nhỏ để bạn thao tác tại chỗ, nên không lệnh nào mở màn hình riêng.</p>
+<p>Gõ <kbd>/</kbd> trong ô soạn tin để xem các lệnh, xếp trước các skill. Clark trả lời phần lớn các lệnh ngay trong cuộc trò chuyện, bằng một tin nhắn kèm thẻ nhỏ để bạn thao tác tại chỗ. Một vài lệnh thì mở màn hình tương ứng.</p>
 <ul>
   <li><code>/new</code> bắt đầu cuộc trò chuyện mới. Cuộc hiện tại vẫn được giữ, mở lại bằng <code>/sessions</code>.</li>
   <li><code>/sessions</code> liệt kê việc nền và các cuộc trò chuyện trước, mỗi mục có nút <strong>Mở</strong>. Cuộc trò chuyện Clark vẫn đang trả lời được đánh dấu.</li>
@@ -342,8 +342,18 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li><code>/tray</code> (Beta) dùng cho <a href="orb-tray.html#change">những gì đi cùng tin nhắn tiếp theo</a>: <code>/tray attach</code>, <code>/tray remove 2</code>, <code>/tray pin 1</code> hoặc <code>/tray clear</code>.</li>
   <li><code>/policy</code> (trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/issues/1254">tính năng nhớ quyền</a>) liệt kê các <a href="#saved-permissions">quyền đã nhớ</a>, mỗi quyền có nút <strong>Thu hồi</strong>.</li>
   <li><code>/usage</code> (trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/issues/713" rel="noopener">lệnh xem mức dùng</a>) hiện <a href="#usage">mức dùng và giới hạn của nhà cung cấp</a>.</li>
+  <li><code>/capabilities &lt;từ khoá&gt;</code> (trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/pull/1277" rel="noopener">các lệnh về khả năng</a>) liệt kê <a href="#capabilities">những thứ đang có có thể giúp</a>. Năm lệnh tiếp theo cũng cần bản dựng này.</li>
+  <li><code>/processes</code> liệt kê việc đang chạy hoặc đang chờ, kèm nút <strong>Dừng</strong>. <code>/sessions</code> cũng có thêm nút <strong>Dừng</strong>.</li>
+  <li><code>/automations</code> liệt kê những việc tự diễn ra và lần chạy gần nhất của từng việc, kèm nút <strong>Tạm dừng</strong>, <strong>Chạy lại</strong> và <strong>Xoá</strong>. Việc sửa dự án theo lịch sẽ không có nút <strong>Chạy lại</strong> khi không còn đọc được tin nhắn đã yêu cầu việc đó; hãy nhờ Clark đặt lại.</li>
+  <li><code>/projects</code> liệt kê các dự án được lập chỉ mục gần đây và các thư mục được phép, kèm đường dẫn. Lệnh này không thay đổi gì.</li>
+  <li><code>/inbox</code> mở hộp thư.</li>
+  <li><code>/memory</code> mở phần Bộ nhớ trong Cài đặt.</li>
 </ul>
 <p>Lệnh gõ ở giữa câu chỉ là chữ thường. Lệnh không được gửi tới model. Xem <a href="api.html#provider-sign-in">các route đăng nhập provider</a>.</p>
+<p>Cũng trong bản dựng này, một câu trọn vẹn như “xem việc đang chạy”, “xem việc tự động” hoặc “mở dự án”, gõ hay nói, sẽ lấy đúng danh sách đó mà không hỏi model AI. Câu dài hơn, hoặc có tệp đính kèm, được gửi cho Clark như bình thường. Thẻ cho thấy tình trạng tại lúc bạn hỏi; hãy hỏi lại để có thẻ mới.</p>
+<h3 id="capabilities">Thứ có thể giúp</h3>
+<p>Gõ <code>/capabilities calendar</code>, hoặc <code>/capabilities</code> để liệt kê những gì đang biết. Trong terminal, dùng <a href="cli.html#commands"><code>clarkcant capabilities</code></a>. Clark cũng có thể tự hỏi câu này. Câu trả lời gồm các khả năng đã đăng ký, công cụ sẵn có của Clark, gói đã cài và dịch vụ chúng chạy, kỹ năng và tiện ích mở rộng đã cài, dự án đã lập chỉ mục trong thư mục được phép, trợ lý lập trình đã cài trên máy này, và những gì máy đã ghép cặp cho biết sẽ chạy giúp bạn. Mỗi mục ghi rõ đã sẵn sàng hay chưa. Danh sách này không cấp quyền, không bật, không kết nối và không cài đặt gì.</p>
+<p>Giới hạn: việc khớp dựa trên từ. Nó bỏ qua chữ hoa thường và dấu tiếng Việt, nhưng không dịch và không hiểu nghĩa. Thẻ hiện tối đa 40 mục và cho biết còn bao nhiêu mục nữa. Thẻ cũng báo khi một nguồn không trả lời kịp, nên danh sách có thể thiếu. Marketplace, các danh bạ khác, Internet, các công cụ dòng lệnh khác, cũng như plugin hay skill bên trong một agent khác đều không được tìm.</p>
 
 <h3 id="usage">Mức dùng và giới hạn của nhà cung cấp</h3>
 <p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/issues/713" rel="noopener">lệnh xem mức dùng</a>, hãy gõ <code>/usage</code>. Clark trả lời bằng một thẻ mà không hỏi mô hình AI. Gõ lại để đọc số mới.</p>
