@@ -352,8 +352,9 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p>Lệnh gõ ở giữa câu chỉ là chữ thường. Lệnh không được gửi tới model. Xem <a href="api.html#provider-sign-in">các route đăng nhập provider</a>.</p>
 <p>Cũng trong bản dựng này, một câu trọn vẹn như “xem việc đang chạy”, “xem việc tự động” hoặc “mở dự án”, gõ hay nói, sẽ lấy đúng danh sách đó mà không hỏi model AI. Câu dài hơn, hoặc có tệp đính kèm, được gửi cho Clark như bình thường. Thẻ cho thấy tình trạng tại lúc bạn hỏi; hãy hỏi lại để có thẻ mới.</p>
 <h3 id="capabilities">Thứ có thể giúp</h3>
-<p>Gõ <code>/capabilities calendar</code>, hoặc <code>/capabilities</code> để liệt kê những gì đang biết. Trong terminal, dùng <a href="cli.html#commands"><code>clarkcant capabilities</code></a>. Clark cũng có thể tự hỏi câu này. Câu trả lời gồm các khả năng đã đăng ký, công cụ sẵn có của Clark, gói đã cài và dịch vụ chúng chạy, kỹ năng và tiện ích mở rộng đã cài, dự án đã lập chỉ mục trong thư mục được phép, trợ lý lập trình đã cài trên máy này, và những gì máy đã ghép cặp cho biết sẽ chạy giúp bạn. Mỗi mục ghi rõ đã sẵn sàng hay chưa. Danh sách này không cấp quyền, không bật, không kết nối và không cài đặt gì.</p>
-<p>Giới hạn: việc khớp dựa trên từ. Nó bỏ qua chữ hoa thường và dấu tiếng Việt, nhưng không dịch và không hiểu nghĩa. Thẻ hiện tối đa 40 mục và cho biết còn bao nhiêu mục nữa. Thẻ cũng báo khi một nguồn không trả lời kịp, nên danh sách có thể thiếu. Marketplace, các danh bạ khác, Internet, các công cụ dòng lệnh khác, cũng như plugin hay skill bên trong một agent khác đều không được tìm.</p>
+<p>Gõ <code>/capabilities calendar</code>, hoặc <code>/capabilities</code> để liệt kê những gì đang biết. Trong terminal, dùng <a href="cli.html#commands"><code>clarkcant capabilities</code></a>. Clark cũng có thể tự hỏi câu này. Câu trả lời gồm các khả năng đã đăng ký, công cụ sẵn có của Clark, gói đã cài và dịch vụ chúng chạy, kỹ năng và tiện ích mở rộng đã cài, dự án đã lập chỉ mục trong thư mục được phép, trợ lý lập trình đã cài trên máy này, và những gì máy đã ghép cặp cho biết sẽ chạy giúp bạn. Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1279" rel="noopener">hỗ trợ kênh và nguồn tín hiệu</a>, câu trả lời còn gồm các gói chưa cài mà thư mục gói đã cấu hình của bạn liệt kê. Mỗi mục ghi rõ đã sẵn sàng hay chưa. Danh sách này không cấp quyền, không bật, không kết nối và không cài đặt gì.</p>
+<p>Giới hạn: việc khớp dựa trên từ. Nó bỏ qua chữ hoa thường và dấu tiếng Việt, nhưng không dịch và không hiểu nghĩa. Thẻ hiện tối đa 40 mục và cho biết còn bao nhiêu mục nữa. Thẻ cũng báo khi một nguồn không trả lời kịp, nên danh sách có thể thiếu. Nếu không có bản cập nhật đó, Marketplace và các danh bạ khác không được tìm. Internet, các công cụ dòng lệnh khác, cũng như plugin hay skill bên trong một agent khác đều không được tìm.</p>
+<p id="directory-candidates">Với bản cập nhật đó, mục từ thư mục gói là lời của nhà phát hành, chưa được Clark xác minh. Khi tìm khả năng, Clark chỉ đọc bản đã lưu trên máy và không tải gì về, nên thư mục chưa từng được tải sẽ không hiện gì; hãy nhờ Clark tìm trong thư mục gói để làm mới. Mục không cài được ở đây sẽ ghi lý do. Không gì được cài cho tới khi bạn chọn <strong>Cài đặt</strong>.</p>
 
 <h3 id="usage">Mức dùng và giới hạn của nhà cung cấp</h3>
 <p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/issues/713" rel="noopener">lệnh xem mức dùng</a>, hãy gõ <code>/usage</code>. Clark trả lời bằng một thẻ mà không hỏi mô hình AI. Gõ lại để đọc số mới.</p>
@@ -380,7 +381,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li>Thư mục trên máy này được lưu bằng đường dẫn thật, đã lần theo liên kết tượng trưng (symbolic link) và junction, và tác vụ dùng đúng các đường dẫn đó. Liên kết không trỏ tới đâu, hoặc đường dẫn thật quá dài, bị từ chối ngay khi bạn thiết lập. Lượt chạy cũng bị từ chối nếu một thư mục đã kiểm tra sau đó bị thay bằng liên kết.</li>
   <li>Khi sửa, bạn có thể thu hẹp các giới hạn này nhưng không mở rộng được. Muốn cấp thêm, hãy xoá việc tự động rồi thiết lập cái mới.</li>
   <li>Việc tự động tạo trước bản cập nhật này không có giới hạn đã lưu và vẫn chạy như trước.</li>
-  <li><strong>Chưa được áp dụng:</strong> giới hạn về khả năng, kết nối, ngân sách và nơi nhận kết quả. Thư mục trên máy đã ghép cặp được so sánh đúng như đã ghi, không lần tới vị trí thật.</li>
+  <li><strong>Chưa được áp dụng:</strong> giới hạn về khả năng, kết nối và ngân sách. Nơi nhận kết quả chỉ được áp dụng cho <a href="#channel-outcomes">kênh nhắn tin</a>. Thư mục trên máy đã ghép cặp được so sánh đúng như đã ghi, không lần tới vị trí thật.</li>
 </ul>
 <p>Sau bản cập nhật này, bản cũ hơn không mở được dữ liệu của bạn nữa. Hãy xem <a href="backups.html">sao lưu và cập nhật</a> trước khi nâng cấp.</p>
 
@@ -543,6 +544,28 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p>Chính sách của trang và cửa sổ desktop cho phép <code>media-src 'self' blob:</code>, chỉ để video phát được từ object URL mà ứng dụng tạo ra từ dữ liệu đã tải bằng token của node. Không cho phép nguồn media từ xa và không cho phép media <code>data:</code>.</p>
 <p class="note"><strong>Giới hạn hiện tại.</strong> Từ ClarkCant 0.3.0-beta.16, bạn có thể đính kèm tệp mp4 hoặc webm tối đa 25 MiB rồi nhờ Clark hiển thị; tệp chỉ có âm thanh và tệp <code>.mov</code> bị từ chối. Clark chỉ nhận tên, loại và kích thước tệp: nó không xem hay nghe video. Node không chuyển đổi video, nên trình duyệt có thể không phát được, và trình phát sẽ nói rõ. Các bản cũ hơn chỉ phát video cục bộ từ tham chiếu mà node đã phục vụ sẵn. Thư viện ảnh hoặc trình chiếu trong giao diện đã tạo giữ các tham chiếu ảnh ban đầu. Ảnh nhập sau chỉ xuất hiện trong giao diện mới. Trong bản xem trước, khi bạn tải lại trang sau khi xoá ảnh đã nhập, ứng dụng kiểm tra lại với máy chủ và bỏ ảnh đã xoá. Trang đang mở vẫn có thể hiển thị bản cũ. Việc xoá không thu hồi các bản bạn đã lưu ở nơi khác. Xem <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/widget-development.vi.md#811-widget-media-và-trạng-thái-semantic" rel="noopener">tiêu chuẩn phát triển widget (§8.11)</a>.</p>
 
+<h3 id="channel-outcomes">Báo cho kênh nhắn tin biết một lượt chạy kết thúc ra sao</h3>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1279" rel="noopener">hỗ trợ kênh và nguồn tín hiệu</a>, việc tự động còn có thể gửi một dòng trạng thái ngắn tới kênh nhắn tin đã gắn. <strong>Chưa có nhà cung cấp nhắn tin nào đi kèm</strong>, nên bản cài thông thường chưa có đường để gửi; đây là phần nền cho các bộ nối nhà cung cấp sau này.</p>
+<ul>
+  <li>Bạn yêu cầu bằng tin nhắn của chính mình và nêu tên kênh: theo id, theo không gian của kênh, hoặc theo tên nhà cung cấp khi ở đó chỉ gắn một kênh. Clark không tự chọn thay bạn. Mỗi việc tự động nhận tối đa 8 kênh.</li>
+  <li>Với mỗi kênh, bạn chọn những gì được báo: thành công, thất bại (kể cả khi không rõ kết quả), đang chờ bạn, hoặc báo cáo (lời nhắc, hay một lượt theo lịch đã thành công).</li>
+  <li>Dòng gửi đi chỉ có tên việc tự động và trạng thái, không bao giờ có kết quả, mục tiêu hay nội dung công cụ đã đọc. Tên được cố định lúc bạn nêu kênh; đổi tên việc sau đó không làm thay đổi nội dung gửi.</li>
+  <li>Sửa việc tự động không thêm được kênh. Chỉ tin nhắn của chính bạn mới sửa hoặc chạy lại được một việc có gửi ra kênh. Tạm dừng hay xoá thì không cần tin nhắn như vậy.</li>
+  <li>Mỗi lần gửi được tính là một tác động <em>giao tiếp</em> (communication), nên cài đặt thực thi của bạn quyết định. Không gì được gửi khi dừng khẩn cấp còn hiệu lực hoặc việc đang tạm dừng.</li>
+  <li>Mỗi việc tự động tạo ra tối đa 10 tin trên kênh mỗi giờ, tính cả lần thử lại. Tin vượt mức bị bỏ. Lần gửi chắc chắn thất bại được thử tối đa 3 lần; lần gửi không có phản hồi thì không bao giờ gửi lại. Lượt đã kết thúc quá 24 giờ không được gửi.</li>
+  <li>Cuộc trò chuyện và hộp thư vẫn nhận mục như trước. Khi một tin bị giữ, bị từ chối, không gửi được hoặc không có xác nhận, hai nơi này sẽ cho biết.</li>
+  <li>Chưa chọn được cuộc trò chuyện, hộp thư, thông báo hệ thống hay web push làm nơi nhận.</li>
+</ul>
+
+<h3 id="package-signals">Sự kiện từ một gói đã cài</h3>
+<p>Cũng trong bản dựng này, một gói có thể khai báo <strong>nguồn tín hiệu</strong>: cách kiểm tra và đọc webhook của một dịch vụ bên ngoài. Khi đó bạn có thể đặt việc tự động đáp lại các sự kiện của nguồn. Không có mã nào của gói chạy để nhận chúng.</p>
+<ul>
+  <li>Cài gói không bật gì cả. Khi việc tự động của bạn dùng một nguồn, Clark hỏi bạn secret dùng chung của nguồn đó; hãy đưa cùng secret và địa chỉ nhận cho bên gửi. Máy của bạn phải truy cập được qua một địa chỉ công khai.</li>
+  <li>Gỡ gói thì nguồn ngừng nhận. Nguồn cũng chỉ hoạt động khi một thư mục gói đã cấu hình còn liệt kê phiên bản đã cài với đúng digest nội dung.</li>
+  <li>Hiện chỉ webhook có chữ ký (HMAC-SHA256) hoạt động. Chữ ký bao gồm dấu thời gian chưa được hỗ trợ, và thẻ cài đặt cùng phần Cài đặt chưa nêu các nguồn của gói.</li>
+</ul>
+<p>Tác giả gói: xem <a href="api.html#package-signal-sources">nguồn tín hiệu của gói</a>.</p>
+
 <h2 id="installed-widgets">Widget đã cài và marketplace (Beta)</h2>
 <p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1173" rel="noopener">các bản sửa cho widget và marketplace</a>:</p>
 <ul>
@@ -553,6 +576,8 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li>Khi widget muốn mở trang web, bạn thấy địa chỉ trước. Không có gì mở ra cho tới khi bạn bấm <strong>Mở trang</strong> (<a href="cli.html#widget-links">liên kết từ widget</a>).</li>
   <li>Tin nhắn dài hơn 20.000 ký tự không được gửi. Bản nháp vẫn còn trong ô soạn tin để bạn rút ngắn hoặc đính kèm thành tệp.</li>
 </ul>
+
+<p id="pinned-listings">Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1279" rel="noopener">hỗ trợ kênh và nguồn tín hiệu</a>, kết quả tìm trong thư mục gói chỉ mời <strong>Cài đặt</strong> khi mục nêu đúng một phiên bản npm hoặc commit git (tệp chỉ mục của riêng bạn còn được dùng tag phiên bản). Với thư mục trực tuyến, mục có kho mã ở địa chỉ mạng riêng cũng không được mời cài. Clark cho biết đã bỏ qua bao nhiêu gói.</p>
 
 <p>Từ ClarkCant 0.3.0-beta.14, khoá đã lưu, kết nối tài khoản, thư mục dữ liệu, widget và trạng thái widget của một gói đi theo nguồn mà gói được cài từ đó (<a href="api.html#package-identity">định danh gói</a>). Các skill, prompt và bước thiết lập của gói được cài nhưng chưa bản phát hành nào nạp chúng. Từ 0.3.0-beta.15, câu hỏi cài đặt nói rõ điều này.</p>
 

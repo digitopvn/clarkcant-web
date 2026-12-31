@@ -351,8 +351,9 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p>A command typed in the middle of a sentence is just text. Commands are not sent to the model. See <a href="api.html#provider-sign-in">provider sign-in routes</a>.</p>
 <p>In the same builds, a whole sentence such as “show my processes”, “show my automations” or “show my projects”, typed or spoken, asks for that list without asking an AI model. A longer sentence, or one with attachments, goes to Clark as usual. A card shows what was true when you asked; ask again for a fresh one.</p>
 <h3 id="capabilities">What could help</h3>
-<p>Type <code>/capabilities calendar</code>, or <code>/capabilities</code> to list what is known. In a terminal, use <a href="cli.html#commands"><code>clarkcant capabilities</code></a>. Clark can ask the same question itself. The answer covers registered capabilities, Clark’s own tools, installed packages and the services they run, installed skills and extensions, indexed projects in approved folders, coding agents installed on this computer, and what paired computers say they will run for yours. Each entry says whether it is ready. The list grants, enables, connects and installs nothing.</p>
-<p>Limits: matching is by words. It ignores case and Vietnamese accents, but it doesn’t translate or match meaning. The card shows at most 40 entries and says how many more there are. It also says when a source didn’t answer in time, so the list may be incomplete. The Marketplace, other directories, the Internet, other command-line tools, and plugins or skills inside another agent are not searched.</p>
+<p>Type <code>/capabilities calendar</code>, or <code>/capabilities</code> to list what is known. In a terminal, use <a href="cli.html#commands"><code>clarkcant capabilities</code></a>. Clark can ask the same question itself. The answer covers registered capabilities, Clark’s own tools, installed packages and the services they run, installed skills and extensions, indexed projects in approved folders, coding agents installed on this computer, and what paired computers say they will run for yours. In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1279" rel="noopener">channel and signal source support</a>, it also includes packages listed by your configured directories that you haven’t installed. Each entry says whether it is ready. The list grants, enables, connects and installs nothing.</p>
+<p>Limits: matching is by words. It ignores case and Vietnamese accents, but it doesn’t translate or match meaning. The card shows at most 40 entries and says how many more there are. It also says when a source didn’t answer in time, so the list may be incomplete. Without that update, the Marketplace and other directories are not searched. The Internet, other command-line tools, and plugins or skills inside another agent are not searched.</p>
+<p id="directory-candidates">With that update, directory entries are the publisher’s claim, not something Clark verified. A capability search reads only the copies already on your computer and downloads nothing, so a directory that was never fetched shows nothing; ask Clark to search the directory to refresh it. A listing that can’t be installed here says why. Nothing is installed until you choose <strong>Install</strong>.</p>
 
 <h3 id="usage">Usage and provider limits</h3>
 <p>In source builds with the <a href="https://github.com/digitopvn/clarkcant/issues/713" rel="noopener">usage command</a>, type <code>/usage</code>. Clark answers with a card without asking an AI model. Type it again for a fresh reading.</p>
@@ -379,7 +380,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li>Folders on this computer are saved as their real paths, with symbolic links and junctions followed, and the task uses those paths. A link that leads nowhere, or a real path that is too long, is refused when you set the automation up. A run is also refused if a checked folder has since been replaced by a link.</li>
   <li>An edit may narrow these limits, not widen them. To give an automation more, remove it and set up a new one.</li>
   <li>Automations made before this update have no saved limits and run as before.</li>
-  <li><strong>Not enforced yet:</strong> limits on capabilities, connections, budgets and delivery targets. Folders on a paired computer are compared as written, not followed to their real location.</li>
+  <li><strong>Not enforced yet:</strong> limits on capabilities, connections and budgets. Delivery targets are applied only to <a href="#channel-outcomes">channels</a>. Folders on a paired computer are compared as written, not followed to their real location.</li>
 </ul>
 <p>After this update, an older build can’t open your data. See <a href="backups.html">backups and updates</a> before you upgrade.</p>
 
@@ -542,6 +543,28 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p>The app's page and desktop window policy allow <code>media-src 'self' blob:</code>, only so a video can play from an object URL the app creates from bytes it fetched with your node's token. No remote media origin and no <code>data:</code> media are allowed.</p>
 <p class="note"><strong>Current limits.</strong> From ClarkCant 0.3.0-beta.16, you can attach an mp4 or webm file of up to 25 MiB and ask Clark to show it; sound alone and <code>.mov</code> are refused. Clark gets only the file’s name, type and size: it doesn’t see or hear the video. Your node doesn’t convert it, so your browser may not be able to play it, and the player says so. Earlier versions play a local video only from a reference your node already serves. A composed gallery or carousel keeps its original picture references. Later imports appear only in a new view. In the source preview, reloading after you delete an import checks with the node and omits the deleted picture. An open page may still display an earlier copy. Deletion cannot recall copies you saved elsewhere. See the <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/widget-development.md#811-media-widgets-and-semantic-state" rel="noopener">widget developer standard (§8.11)</a>.</p>
 
+<h3 id="channel-outcomes">Tell a messaging channel how a run ended</h3>
+<p>In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1279" rel="noopener">channel and signal source support</a>, an automation can also send a short status line to a bound messaging channel. <strong>No messaging provider ships yet</strong>, so a normal install has nothing to send through; this is the groundwork for provider adapters.</p>
+<ul>
+  <li>You ask in your own message and name the channel: by its id, its space, or its provider when only one channel is bound there. Clark doesn’t pick one for you. One automation takes up to 8 channels.</li>
+  <li>For each channel you choose what it hears: success, failure (including an unknown result), waiting for you, or a report (a reminder, or a scheduled run that succeeded).</li>
+  <li>The line holds the automation’s name and its status, never the result, the goal or anything a tool read. The name is fixed when you name the channel; renaming the automation later doesn’t change what is sent.</li>
+  <li>An edit can’t add a channel. Only your own message can edit or resume an automation that sends. Pausing or removing it needs no such message.</li>
+  <li>Each send counts as a <em>communication</em> effect, so your execution settings decide it. Nothing is sent while an emergency stop holds or the automation is paused.</li>
+  <li>One automation causes at most 10 channel messages an hour, retries included. Extra ones are dropped. A send that certainly failed is tried at most 3 times; one with no answer is never repeated. Runs that ended more than 24 hours ago are not sent.</li>
+  <li>The conversation and the inbox get their usual entries. When a message is held, refused, unsent or unconfirmed, they say so.</li>
+  <li>Sending to the conversation, inbox, system notifications or web push can’t be chosen as a target.</li>
+</ul>
+
+<h3 id="package-signals">Events from an installed package</h3>
+<p>In the same builds, a package can declare a <strong>signal source</strong>: how an outside service’s webhook is checked and read. You can then ask for an automation that answers its events. No package code runs to receive them.</p>
+<ul>
+  <li>Installing turns nothing on. When your automation uses a source, Clark asks you for its shared secret; give the sender the same secret and the delivery address. Your computer must be reachable at a public address.</li>
+  <li>Uninstalling stops the source. A source also works only while a configured package directory still lists the installed version with the same content digest.</li>
+  <li>Only signed webhooks (HMAC-SHA256) work today. Signatures that include a timestamp are not supported, and the install card and Settings don’t list a package’s sources yet.</li>
+</ul>
+<p>Package authors: see <a href="api.html#package-signal-sources">package signal sources</a>.</p>
+
 <h2 id="installed-widgets">Installed widgets and the marketplace (Beta)</h2>
 <p>In source builds that include <a href="https://github.com/digitopvn/clarkcant/pull/1173" rel="noopener">the widget and marketplace fixes</a>:</p>
 <ul>
@@ -552,6 +575,8 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li>When a widget asks to open a website, you see the address first. Nothing opens until you press <strong>Open page</strong> (<a href="cli.html#widget-links">widget links</a>).</li>
   <li>A message over 20,000 characters isn't sent. Your draft stays in the composer so you can shorten it or attach it as a file.</li>
 </ul>
+
+<p id="pinned-listings">In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1279" rel="noopener">channel and signal source support</a>, a directory search offers <strong>Install</strong> only when the listing names an exact npm version or git commit (your own directory index file may also use a version tag). From an online directory, a listing whose repository is on a private address isn’t offered either. Clark says how many packages it left out.</p>
 
 <p>In ClarkCant 0.3.0-beta.14 or later, a package’s stored keys, account connections, data folder, widgets and widget state follow the source it was installed from (<a href="api.html#package-identity">package identity</a>). A package’s skills, prompts and setup steps are installed but no release loads them yet. From 0.3.0-beta.15, the install question says so.</p>
 

@@ -96,6 +96,7 @@ export CLARKCANT_TOKEN="&lt;token&gt;"   # localToken from &lt;data-dir&gt;/iden
     <tr><td><code>GET /.well-known/clarkcant.json</code></td><td>Tài liệu khám phá, liệt kê mọi giao diện (api, mcp, websocket, cli) và endpoint của chúng.</td></tr>
     <tr><td><code>GET /openapi.json</code></td><td>Mô tả OpenAPI 3.1 của các route trên gateway (<a href="#openapi">chi tiết</a>).</td></tr>
     <tr><td><code>GET /connections/callback/{packageId}</code></td><td>Nơi provider đưa trình duyệt của bạn quay về sau khi bạn <a href="#package-connections">kết nối tài khoản của một gói</a>. <code>state</code> dùng một lần do node của bạn cấp xác thực route này. Trả về một trang ngắn không bao giờ lặp lại mã hay state.</td></tr>
+    <tr><td><code>POST /signals/package/{packageId}/{source}</code></td><td>Bản dựng từ mã nguồn: một lượt gửi có chữ ký tới <a href="#package-signal-sources">nguồn tín hiệu của gói</a>. Chữ ký thay cho token.</td></tr>
   </tbody>
 </table></div>
 
@@ -120,7 +121,7 @@ export CLARKCANT_TOKEN="&lt;token&gt;"   # localToken from &lt;data-dir&gt;/iden
     <tr><td>GET</td><td><code>/stop</code></td><td>–</td><td>Bản dựng từ mã nguồn: dừng khẩn cấp có còn đang giữ việc mới hay không.</td></tr>
     <tr><td>POST</td><td><code>/stop/resume</code></td><td>–</td><td>Bản dựng từ mã nguồn: cho việc mới chạy lại. Chỉ người dùng gọi được.</td></tr>
     <tr><td>GET</td><td><code>/capabilities/graph?need=&amp;limit=&amp;furthest=</code></td><td>–</td><td>Bản dựng từ mã nguồn: <a href="#capability-graph">thứ gì có thể giúp cho một nhu cầu</a>. Chỉ đọc.</td></tr>
-    <tr><td>GET</td><td><code>/automations</code></td><td>–</td><td>Các yêu cầu thường trực đã đặt trong trò chuyện, kèm các lần chạy gần đây. Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1278" rel="noopener">lịch theo ngày giờ</a>, một yêu cầu có thể mang <code>schedule.calendar</code> (<code>rrule</code>, <code>timezone</code>, <code>startAt?</code>, <code>endAt?</code>, <code>misfire</code>: <code>run-once</code> hoặc <code>skip</code>) và <code>envelope</code> (<code>resources</code>, <code>allowedEffects</code>, <code>executor.nodeIds</code>). Xem <a href="index.html#automations">lịch chạy và giới hạn</a>.</td></tr>
+    <tr><td>GET</td><td><code>/automations</code></td><td>–</td><td>Các yêu cầu thường trực đã đặt trong trò chuyện, kèm các lần chạy gần đây. Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1278" rel="noopener">lịch theo ngày giờ</a>, một yêu cầu có thể mang <code>schedule.calendar</code> (<code>rrule</code>, <code>timezone</code>, <code>startAt?</code>, <code>endAt?</code>, <code>misfire</code>: <code>run-once</code> hoặc <code>skip</code>) và <code>envelope</code> (<code>resources</code>, <code>allowedEffects</code>, <code>executor.nodeIds</code>). Với <a href="https://github.com/digitopvn/clarkcant/pull/1279" rel="noopener">hỗ trợ kênh và nguồn tín hiệu</a>, envelope còn có thể mang <code>connections</code> và <code>deliveryTargets</code> dạng kênh (<a href="index.html#channel-outcomes">tin nhắn tới kênh</a>). Xem <a href="index.html#automations">lịch chạy và giới hạn</a>.</td></tr>
     <tr><td>POST</td><td><code>/automations/{id}/state</code></td><td><code>{ state: "active" | "paused" | "removed" }</code></td><td>Bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1277" rel="noopener">các lệnh về khả năng</a>. Chỉ người dùng gọi được: MCP, WebSocket relay và <code>clarkcant api</code> nhận <code>403 PERSON_ONLY</code>. <code>404 AUTOMATION_NOT_FOUND</code>, <code>409 AUTOMATION_UNCHANGED</code>.</td></tr>
   </tbody>
 </table></div>
@@ -569,10 +570,11 @@ api.lifecycle.onDispose(unbind);</code></pre>
 <ul>
   <li><code>need</code> (tối đa 500 ký tự) được khớp theo từ, bỏ qua chữ hoa thường và dấu tiếng Việt. Đây không phải tìm kiếm theo ngữ nghĩa. Không có <code>need</code> thì liệt kê tất cả.</li>
   <li><code>limit</code> từ 1 đến 100, mặc định 40. <code>matched</code> đếm mọi mục khớp, kể cả các mục bị cắt bớt.</li>
-  <li><code>furthest</code> dừng ở <code>granted</code>, <code>local</code>, <code>runtime</code>, <code>peer</code> hoặc <code>package</code>. Mỗi lần tìm bị giới hạn trong 8 giây, và <code>providers</code> cho biết nguồn nào đã trả lời, lỗi, quá thời gian hoặc bị bỏ qua.</li>
+  <li><code>furthest</code> dừng ở <code>granted</code>, <code>local</code>, <code>runtime</code>, <code>peer</code> hoặc <code>package</code>, và với <a href="https://github.com/digitopvn/clarkcant/pull/1279" rel="noopener">hỗ trợ kênh và nguồn tín hiệu</a> có thêm <code>directory</code> (khi đó là mặc định: tìm tất cả). Mỗi lần tìm bị giới hạn trong 8 giây, và <code>providers</code> cho biết nguồn nào đã trả lời, lỗi, quá thời gian hoặc bị bỏ qua.</li>
   <li>Mỗi ứng viên mang theo tình trạng sẵn sàng và nguồn gốc (nơi đến và mức tin cậy: <code>verified</code>, <code>publisher-claimed</code> hoặc <code>unverified</code>). Nó không cấp quyền và không cài gì. Thông tin đăng nhập và giá trị cài đặt không được đọc vào, dự án chỉ hiện tên, còn đoạn văn bản giống bí mật và đường dẫn trên máy bị che đi.</li>
   <li>Đây là góc nhìn của chủ máy. Máy đã ghép cặp không đọc được; nó chỉ nhận những gì được cho phép.</li>
-  <li>Quan hệ giữa các mục không được trả về ngoài <code>provides</code> và <code>location</code>. Danh bạ, Marketplace, Internet, công cụ dòng lệnh trên máy và danh mục của các runtime agent khác đều không được tìm.</li>
+  <li>Quan hệ giữa các mục không được trả về ngoài <code>provides</code> và <code>location</code>. Nếu không có bản cập nhật dưới đây, danh bạ và Marketplace không được tìm. Internet, endpoint MCP/WebMCP đã biết, tài liệu OpenAPI, kho gói công cụ dòng lệnh, công cụ dòng lệnh trên máy và danh mục của các runtime agent khác đều không được tìm.</li>
+  <li>Với <a href="https://github.com/digitopvn/clarkcant/pull/1279" rel="noopener">hỗ trợ kênh và nguồn tín hiệu</a>, các mục từ thư mục gói đã cấu hình xuất hiện (Marketplace, các feed trong <code>CC_DIRECTORY_MARKETPLACES</code> và tệp <code>CC_DIRECTORY_INDEX</code>), mỗi gói chưa cài một mục, ở mức <code>publisher-claimed</code>. Truy vấn chỉ đọc bản đã lưu và không bao giờ tải về; báo cáo của nguồn đếm số thư mục không đọc được. <code>acquisition</code> chỉ có khi mục nêu đúng phiên bản npm hoặc commit git qua https. Branch, khoảng phiên bản hay host không tương thích là <code>unavailable</code> kèm lý do; với feed, git tag hoặc địa chỉ IP/localhost riêng cũng vậy; tên máy chủ không được phân giải. Mục trỏ tới thư mục và tag phiên bản trong tệp chỉ mục của bạn được để cho <code>search_directory</code>. Git tag và branch không được phân giải thành commit.</li>
 </ul>
 
 <h2 id="cancel-work">Hủy một công việc</h2>
@@ -902,6 +904,34 @@ const stop = api.jobs.subscribe(jobId, (job) =&gt; render(job));</code></pre>
 <p>Node đọc một mục trong thư mục gói có những trường nó không biết bằng cách bỏ qua các trường đó thay vì từ chối cả mục. Thẻ thư mục gói khi đó cho biết có bao nhiêu thông tin mà phiên bản Clark này không đọc được, và nêu tên những trường có tên là định danh thuần; một bản Clark mới hơn sẽ hiển thị chúng.</p>
 <p>Một artifact có manifest khai báo phạm vi khác với những gì trang gói đã hiện sẽ bị từ chối với <code>409 DECLARED_REACH_MISMATCH</code> trước khi có bất cứ điều gì được ghi lại, nên những gì bạn đồng ý đúng là những gì bạn nhận. Resource profile được hiện trong chi tiết gói sau khi gói đã cài.</p>
 <p><strong>Những gì một bản cập nhật cho thấy.</strong> Thông báo cập nhật gói, và câu hỏi cài đặt mà một bản cập nhật đưa ra khi chế độ thực thi hỏi trước, so sánh trang gói của phiên bản mới với manifest của phiên bản đang cài và mang <code>reachChange</code>: từng origin, khoá, scope token trình duyệt, scope tài khoản và endpoint tài khoản mà phiên bản mới thêm vào hay bỏ đi; từng origin mà một khoá giờ được gửi tới hoặc không còn được gửi tới; một yêu cầu GPU, thứ node này không bao giờ cấp; từng giới hạn tài nguyên bị thay đổi, kèm cả hai giá trị; và cách gói hoạt động khi khuất màn hình nếu cách đó thay đổi. Kết luận là <code>wider</code> khi có thứ được thêm vào, có giới hạn tăng lên hoặc cách hoạt động khi khuất màn hình chuyển từ <code>suspend</code> sang <code>authorized-playback</code>, <code>narrower</code> khi chỉ có thứ bị bỏ đi hoặc hạ xuống, và <code>unchanged</code> trong các trường hợp còn lại. Nó không có mặt khi gói chưa được cài, và là <code>{ verdict: "unknown" }</code>, hiện thành lời báo không so sánh được với bản đang cài, khi không đọc được manifest đang cài hoặc trang gói mới. Mỗi danh sách giữ tối đa 32 mục và đếm phần còn lại. Nó chỉ giúp bạn quyết định chứ không quyết định gì: một bản cập nhật vẫn do chính sách thực thi quyết định như mọi lần cài.</p>
+
+<h2 id="package-signal-sources">Nguồn tín hiệu của gói</h2>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1279" rel="noopener">hỗ trợ kênh và nguồn tín hiệu</a>, một gói đã cài có thể khai báo facet <code>signal-source</code>. Entry của nó là một tài liệu JSON cho biết node xác minh và đọc webhook của nhà cung cấp như thế nào. Không có mã nào của gói được chạy.</p>
+<pre><code>{ "kind": "signal-source", "id": "monitor", "entry": "signals/monitor.json",
+  "isolation": "declarative", "ingress": "webhook" }</code></pre>
+<pre><code>{
+  "schemaVersion": 1,
+  "verify": { "scheme": "hmac-sha256", "header": "X-Monitor-Signature", "prefix": "v1=" },
+  "event": {
+    "id": "alert.uid",
+    "name": "kind",
+    "events": ["alert_raised"],
+    "occurredAt": "alert.at",
+    "subject": { "type": "alert", "id": "alert.uid", "refs": { "service": "alert.service" } },
+    "payload": { "severity": "alert.severity" },
+    "selfGenerated": { "path": "actor", "equals": ["clark"] }
+  }
+}</code></pre>
+<p>Nhà cung cấp gửi JSON của chính họ tới <code>POST /signals/package/{packageId}/{source}</code>, ký HMAC-SHA256 trên đúng body, đặt trong header và tiền tố đã khai báo (mặc định <code>sha256=</code>). Secret là secret bạn đã lưu cho nguồn đó. Nó gắn với nơi gói được lấy về (với gói cục bộ là thư mục của gói), nên nguồn khác cùng id không thừa hưởng được.</p>
+<p>Node chỉ chép các trường đã khai báo và ghi <code>package.&lt;packageId&gt;.&lt;source&gt;.&lt;event&gt;</code>, mỗi id sự kiện trong body đã ký một lần.</p>
+<ul>
+  <li><code>202</code> đã ghi; <code>200</code> cho lần gửi lại hoặc sự kiện nguồn không phát ra.</li>
+  <li><code>400</code> body không khớp khai báo (kể cả id dạng số quá lớn để đọc chính xác: hãy gửi dạng chuỗi); <code>401</code> chữ ký sai; <code>404</code> không có nguồn nào như vậy được cài, hoặc chưa đặt secret; <code>413</code> quá 256&nbsp;KiB; <code>503</code> node không dùng được secret đã lưu.</li>
+  <li><code>429</code> sau 30 lần bị từ chối (<code>401</code> hoặc <code>404</code>) từ một địa chỉ trong một phút. Các bên gửi sau cùng một proxy hay tunnel dùng chung địa chỉ đó.</li>
+  <li>Giới hạn: tài liệu tối đa 16&nbsp;KiB, tối đa 32 sự kiện, 32 trường payload và 8 tham chiếu. Chuỗi dài bị cắt ở 4.000 ký tự, object và mảng không được chép, còn id hay tham chiếu của subject chỉ được giữ khi không có dấu cách hoặc xuống dòng.</li>
+  <li>Package id là tên reverse-DNS viết thường; id nguồn và mỗi event là một từ viết thường tối đa 32 ký tự.</li>
+  <li>Chỉ host <code>webhook</code> với HMAC-SHA256. Các chế độ <code>ingress</code> khác vẫn cài được nhưng không được host, và <code>clark widget test</code> báo lỗi. Chữ ký kèm dấu thời gian chưa được hỗ trợ.</li>
+</ul>
 
 <h2 id="paired-nodes">Các node đã ghép cặp</h2>
 <p>Hai node ClarkCant có thể được ghép cặp với nhau, ví dụ laptop của bạn và một máy chủ. Một node đã ghép cặp có thể báo cho node kia biết chuyện gì đã xảy ra, đặt một thông báo vào hộp thư của chủ node kia, và giao cho nó một việc, mỗi thứ chỉ trong phạm vi mà chủ của node nhận cho phép.</p>
