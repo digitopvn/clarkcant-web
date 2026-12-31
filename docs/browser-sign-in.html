@@ -91,6 +91,7 @@
 <p>The <a href="https://github.com/digitopvn/clarkcant/blob/dev/docs/installation.md#headless-server-and-a-browser" rel="noopener">installation guide</a> has the proxy settings, a Docker setup with a domain name, and ready Caddy, nginx and systemd examples without Docker.</p>
 
 <h2 id="sign-in">Sign in</h2>
+<p class="note" id="data-folder">In source builds with the data folder update, setup (<code>node tools/setup.mjs</code>) offers <code>~/.clarkcant</code>, the folder the node and the command line use by default. If your data is there, leave <code>--data-dir ./.data</code> out of the commands on this page. If your node already keeps its data in <code>./.data</code>, keep adding it. If you chose another folder, name that one.</p>
 <ol>
   <li>On the server, in the ClarkCant folder, ask for a code:
 <div class="code" data-code>
