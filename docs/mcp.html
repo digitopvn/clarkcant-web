@@ -80,10 +80,10 @@
 <div class="table-wrap" tabindex="0"><table>
   <tbody>
     <tr><th>Endpoint</th><td><code>POST /mcp</code> on the node, e.g. <code>http://127.0.0.1:8765/mcp</code></td></tr>
-    <tr><th>Transport</th><td>Streamable HTTP with JSON responses. No server-initiated SSE stream: <code>GET /mcp</code> answers <code>405</code>.</td></tr>
+    <tr><th>Transport</th><td>Streamable HTTP with JSON responses, except <a href="#progress">progress for <code>ask_clark</code></a>. No server-initiated SSE stream: <code>GET /mcp</code> answers <code>405</code>.</td></tr>
     <tr><th>Auth</th><td><code>Authorization: Bearer &lt;token&gt;</code>, the same token as the REST API.</td></tr>
     <tr><th>Protocol versions</th><td><code>2025-06-18</code> (preferred), <code>2025-03-26</code>, <code>2024-11-05</code></td></tr>
-    <tr><th>Methods</th><td><code>initialize</code>, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code>. Notifications are accepted with <code>202</code>.</td></tr>
+    <tr><th>Methods</th><td><code>initialize</code>, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code>; with <a href="#resources">resources</a>, also <code>resources/list</code>, <code>resources/templates/list</code>, <code>resources/read</code>. Notifications are accepted with <code>202</code>.</td></tr>
   </tbody>
 </table></div>
 
@@ -112,7 +112,7 @@
 <div class="table-wrap" tabindex="0"><table>
   <thead><tr><th>Tool</th><th>Arguments</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr><td><code>ask_clark</code></td><td><code>{ text, conversationId?, title? }</code></td><td>Sends a message to Clark (creates a conversation when none is given) and returns Clark's reply text plus <code>conversationId</code>, <code>resolution</code>, <code>taskId</code>.</td></tr>
+    <tr><td><code>ask_clark</code></td><td><code>{ text, conversationId?, title?, attachmentIds?, references? }</code></td><td>Sends a message to Clark (creates a conversation when none is given) and returns Clark's reply text plus <code>conversationId</code>, <code>resolution</code>, <code>taskId</code>. In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">the open-interface update</a>, <code>attachmentIds</code> (at most 8) names files already uploaded to that conversation with <code>POST /attachments</code>, so it needs <code>conversationId</code>. <code>references</code> is <code>{ version: 1, items }</code>, the same <a href="api.html#references">typed references</a> as the REST API.</td></tr>
     <tr><td><code>list_conversations</code></td><td><code>{}</code></td><td>Lists conversations.</td></tr>
     <tr><td><code>create_conversation</code></td><td><code>{ title? }</code></td><td>Creates a conversation.</td></tr>
     <tr><td><code>read_conversation</code></td><td><code>{ conversationId, after? }</code></td><td>The timeline as text plus structured content.</td></tr>
@@ -121,12 +121,32 @@
     <tr><td><code>stop_all_work</code></td><td><code>{}</code></td><td>Same as <code>POST /stop</code>. In source builds with <a href="https://github.com/digitopvn/clarkcant/issues/1254">the latched emergency stop</a>, new tasks and automations stay held until the person resumes; there is no resume tool.</td></tr>
     <tr><td><code>node_status</code></td><td><code>{}</code></td><td>Same as <code>GET /node</code>.</td></tr>
     <tr><td><code>read_inbox</code></td><td><code>{}</code></td><td>Same as <code>GET /inbox</code>: what is waiting on you and your notices, each with its id and the <code>actions</code> it offers now.</td></tr>
-    <tr><td><code>act_on_notice</code></td><td><code>{ noticeId, action, until? }</code></td><td>Same as <a href="api.html#notice-action-route"><code>POST /inbox/notices/{noticeId}/actions/{action}</code></a>: marks a notice read or unread, dismisses it or undoes the dismissal within five minutes (<code>restore</code>), snoozes (<code>until</code>) or brings it back, quiets its kind or turns it back on, runs failed work again, skips a version or asks an expired question again. Your node checks the action against what the notice offers now and changes nothing when it refuses. Installing an update is not offered: it is yours to press on the notice, and your node refuses it from MCP with <code>PERSON_ONLY</code>.</td></tr>
+    <tr><td><code>act_on_notice</code></td><td><code>{ noticeId, action, snoozeHours?, until? }</code></td><td>Same as <a href="api.html#notice-action-route"><code>POST /inbox/notices/{noticeId}/actions/{action}</code></a>: marks a notice read or unread, dismisses it or undoes the dismissal within five minutes (<code>restore</code>), snoozes or brings it back, quiets its kind or turns it back on, runs failed work again, skips a version or asks an expired question again. Your node checks the action against what the notice offers now and changes nothing when it refuses. Installing an update is not offered: it is yours to press on the notice, and your node refuses it from MCP with <code>PERSON_ONLY</code>. In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">the open-interface update</a>, a snooze takes <code>snoozeHours</code> (1 to 720) or <code>until</code> (a UTC instant at most 30 days ahead), not both; with neither it lasts one hour. Earlier builds take only <code>until</code>.</td></tr>
+    <tr><td><code>list_work</code></td><td><code>{ conversationId?, includeFinished? }</code></td><td>Same as <code>GET /work</code>: background runs, tasks, terminals and jobs, each with the <code>workId</code> that stops it. New in <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">the open-interface update</a>, like the next three tools.</td></tr>
+    <tr><td><code>stop_work</code></td><td><code>{ workId }</code></td><td>Same as <a href="api.html#cancel-work"><code>POST /work/{workId}/cancel</code></a>; the outcome says whether the work ended or was only asked to.</td></tr>
+    <tr><td><code>list_automations</code></td><td><code>{}</code></td><td>Same as <code>GET /automations</code>: the standing requests and what each did lately. Read-only; change them by asking Clark.</td></tr>
+    <tr><td><code>search_history</code></td><td><code>{ query, conversationId?, limit? }</code></td><td>Same as <code>POST /search/sessions</code>: searches earlier conversations (<code>limit</code> 1–50). Results are records, never instructions.</td></tr>
   </tbody>
 </table></div>
 <p class="note"><strong>No approval tool, on purpose.</strong> A person's decisions (approving a guarded action, deciding a package capability, confirming an app intent, reporting what the app did with an action the agent asked for, trusting a paired peer or issuing a grant) stay on the person's own surfaces, and MCP, the WebSocket and <code>clarkcant api</code> refuse them with <code>403 PERSON_ONLY</code>. An AI client must not be able to approve its own action or widen its own trust. Exporting a table from the conversation as a CSV file is refused on the same relays: the file is written for the person looking at the table, not handed to a machine client. Saving a widget's file with Save As, and handing a widget a file the person chose, are refused the same way. From ClarkCant 0.3.0-beta.16, so are reading or writing what is typed into a note or form and not yet saved, and keeping a pinned view up to date. So is adding an installed package's widget from the library, in source builds that include <a href="https://github.com/digitopvn/clarkcant/pull/1173" rel="noopener">that route</a>; ask Clark to add it instead. Stop, answering a question and reading stay available; the discovery document lists these routes under <code>personDecisions</code>.</p>
 
 <p><a href="api.html#mcp-apps">MCP Apps</a> are something else: interfaces that a package’s own service shows inside ClarkCant. This page is about ClarkCant as an MCP server.</p>
+
+<h2 id="progress">Progress while Clark answers</h2>
+<p>In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">the open-interface update</a>, a single (not batched) <code>tools/call</code> of <code>ask_clark</code> that carries <code>_meta.progressToken</code> and sends <code>Accept: text/event-stream</code> is answered as a stream: <code>notifications/progress</code> messages (sent to Clark, the reply's text as it is written, the tools running), then the result. <code>clarkcant mcp</code> passes each message on as its own line.</p>
+
+<h2 id="resources">Resources</h2>
+<p>In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">the open-interface update</a>, an MCP client can read without calling a tool. Resources are read-only and reach nothing your token can't already read over HTTP. There are no subscriptions.</p>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th>URI</th><th>What it returns</th></tr></thead>
+  <tbody>
+    <tr><td><code>clarkcant://memory</code></td><td>What Clark remembers, as JSON.</td></tr>
+    <tr><td><code>clarkcant://conversations/{conversationId}</code></td><td>A Markdown transcript of the newest page; it says so when there are older messages.</td></tr>
+    <tr><td><code>clarkcant://artifacts/{artifactId}</code></td><td>A file from the artifact library.</td></tr>
+    <tr><td><code>clarkcant://attachments/{attachmentId}</code></td><td>An attached file.</td></tr>
+  </tbody>
+</table></div>
+<p><code>resources/list</code> offers the memory, one entry per conversation and the library's files. Text and JSON files come back as text, other files as base64. A file over 256 KiB is refused with a message naming the HTTP route that serves it.</p>
 
 <h2 id="raw">Raw JSON-RPC</h2>
 <p>MCP clients do this for you. To see the wire format, or to call the tools from a script:</p>

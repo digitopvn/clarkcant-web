@@ -94,7 +94,7 @@ export CLARKCANT_TOKEN="&lt;token&gt;"   # localToken from &lt;data-dir&gt;/iden
   <tbody>
     <tr><td><code>GET /health</code></td><td>Liveness, runtime platform, negotiated protocol. No node identity.</td></tr>
     <tr><td><code>GET /.well-known/clarkcant.json</code></td><td>Discovery document listing every surface (api, mcp, websocket, cli) and their endpoints.</td></tr>
-    <tr><td><code>GET /openapi.json</code></td><td>OpenAPI 3.1 description of the stable REST surface.</td></tr>
+    <tr><td><code>GET /openapi.json</code></td><td>OpenAPI 3.1 description of the gateway’s routes (<a href="#openapi">details</a>).</td></tr>
     <tr><td><code>GET /connections/callback/{packageId}</code></td><td>Where a provider sends your browser back after you <a href="#package-connections">connect a package's account</a>. The single-use <code>state</code> your node issued authenticates it. Answers a short page that never repeats the code or the state.</td></tr>
   </tbody>
 </table></div>
@@ -147,7 +147,7 @@ export CLARKCANT_TOKEN="&lt;token&gt;"   # localToken from &lt;data-dir&gt;/iden
 <p>In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/813">attachment checks</a>, the node verifies the file size and SHA-256 hash on each read, including when it processes a queued message. If the stored file has changed or disappeared, the app route <code>GET /attachments/{id}/content</code> returns <code>410 BLOB_MISSING</code>. The metadata remains available at <code>GET /attachments/{id}</code>. Attach the file again to use it.</p>
 <p>The composer marks basic Markdown as you type: bold, italics, strikethrough, inline code, links, headings, quotes, lists and fenced code blocks. The field stays plain text, so typing, selecting, undo, spell-check and input methods work as before. The Markdown characters stay visible, and the message is sent exactly as you typed it.</p>
 <p>The line under the composer starts with the model the next message runs on and its thinking level (<code>thinking: default</code> when the node names none), then how full the context is, the cache hit rate, the writing speed and the cost of the last turn. It reads the model from <code>GET /node</code>, whose <code>model</code> names a model picked in Settings since the node started, and it updates as soon as you pick another one. A single turn stops after 5 minutes by default (<code>CC_MODEL_MAX_WALL_CLOCK_MS</code>); longer work belongs in background work.</p>
-<p class="note">Approvals are decided by a person on their own surfaces. That route is outside the stable description and is deliberately not exposed as an MCP tool.</p>
+<p class="note">Approvals are decided by a person on their own surfaces. That route is not part of the stable surface and is deliberately not exposed as an MCP tool.</p>
 
 <p id="files-only-message">In source builds with <a href="https://github.com/digitopvn/clarkcant/issues/1254">the files-only message update</a>, <code>text</code> may be empty when <code>attachmentIds</code> names at least one available file, on both message routes. <code>text</code> is still required, as a string. Empty text with no file is <code>400 INVALID_SCHEMA</code>. No command is read from such a message, and while a turn is answering it waits for a turn of its own. Closing the connection to <code>/messages/stream</code> doesn’t stop the turn; the answer is still written and stored.</p>
 
@@ -337,7 +337,7 @@ data: {"v":1,"type":"conversation.updated","conversationId":"conv_…"}</code></
   <li><code>409 UNDO_EXPIRED</code>: <code>restore</code> came more than five minutes after the dismissal.</li>
 </ul>
 <p>When it works, the answer is <code>{ "noticeId", "action", "outcome": "done" }</code>, plus whatever the action produced: <code>snoozedUntil</code>, the new <code>workId</code>, the <code>version</code> or the new <code>questionId</code>. An installed update also says how many of the permissions it asked for wait for your approval (<code>pendingCapabilities</code>) and how many your execution mode refused (<code>deniedCapabilities</code>). <code>update</code> passes on any refusal from the install unchanged. If your execution mode asks before installing, it answers <code>202</code> with <code>"outcome": "approval-required"</code> and installs nothing; asking again for the same version reuses the approval that is still waiting. Each call this route handles is recorded in your node's audit with the surface it came from. The routes in the table keep working as before.</p>
-<p class="note">The inbox routes take the same token but are not in <code>/openapi.json</code> yet and may change.</p>
+<p class="note">The inbox routes take the same token and may change. In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">the open-interface update</a>, <code>/openapi.json</code> lists them.</p>
 
 <h2 id="unknown-effects">Say whether an action took effect</h2>
 <p>When a command that reaches outside your machine, such as a push, runs out of time or is stopped before it reports, nobody knows whether it went through. The task waits as uncertain, does not try that action again on its own, and your inbox gets one notice about it with two buttons: “It took effect” and “It did not take effect”. The answer is recorded with who gave it and when, cannot be changed afterwards, and settles the task: it succeeded only when the action took effect and the run had checked its result.</p>
@@ -559,10 +559,10 @@ api.lifecycle.onDispose(unbind);</code></pre>
   <li><code>tells</code> is true on at most one screen: the one that shows a notice arriving now.</li>
   <li>Reports are kept in memory only. After 15 seconds without one, a screen no longer counts as the one the person is at. After 75 seconds it is forgotten.</li>
 </ul>
-<p>A report starts no work, approves nothing and doesn’t say where on the canvas someone is looking. These routes are outside the stable API described by <code>GET /openapi.json</code>, and MCP, the WebSocket relay and <code>clarkcant api</code> refuse them with <code>403 PERSON_ONLY</code>.</p>
+<p>A report starts no work, approves nothing and doesn’t say where on the canvas someone is looking. These routes are not part of the stable surface, and MCP, the WebSocket relay and <code>clarkcant api</code> refuse them with <code>403 PERSON_ONLY</code>.</p>
 
 <h2 id="cancel-work">Cancel one item of work</h2>
-<p>Call <code>GET /work</code> on the node running the work. Use the exact <code>workId</code> from the list as <code>{id}</code> in <code>POST /work/{id}/cancel</code> on that node. Both are internal application routes on the node, outside the stable API described by <code>GET /openapi.json</code>.</p>
+<p>Call <code>GET /work</code> on the node running the work. Use the exact <code>workId</code> from the list as <code>{id}</code> in <code>POST /work/{id}/cancel</code> on that node. Both are application routes that may change. In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">the open-interface update</a>, <code>/openapi.json</code> lists them, and <a href="cli.html#commands"><code>clarkcant work</code></a> and MCP’s <a href="mcp.html#tools"><code>list_work</code> and <code>stop_work</code></a> use them.</p>
 <p class="note">The outcomes below apply to source builds with the <a href="https://github.com/digitopvn/clarkcant/pull/809">cancellation update</a>. On older builds, check the task status before reporting that work stopped.</p>
 <p>On success, the node returns <code>200 { workId, outcome }</code>. Check <code>outcome</code> before telling the user what happened.</p>
 <ul>
@@ -891,7 +891,7 @@ const stop = api.jobs.subscribe(jobId, (job) =&gt; render(job));</code></pre>
 
 <h2 id="paired-nodes">Paired nodes</h2>
 <p>Two ClarkCant nodes can be paired, for example your laptop and a server. A paired node can tell the other what happened, put a notice in the other owner's inbox, and hand it a task, each only as far as the owner of the receiving node allowed.</p>
-<p class="note">These routes take the same token but are not in <code>/openapi.json</code> yet and may change. Confirming a peer and writing a grant are the owner's decisions: the WebSocket relay, MCP and <code>clarkcant api</code> refuse them with <code>403 PERSON_ONLY</code>. Today nodes talk plain HTTP to each other's gateway, so a node must be reachable over HTTP to pair, and a person checks the other node's key by comparing fingerprints.</p>
+<p class="note">These routes take the same token and may change; in source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">the open-interface update</a>, <code>/openapi.json</code> lists them. Confirming a peer and writing a grant are the owner's decisions: the WebSocket relay, MCP and <code>clarkcant api</code> refuse them with <code>403 PERSON_ONLY</code>. Today nodes talk plain HTTP to each other's gateway, so a node must be reachable over HTTP to pair, and a person checks the other node's key by comparing fingerprints.</p>
 
 <h3 id="pairing">Pair two nodes</h3>
 <p>One node invites, the other claims the invitation, and a person confirms on <strong>both</strong> nodes. Until both have confirmed, the peer is pending: nothing is sent to it and its messages are refused.</p>
@@ -977,7 +977,7 @@ curl -s -X POST "$CLARKCANT_URL/peers/&lt;nodeId&gt;/confirm" \
 </ul>
 
 <h2 id="openapi">Generate a client</h2>
-<p>The stable surface is described by OpenAPI 3.1, so any OpenAPI 3.1 tool can generate a typed client from it:</p>
+<p><code>/openapi.json</code> is an OpenAPI 3.1 document, so any OpenAPI 3.1 tool can generate a client from it. In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">the open-interface update</a>, it is generated from ClarkCant’s Zod contracts: it describes the gateway’s routes, with a schema for each JSON answer and for the request bodies the routes validate. Answer objects stay open to new fields. A route being listed does not make it stable: the <a href="#routes">stable surface</a> is the part to build on, and other routes may change.</p>
 <div class="code" data-code>
 <button class="code__copy" type="button" data-copy data-copied-label="Copied" data-failed-label="Select and copy">Copy</button>
 <pre><code>curl -s "$CLARKCANT_URL/openapi.json" -o clarkcant-openapi.json</code></pre>

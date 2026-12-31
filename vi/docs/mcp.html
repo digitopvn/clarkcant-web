@@ -80,10 +80,10 @@
 <div class="table-wrap" tabindex="0"><table>
   <tbody>
     <tr><th>Endpoint</th><td><code>POST /mcp</code> trên node, ví dụ <code>http://127.0.0.1:8765/mcp</code></td></tr>
-    <tr><th>Transport</th><td>Streamable HTTP, response dạng JSON. Không có luồng SSE do server khởi tạo: <code>GET /mcp</code> trả <code>405</code>.</td></tr>
+    <tr><th>Transport</th><td>Streamable HTTP, response dạng JSON, trừ <a href="#progress">tiến độ của <code>ask_clark</code></a>. Không có luồng SSE do server khởi tạo: <code>GET /mcp</code> trả <code>405</code>.</td></tr>
     <tr><th>Xác thực</th><td><code>Authorization: Bearer &lt;token&gt;</code>, cùng token với REST API.</td></tr>
     <tr><th>Phiên bản giao thức</th><td><code>2025-06-18</code> (ưu tiên), <code>2025-03-26</code>, <code>2024-11-05</code></td></tr>
-    <tr><th>Method</th><td><code>initialize</code>, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code>. Notification được nhận với <code>202</code>.</td></tr>
+    <tr><th>Method</th><td><code>initialize</code>, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code>; khi có <a href="#resources">resource</a> thì thêm <code>resources/list</code>, <code>resources/templates/list</code>, <code>resources/read</code>. Notification được nhận với <code>202</code>.</td></tr>
   </tbody>
 </table></div>
 
@@ -112,7 +112,7 @@
 <div class="table-wrap" tabindex="0"><table>
   <thead><tr><th>Tool</th><th>Tham số</th><th>Chức năng</th></tr></thead>
   <tbody>
-    <tr><td><code>ask_clark</code></td><td><code>{ text, conversationId?, title? }</code></td><td>Gửi tin nhắn cho Clark (tạo cuộc trò chuyện nếu chưa có) và trả về câu trả lời của Clark cùng <code>conversationId</code>, <code>resolution</code>, <code>taskId</code>.</td></tr>
+    <tr><td><code>ask_clark</code></td><td><code>{ text, conversationId?, title?, attachmentIds?, references? }</code></td><td>Gửi tin nhắn cho Clark (tạo cuộc trò chuyện nếu chưa có) và trả về câu trả lời của Clark cùng <code>conversationId</code>, <code>resolution</code>, <code>taskId</code>. Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">bản cập nhật giao diện mở</a>, <code>attachmentIds</code> (tối đa 8) nêu các tệp đã tải lên cuộc trò chuyện đó bằng <code>POST /attachments</code>, nên cần <code>conversationId</code>. <code>references</code> có dạng <code>{ version: 1, items }</code>, là cùng loại <a href="api.html#references">tham chiếu có kiểu</a> như REST API.</td></tr>
     <tr><td><code>list_conversations</code></td><td><code>{}</code></td><td>Liệt kê cuộc trò chuyện.</td></tr>
     <tr><td><code>create_conversation</code></td><td><code>{ title? }</code></td><td>Tạo cuộc trò chuyện.</td></tr>
     <tr><td><code>read_conversation</code></td><td><code>{ conversationId, after? }</code></td><td>Timeline dạng văn bản kèm nội dung có cấu trúc.</td></tr>
@@ -121,12 +121,32 @@
     <tr><td><code>stop_all_work</code></td><td><code>{}</code></td><td>Giống <code>POST /stop</code>. Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/issues/1254">dừng khẩn cấp được giữ</a>, tác vụ và việc tự động mới bị giữ cho đến khi người dùng cho chạy lại; không có tool nào để cho chạy lại.</td></tr>
     <tr><td><code>node_status</code></td><td><code>{}</code></td><td>Giống <code>GET /node</code>.</td></tr>
     <tr><td><code>read_inbox</code></td><td><code>{}</code></td><td>Giống <code>GET /inbox</code>: những gì đang chờ bạn và các thông báo của bạn, mỗi thông báo kèm id và các <code>actions</code> nó đưa ra lúc này.</td></tr>
-    <tr><td><code>act_on_notice</code></td><td><code>{ noticeId, action, until? }</code></td><td>Giống <a href="api.html#notice-action-route"><code>POST /inbox/notices/{noticeId}/actions/{action}</code></a>: đánh dấu thông báo đã đọc hoặc chưa đọc, bỏ nó hoặc hoàn tác việc bỏ trong năm phút (<code>restore</code>), hoãn (<code>until</code>) hoặc đưa nó trở lại, tắt báo loại của nó hoặc báo lại, chạy lại việc bị lỗi, bỏ qua một phiên bản hoặc hỏi lại câu hỏi đã hết hạn. Node đối chiếu thao tác với những gì thông báo đưa ra lúc này và không đổi gì khi từ chối. Cài bản cập nhật không có ở đây: đó là việc của bạn, bấm trên chính thông báo, và node từ chối nó từ MCP với <code>PERSON_ONLY</code>.</td></tr>
+    <tr><td><code>act_on_notice</code></td><td><code>{ noticeId, action, snoozeHours?, until? }</code></td><td>Giống <a href="api.html#notice-action-route"><code>POST /inbox/notices/{noticeId}/actions/{action}</code></a>: đánh dấu thông báo đã đọc hoặc chưa đọc, bỏ nó hoặc hoàn tác việc bỏ trong năm phút (<code>restore</code>), hoãn hoặc đưa nó trở lại, tắt báo loại của nó hoặc báo lại, chạy lại việc bị lỗi, bỏ qua một phiên bản hoặc hỏi lại câu hỏi đã hết hạn. Node đối chiếu thao tác với những gì thông báo đưa ra lúc này và không đổi gì khi từ chối. Cài bản cập nhật không có ở đây: đó là việc của bạn, bấm trên chính thông báo, và node từ chối nó từ MCP với <code>PERSON_ONLY</code>. Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">bản cập nhật giao diện mở</a>, việc hoãn nhận <code>snoozeHours</code> (từ 1 đến 720) hoặc <code>until</code> (một thời điểm UTC cách tối đa 30 ngày), không dùng cả hai; không có tham số nào thì hoãn một giờ. Bản dựng cũ hơn chỉ nhận <code>until</code>.</td></tr>
+    <tr><td><code>list_work</code></td><td><code>{ conversationId?, includeFinished? }</code></td><td>Giống <code>GET /work</code>: các lượt chạy nền, tác vụ, terminal và job, mỗi mục kèm <code>workId</code> dùng để dừng nó. Tool này và ba tool tiếp theo có từ <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">bản cập nhật giao diện mở</a>.</td></tr>
+    <tr><td><code>stop_work</code></td><td><code>{ workId }</code></td><td>Giống <a href="api.html#cancel-work"><code>POST /work/{workId}/cancel</code></a>; kết quả cho biết việc đã kết thúc hay mới chỉ được yêu cầu dừng.</td></tr>
+    <tr><td><code>list_automations</code></td><td><code>{}</code></td><td>Giống <code>GET /automations</code>: các yêu cầu thường trực và việc gần đây của từng cái. Chỉ đọc; muốn thay đổi thì nhờ Clark.</td></tr>
+    <tr><td><code>search_history</code></td><td><code>{ query, conversationId?, limit? }</code></td><td>Giống <code>POST /search/sessions</code>: tìm trong các cuộc trò chuyện trước (<code>limit</code> từ 1 đến 50). Kết quả là bản ghi, không bao giờ là chỉ dẫn.</td></tr>
   </tbody>
 </table></div>
 <p class="note"><strong>Cố ý không có tool phê duyệt.</strong> Các quyết định của con người (phê duyệt hành động cần kiểm soát, quyết định năng lực của package, xác nhận ý định với ứng dụng, báo cáo ứng dụng đã làm gì với một hành động agent yêu cầu, tin cậy một peer đã ghép cặp hoặc cấp quyền) nằm trên giao diện của chính người dùng; MCP, WebSocket và <code>clarkcant api</code> từ chối chúng với <code>403 PERSON_ONLY</code>. Một client AI không được tự phê duyệt hành động hay tự nới rộng quyền tin cậy của chính nó. Xuất một bảng trong cuộc trò chuyện ra file CSV cũng bị các relay đó từ chối: file được viết cho người đang xem bảng, không trao cho một client máy. Lưu tệp của một widget bằng Lưu thành, và trao cho widget một tệp người dùng đã chọn, cũng bị từ chối như vậy. Từ ClarkCant 0.3.0-beta.16, việc đọc hay ghi phần gõ vào ghi chú hoặc form mà chưa lưu, và việc giữ cho giao diện đã ghim được cập nhật, cũng vậy. Thêm widget của gói đã cài từ thư viện cũng vậy, trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1173" rel="noopener">route đó</a>; hãy nhờ Clark thêm. Dừng, trả lời câu hỏi và đọc vẫn dùng được; tài liệu discovery liệt kê các route này dưới <code>personDecisions</code>.</p>
 
 <p><a href="api.html#mcp-apps">MCP Apps</a> là chuyện khác: đó là giao diện do service của một gói hiện bên trong ClarkCant. Trang này nói về ClarkCant ở vai MCP server.</p>
+
+<h2 id="progress">Tiến độ trong lúc Clark trả lời</h2>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">bản cập nhật giao diện mở</a>, một lệnh <code>tools/call</code> đơn lẻ (không nằm trong batch) gọi <code>ask_clark</code>, mang <code>_meta.progressToken</code> và gửi <code>Accept: text/event-stream</code>, được trả lời dưới dạng luồng: các thông điệp <code>notifications/progress</code> (đã gửi cho Clark, phần chữ của câu trả lời khi đang viết, các tool đang chạy), sau đó là kết quả. <code>clarkcant mcp</code> chuyển tiếp từng thông điệp thành một dòng riêng.</p>
+
+<h2 id="resources">Resource</h2>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">bản cập nhật giao diện mở</a>, MCP client đọc được dữ liệu mà không cần gọi tool. Resource chỉ đọc và không với tới thứ gì mà token của bạn chưa đọc được qua HTTP. Không có subscription.</p>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th>URI</th><th>Trả về</th></tr></thead>
+  <tbody>
+    <tr><td><code>clarkcant://memory</code></td><td>Những điều Clark nhớ, dạng JSON.</td></tr>
+    <tr><td><code>clarkcant://conversations/{conversationId}</code></td><td>Bản chép Markdown của trang mới nhất; nó nói rõ khi còn tin nhắn cũ hơn.</td></tr>
+    <tr><td><code>clarkcant://artifacts/{artifactId}</code></td><td>Một tệp trong thư viện artifact.</td></tr>
+    <tr><td><code>clarkcant://attachments/{attachmentId}</code></td><td>Một tệp đính kèm.</td></tr>
+  </tbody>
+</table></div>
+<p><code>resources/list</code> đưa ra phần ghi nhớ, mỗi cuộc trò chuyện một mục và các tệp trong thư viện. Tệp văn bản và JSON trả về dạng chữ, tệp khác dạng base64. Tệp lớn hơn 256 KiB bị từ chối kèm thông báo nêu route HTTP phục vụ nó.</p>
 
 <h2 id="raw">JSON-RPC thô</h2>
 <p>MCP client làm việc này thay bạn. Để xem định dạng trên dây, hoặc gọi tool từ script:</p>

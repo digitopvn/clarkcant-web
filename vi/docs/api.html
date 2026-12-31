@@ -94,7 +94,7 @@ export CLARKCANT_TOKEN="&lt;token&gt;"   # localToken from &lt;data-dir&gt;/iden
   <tbody>
     <tr><td><code>GET /health</code></td><td>Tình trạng sống, nền tảng runtime, giao thức đã thương lượng. Không kèm danh tính node.</td></tr>
     <tr><td><code>GET /.well-known/clarkcant.json</code></td><td>Tài liệu khám phá, liệt kê mọi giao diện (api, mcp, websocket, cli) và endpoint của chúng.</td></tr>
-    <tr><td><code>GET /openapi.json</code></td><td>Mô tả OpenAPI 3.1 của phần REST ổn định.</td></tr>
+    <tr><td><code>GET /openapi.json</code></td><td>Mô tả OpenAPI 3.1 của các route trên gateway (<a href="#openapi">chi tiết</a>).</td></tr>
     <tr><td><code>GET /connections/callback/{packageId}</code></td><td>Nơi provider đưa trình duyệt của bạn quay về sau khi bạn <a href="#package-connections">kết nối tài khoản của một gói</a>. <code>state</code> dùng một lần do node của bạn cấp xác thực route này. Trả về một trang ngắn không bao giờ lặp lại mã hay state.</td></tr>
   </tbody>
 </table></div>
@@ -147,7 +147,7 @@ export CLARKCANT_TOKEN="&lt;token&gt;"   # localToken from &lt;data-dir&gt;/iden
 <p>Với bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/813">tính năng kiểm tra tệp đính kèm</a>, node kiểm tra kích thước và mã băm SHA-256 mỗi lần đọc tệp, kể cả khi xử lý tin nhắn trong hàng đợi. Nếu tệp đã lưu bị thay đổi hoặc bị mất, route của ứng dụng <code>GET /attachments/{id}/content</code> trả về <code>410 BLOB_MISSING</code>. Bạn vẫn có thể xem thông tin tệp qua <code>GET /attachments/{id}</code>. Hãy đính kèm lại tệp để sử dụng.</p>
 <p>Ô soạn tin đánh dấu Markdown cơ bản ngay khi bạn gõ: chữ đậm, chữ nghiêng, gạch ngang, code trong dòng, liên kết, tiêu đề, trích dẫn, danh sách và khối code có rào. Ô nhập vẫn là văn bản thuần, nên gõ, chọn, hoàn tác, kiểm tra chính tả và bộ gõ vẫn hoạt động như trước. Các ký tự Markdown vẫn hiện, và tin nhắn được gửi đúng như bạn đã gõ.</p>
 <p>Dòng dưới ô soạn tin bắt đầu bằng model mà tin nhắn tiếp theo sẽ chạy và mức thinking của nó (<code>thinking: mặc định</code> khi node không đặt mức nào), sau đó là độ đầy của ngữ cảnh, tỉ lệ cache, tốc độ viết và chi phí của lượt gần nhất. Model được đọc từ <code>GET /node</code>, nơi <code>model</code> phản ánh model đã chọn trong Cài đặt kể từ khi node khởi động, và dòng này cập nhật ngay khi bạn chọn model khác. Mỗi lượt trả lời dừng sau 5 phút theo mặc định (<code>CC_MODEL_MAX_WALL_CLOCK_MS</code>); việc dài hơn nên chạy nền.</p>
-<p class="note">Việc phê duyệt do con người quyết định trên giao diện của chính họ. Route đó nằm ngoài mô tả ổn định và cố ý không có tool MCP.</p>
+<p class="note">Việc phê duyệt do con người quyết định trên giao diện của chính họ. Route đó không thuộc bề mặt ổn định và cố ý không có tool MCP.</p>
 
 <p id="files-only-message">Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/issues/1254">bản cập nhật tin nhắn chỉ có tệp</a>, <code>text</code> được để trống trên cả hai route tin nhắn khi <code>attachmentIds</code> có ít nhất một tệp dùng được. <code>text</code> vẫn bắt buộc, kiểu chuỗi. Text trống mà không có tệp bị trả <code>400 INVALID_SCHEMA</code>. Tin như vậy không được đọc thành lệnh, và khi đang có lượt trả lời thì nó chờ một lượt riêng. Đóng kết nối tới <code>/messages/stream</code> không dừng lượt đó; câu trả lời vẫn được viết tiếp và lưu lại.</p>
 
@@ -337,7 +337,7 @@ data: {"v":1,"type":"conversation.updated","conversationId":"conv_…"}</code></
   <li><code>409 UNDO_EXPIRED</code>: <code>restore</code> đến sau khi đã bỏ quá năm phút.</li>
 </ul>
 <p>Khi làm được, câu trả lời là <code>{ "noticeId", "action", "outcome": "done" }</code>, cùng những gì thao tác tạo ra: <code>snoozedUntil</code>, <code>workId</code> mới, <code>version</code> hoặc <code>questionId</code> mới. Một bản cập nhật đã cài còn cho biết bao nhiêu quyền nó yêu cầu đang chờ bạn duyệt (<code>pendingCapabilities</code>) và bao nhiêu bị chế độ thực thi của bạn từ chối (<code>deniedCapabilities</code>). <code>update</code> trả nguyên mọi lời từ chối của bước cài đặt. Nếu chế độ thực thi của bạn yêu cầu hỏi trước khi cài, nó trả <code>202</code> với <code>"outcome": "approval-required"</code> và không cài gì; yêu cầu lại cùng phiên bản sẽ dùng lại yêu cầu duyệt vẫn đang chờ. Mỗi lần gọi mà route này xử lý được ghi vào nhật ký của node kèm bề mặt nó đến từ đó. Các route trong bảng vẫn dùng được như trước.</p>
-<p class="note">Các route hộp thư dùng cùng token nhưng chưa có trong <code>/openapi.json</code> và có thể thay đổi.</p>
+<p class="note">Các route hộp thư dùng cùng token và có thể thay đổi. Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">bản cập nhật giao diện mở</a>, <code>/openapi.json</code> liệt kê chúng.</p>
 
 <h2 id="unknown-effects">Cho biết một hành động đã có hiệu lực hay chưa</h2>
 <p>Khi một lệnh tác động ra ngoài máy của bạn, chẳng hạn một lần push, hết thời gian hoặc bị dừng trước khi báo kết quả, không ai biết nó đã được thực hiện hay chưa. Tác vụ chờ ở trạng thái chưa rõ, không tự làm lại hành động đó, và hộp thư của bạn nhận một thông báo về nó với hai nút: “Đã có hiệu lực” và “Chưa có hiệu lực”. Câu trả lời được ghi lại cùng người trả lời và thời điểm, không thể đổi về sau, và quyết định kết cục của tác vụ: tác vụ chỉ thành công khi hành động đã có hiệu lực và lần chạy đã kiểm tra kết quả của nó.</p>
@@ -559,10 +559,10 @@ api.lifecycle.onDispose(unbind);</code></pre>
   <li><code>tells</code> chỉ đúng trên nhiều nhất một màn hình: màn hình sẽ hiện thông báo vừa tới.</li>
   <li>Các lần báo chỉ được giữ trong bộ nhớ. Sau 15 giây không báo, màn hình không còn được coi là nơi người dùng đang ở. Sau 75 giây, nó bị quên.</li>
 </ul>
-<p>Một lần báo không bắt đầu việc nào, không duyệt gì và không cho biết người dùng đang xem chỗ nào trên canvas. Các route này nằm ngoài phạm vi API ổn định mà <code>GET /openapi.json</code> mô tả, và MCP, relay WebSocket cùng <code>clarkcant api</code> từ chối chúng với <code>403 PERSON_ONLY</code>.</p>
+<p>Một lần báo không bắt đầu việc nào, không duyệt gì và không cho biết người dùng đang xem chỗ nào trên canvas. Các route này không thuộc bề mặt ổn định, và MCP, relay WebSocket cùng <code>clarkcant api</code> từ chối chúng với <code>403 PERSON_ONLY</code>.</p>
 
 <h2 id="cancel-work">Hủy một công việc</h2>
-<p>Gọi <code>GET /work</code> trên node đang chạy công việc. Dùng chính xác <code>workId</code> trong danh sách để thay cho <code>{id}</code> khi gọi <code>POST /work/{id}/cancel</code> trên cùng node. Cả hai đều là route nội bộ của ứng dụng trên node, nằm ngoài phạm vi API ổn định mà <code>GET /openapi.json</code> mô tả.</p>
+<p>Gọi <code>GET /work</code> trên node đang chạy công việc. Dùng chính xác <code>workId</code> trong danh sách để thay cho <code>{id}</code> khi gọi <code>POST /work/{id}/cancel</code> trên cùng node. Cả hai là route của ứng dụng và có thể thay đổi. Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">bản cập nhật giao diện mở</a>, <code>/openapi.json</code> liệt kê chúng, còn <a href="cli.html#commands"><code>clarkcant work</code></a> cùng <a href="mcp.html#tools"><code>list_work</code> và <code>stop_work</code></a> của MCP dùng chính chúng.</p>
 <p class="note">Các kết quả dưới đây áp dụng cho bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/809">bản cập nhật về hủy công việc</a>. Với bản cũ hơn, hãy kiểm tra trạng thái tác vụ trước khi báo rằng công việc đã dừng.</p>
 <p>Khi yêu cầu thành công, node trả về <code>200 { workId, outcome }</code>. Hãy kiểm tra <code>outcome</code> trước khi thông báo kết quả cho người dùng.</p>
 <ul>
@@ -891,7 +891,7 @@ const stop = api.jobs.subscribe(jobId, (job) =&gt; render(job));</code></pre>
 
 <h2 id="paired-nodes">Các node đã ghép cặp</h2>
 <p>Hai node ClarkCant có thể được ghép cặp với nhau, ví dụ laptop của bạn và một máy chủ. Một node đã ghép cặp có thể báo cho node kia biết chuyện gì đã xảy ra, đặt một thông báo vào hộp thư của chủ node kia, và giao cho nó một việc, mỗi thứ chỉ trong phạm vi mà chủ của node nhận cho phép.</p>
-<p class="note">Các route này dùng cùng token nhưng chưa có trong <code>/openapi.json</code> và có thể thay đổi. Xác nhận một peer và viết một grant là quyết định của chủ node: relay WebSocket, MCP và <code>clarkcant api</code> từ chối chúng với <code>403 PERSON_ONLY</code>. Hiện nay các node nói chuyện với gateway của nhau bằng HTTP thuần, nên một node phải truy cập được qua HTTP mới ghép cặp được, và con người kiểm khoá của node kia bằng cách so fingerprint.</p>
+<p class="note">Các route này dùng cùng token và có thể thay đổi; trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">bản cập nhật giao diện mở</a>, <code>/openapi.json</code> liệt kê chúng. Xác nhận một peer và viết một grant là quyết định của chủ node: relay WebSocket, MCP và <code>clarkcant api</code> từ chối chúng với <code>403 PERSON_ONLY</code>. Hiện nay các node nói chuyện với gateway của nhau bằng HTTP thuần, nên một node phải truy cập được qua HTTP mới ghép cặp được, và con người kiểm khoá của node kia bằng cách so fingerprint.</p>
 
 <h3 id="pairing">Ghép cặp hai node</h3>
 <p>Một node mời, node kia nhận lời mời, rồi một người xác nhận trên <strong>cả hai</strong> node. Khi cả hai chưa cùng xác nhận, peer vẫn đang chờ: không có gì được gửi tới nó và tin nhắn của nó bị từ chối.</p>
@@ -977,7 +977,7 @@ curl -s -X POST "$CLARKCANT_URL/peers/&lt;nodeId&gt;/confirm" \
 </ul>
 
 <h2 id="openapi">Sinh client</h2>
-<p>Phần ổn định được mô tả bằng OpenAPI 3.1, nên công cụ OpenAPI 3.1 nào cũng sinh được client có kiểu từ đó:</p>
+<p><code>/openapi.json</code> là tài liệu OpenAPI 3.1, nên công cụ OpenAPI 3.1 nào cũng sinh được client từ đó. Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">bản cập nhật giao diện mở</a>, tài liệu này được sinh từ các hợp đồng Zod của ClarkCant: nó mô tả các route của gateway, với schema cho từng câu trả lời JSON và cho các body mà route kiểm tra. Object trả về vẫn để ngỏ cho trường mới. Route có trong danh sách không có nghĩa là ổn định: hãy xây dựa trên <a href="#routes">bề mặt ổn định</a>, còn các route khác có thể thay đổi.</p>
 <div class="code" data-code>
 <button class="code__copy" type="button" data-copy data-copied-label="Đã chép" data-failed-label="Hãy chọn và chép">Sao chép</button>
 <pre><code>curl -s "$CLARKCANT_URL/openapi.json" -o clarkcant-openapi.json</code></pre>

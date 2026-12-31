@@ -336,14 +336,18 @@ clarkcant status</code></pre>
     <tr><td><code>clarkcant status</code></td><td>Health and node.</td></tr>
     <tr><td><code>clarkcant conversations</code></td><td>Lists conversations.</td></tr>
     <tr><td><code>clarkcant new [title]</code></td><td>Creates a conversation.</td></tr>
-    <tr><td><code>clarkcant read &lt;conversationId&gt;</code></td><td>Prints the conversation.</td></tr>
+    <tr><td><code>clarkcant read &lt;conversationId&gt; [--window latest|oldest] [--after &lt;n&gt;] [--before &lt;n&gt;] [--limit &lt;n&gt;]</code></td><td>Prints the conversation. In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">the open-interface update</a>, it prints one page, the newest unless you ask for another with one of <code>--window</code>, <code>--after</code> or <code>--before</code>; hints for older and newer messages go to stderr.</td></tr>
+    <tr><td><code>clarkcant inbox</code></td><td>With <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">the same update</a>: what is waiting for you, then the notices. Approvals are decided in the app.</td></tr>
+    <tr><td><code>clarkcant work [--all] [-c &lt;conversationId&gt;]</code></td><td>With that update: lists background work; <code>--all</code> includes what finished.</td></tr>
+    <tr><td><code>clarkcant work stop &lt;workId&gt;</code></td><td>With that update: stops one piece of work and prints the <a href="api.html#cancel-work">outcome</a>.</td></tr>
+    <tr><td><code>clarkcant answer &lt;conversationId&gt; &lt;questionId&gt; [text] [--option &lt;id&gt;]... [--yes|--no]</code></td><td>With that update: answers a question Clark asked, recorded as given by a program. Run it yourself: in a shell Clark started it is refused and nothing is sent.</td></tr>
     <tr><td><code>clarkcant stop</code></td><td>Emergency stop.</td></tr>
     <tr><td><code>clarkcant resume</code></td><td>In source builds with <a href="https://github.com/digitopvn/clarkcant/issues/1254">the latched emergency stop</a>: does not resume from a terminal. A stop keeps holding new tasks and automations until you press Resume in the app; this command says so.</td></tr>
     <tr><td><code>clarkcant web code [--label &lt;name&gt;] [--origin &lt;url&gt;]</code></td><td>Beta. Prints a link and a code that <a href="browser-sign-in.html">sign one browser in</a>: once, within 10 minutes. Run it on the computer that runs Clark. In source builds, run it in a terminal of your own, outside ClarkCant: it is refused in ClarkCant’s terminals and for commands a turn runs (<a href="browser-sign-in.html#sign-in">details</a>).</td></tr>
     <tr><td><code>clarkcant web sessions</code></td><td>Beta. Lists the signed-in browsers and when each was last used.</td></tr>
     <tr><td><code>clarkcant web revoke &lt;id&gt;|--all</code></td><td>Beta. Signs one browser out, or all of them.</td></tr>
     <tr><td><code>clarkcant api &lt;METHOD&gt; &lt;path&gt; [jsonBody]</code></td><td>Raw call to any <a href="api.html#routes">REST route</a> except a person's decision (approving a guarded action, deciding a package capability, confirming an app intent, reporting what the app did with an action the agent asked for, trusting a paired peer or issuing a grant, installing the update a notice names, and, from ClarkCant 0.3.0-beta.16, reading or writing an unsaved note or form and keeping a pinned view up to date) or a table's CSV export, which answers <code>403 PERSON_ONLY</code>.</td></tr>
-    <tr><td><code>clarkcant mcp</code></td><td>stdio MCP server bridged to the node's <code>/mcp</code> (see <a href="mcp.html#connect">MCP</a>).</td></tr>
+    <tr><td><code>clarkcant mcp</code></td><td>stdio MCP server bridged to the node's <code>/mcp</code> (see <a href="mcp.html#connect">MCP</a>). It also passes on <a href="mcp.html#progress">progress messages</a> in builds that send them.</td></tr>
     <tr><td><code>clarkcant discover</code></td><td>Prints <code>/.well-known/clarkcant.json</code>.</td></tr>
     <tr><td><code>clarkcant instructions check [file|folder]</code></td><td>Checks a <a href="index.html#context-project-instructions">project instructions file</a> against the shared contract. It is the one command that runs offline, without a node.</td></tr>
   </tbody>
@@ -361,6 +365,9 @@ clarkcant ask "and Claude Desktop?" -c &lt;conversationId&gt;
 clarkcant conversations
 clarkcant new "Release notes"
 clarkcant read &lt;conversationId&gt;
+clarkcant inbox                                       # needs the open-interface update, like the two below
+clarkcant work --all
+clarkcant answer &lt;conversationId&gt; &lt;questionId&gt; --yes
 
 clarkcant api GET /node
 clarkcant api POST /conversations '{ "title": "From the CLI" }'
