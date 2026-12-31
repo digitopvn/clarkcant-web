@@ -341,6 +341,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li><code>/tray</code> (Beta) works on <a href="orb-tray.html#change">what goes with your next message</a>: <code>/tray attach</code>, <code>/tray remove 2</code>, <code>/tray pin 1</code> or <code>/tray clear</code>.</li>
   <li><code>/policy</code> (in source builds with <a href="https://github.com/digitopvn/clarkcant/issues/1254">remembered permissions</a>) lists your <a href="#saved-permissions">saved permissions</a>, each with <strong>Revoke</strong>.</li>
   <li><code>/usage</code> (in source builds with the <a href="https://github.com/digitopvn/clarkcant/issues/713" rel="noopener">usage command</a>) shows <a href="#usage">usage and provider limits</a>.</li>
+  <li><code>/improvements</code> (in source builds with the <a href="https://github.com/digitopvn/clarkcant/issues/527" rel="noopener">improvement suggestions</a>) lists <a href="#improvements">what keeps going wrong and what might help</a>.</li>
   <li><code>/capabilities &lt;words&gt;</code> (in source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1277" rel="noopener">the capability commands</a>) lists <a href="#capabilities">what is already here that could help</a>. The next five commands need the same builds.</li>
   <li><code>/processes</code> lists work that is running or waiting, with <strong>Stop</strong>. <code>/sessions</code> gets <strong>Stop</strong> too.</li>
   <li><code>/automations</code> lists what happens on its own and what each last did, with <strong>Pause</strong>, <strong>Resume</strong> and <strong>Remove</strong>. A scheduled project edit offers no <strong>Resume</strong> when the message that asked for it can no longer be read; ask Clark to set it up again.</li>
@@ -364,6 +365,25 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 </ul>
 <p>Limit readings are kept in memory only. After a restart, or signing in or out of a provider, they stay unknown until that provider answers again.</p>
 
+<h3 id="improvements">What could work better</h3>
+<p>In source builds with the <a href="https://github.com/digitopvn/clarkcant/issues/527" rel="noopener">improvement suggestions</a>, type <code>/improvements</code>, type or say “show me the improvement suggestions”, or run <a href="cli.html#commands"><code>clarkcant improvements</code></a>. Clark looks at its own records from the last 30 days and lists what keeps going wrong, how often, and what might help. No AI model is asked.</p>
+<p>It can report five things:</p>
+<ul>
+  <li>a coding agent’s runs often ended in failure;</li>
+  <li>a coding agent’s runs often needed something added while they worked;</li>
+  <li>a tool’s jobs often failed;</li>
+  <li>it was often unclear whether a tool’s outside change happened;</li>
+  <li>you keep approving the same tool although the card offered to <a href="#saved-permissions">remember it</a>.</li>
+</ul>
+<p>Limits:</p>
+<ul>
+  <li>One bad run is never reported. The first four need at least 3 such cases out of at least 5, and at least 30% of them. The approval one needs at least 5 approvals, and at least 80% of the times you were asked. A question you let expire, or one withdrawn with its task, counts as asked.</li>
+  <li>Runs you stopped, and runs with an unknown result, are not counted. Commands are left out of the approval suggestion, and so is a tool that already has a saved permission.</li>
+  <li>At most 10 suggestions. A tool is named by its identifier.</li>
+  <li>These are suggestions only. Nothing is changed, installed or permitted, the card has no buttons, and you can’t dismiss a suggestion.</li>
+  <li>The conversation keeps none of the list. The card reads it again each time it is shown, so unlike other command cards it shows what Clark’s records say now.</li>
+  <li>Not looked at yet: missing capabilities, switches to another model or tool, missing context, cost, speed and routing, and context shared between coding agents.</li>
+</ul>
 <h2 id="automations">Schedules and what an automation may touch</h2>
 <p id="calendar-schedules">In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1278" rel="noopener">calendar schedules</a>, you can ask for times of day as well as a delay, a single time or an interval. Try “Every weekday at 8, remind me to check the build.” Clark saves the rule with your time zone, and asks for the zone if it doesn’t know it.</p>
 <ul>
