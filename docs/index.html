@@ -354,7 +354,18 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <h3 id="capabilities">What could help</h3>
 <p>Type <code>/capabilities calendar</code>, or <code>/capabilities</code> to list what is known. In a terminal, use <a href="cli.html#commands"><code>clarkcant capabilities</code></a>. Clark can ask the same question itself. The answer covers registered capabilities, Clark’s own tools, installed packages and the services they run, installed skills and extensions, indexed projects in approved folders, coding agents installed on this computer, and what paired computers say they will run for yours. In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1279" rel="noopener">channel and signal source support</a>, it also includes packages listed by your configured directories that you haven’t installed. Each entry says whether it is ready. The list grants, enables, connects and installs nothing.</p>
 <p>Limits: matching is by words. It ignores case and Vietnamese accents, but it doesn’t translate or match meaning. The card shows at most 40 entries and says how many more there are. It also says when a source didn’t answer in time, so the list may be incomplete. Without that update, the Marketplace and other directories are not searched. The Internet, other command-line tools, and plugins or skills inside another agent are not searched.</p>
-<p id="directory-candidates">With that update, directory entries are the publisher’s claim, not something Clark verified. A capability search reads only the copies already on your computer and downloads nothing, so a directory that was never fetched shows nothing; ask Clark to search the directory to refresh it. A listing that can’t be installed here says why. Nothing is installed until you choose <strong>Install</strong>.</p>
+<p id="directory-candidates">With that update, directory entries are the publisher’s claim, not something Clark verified. A capability search reads only the copies already on your computer and downloads nothing, so a directory that was never fetched shows nothing; ask Clark to search the directory to refresh it. A listing that can’t be installed here says why. Nothing is installed until you choose <strong>Install</strong>, or approve a <a href="#capability-request">question Clark asks</a>.</p>
+<h3 id="capability-request">When Clark is missing something (preview)</h3>
+<p>In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1280" rel="noopener">capability requests</a>, when a task needs something Clark doesn’t have, it first looks for something ready to use and asks nothing if it finds it. Otherwise it picks one package from your configured directories: the one that reaches least (no new credential, then the lower-risk way of running, then fewer network origins, then the better match). It asks you once, in the <a href="#inbox">inbox</a>, in every execution mode unless your policy refuses installs.</p>
+<p>The question shows what the listing says the package reaches, and quotes Clark’s own description of the goal, which is not verified. Only you can answer it; Clark, widgets and other programs can’t.</p>
+<ul>
+  <li><strong>Approve</strong> installs that one package. Clark checks that it is active and usable, then carries on with your request without you repeating it. If the install fails or the package isn’t ready, the conversation says so.</li>
+  <li><strong>Deny</strong>, and Clark carries on without it and doesn’t ask about that package again in this conversation. You can still install it yourself.</li>
+  <li><strong>No answer.</strong> The question expires after 10 minutes and Clark carries on without it. It won’t ask about that package again until you have sent a new message.</li>
+  <li><strong>The listing changed.</strong> If what it reaches is no longer what you were shown, nothing is installed and Clark can ask again.</li>
+  <li><strong>Emergency stop.</strong> You can’t approve while it is on. A refusal or an expiry is written into the conversation, but no work starts.</li>
+</ul>
+<p>Limits: matching is by words, and only the newest version of each listing that can be installed on this computer counts. A conversation waits on one such question at a time, and a sender on a messaging channel can’t raise one. The card offers no alternative packages and no “for this task” or “always” consent. Clark doesn’t connect accounts or turn on an installed package this way, and permissions your policy asks about after the install are still separate questions. You can’t answer by voice.</p>
 
 <h3 id="usage">Usage and provider limits</h3>
 <p>In source builds with the <a href="https://github.com/digitopvn/clarkcant/issues/713" rel="noopener">usage command</a>, type <code>/usage</code>. Clark answers with a card without asking an AI model. Type it again for a fresh reading.</p>
@@ -612,6 +623,12 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 </ul>
 <h2 id="ask-clark">Ask Clark about notes and package jobs</h2>
 <p>In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1274" rel="noopener">the tool update</a>, Clark can look up <a href="memory.html">remembered notes</a> that weren’t already in front of it. It can also check a package job started in this conversation: ask how it is going, what failed or what it produced.</p>
+<p id="agent-tool-updates">In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1280" rel="noopener">capability requests</a>, Clark’s tools also change in three ways:</p>
+<ul>
+  <li><strong>Search one folder.</strong> Ask Clark to look for a file in a particular folder. It must be inside your approved folders or known projects. A path outside them, also through a link, or inside a folder that search skips, such as <code>.git</code> or <code>node_modules</code>, is refused. It can’t be combined with a whole-computer search, which still asks you first.</li>
+  <li><strong>See what it just placed.</strong> Clark can read any widget the conversation shows or pins, including one it has just added and you haven’t touched.</li>
+  <li><strong>Refusals show as failures.</strong> When one of these tools refuses or can’t finish, Clark usually gets a marked failure with a reason and a next step, so the activity trail doesn’t count it as done. A few answers that did nothing are still plain sentences.</li>
+</ul>
 <h2 id="widget-work">Work with a widget or view (Beta)</h2>
 <p>In ClarkCant 0.3.0-beta.15 or later, run from source:</p>
 <ul>
