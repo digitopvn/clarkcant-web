@@ -342,6 +342,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li><code>/tray</code> (Beta) dùng cho <a href="orb-tray.html#change">những gì đi cùng tin nhắn tiếp theo</a>: <code>/tray attach</code>, <code>/tray remove 2</code>, <code>/tray pin 1</code> hoặc <code>/tray clear</code>.</li>
   <li><code>/policy</code> (trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/issues/1254">tính năng nhớ quyền</a>) liệt kê các <a href="#saved-permissions">quyền đã nhớ</a>, mỗi quyền có nút <strong>Thu hồi</strong>.</li>
   <li><code>/usage</code> (trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/issues/713" rel="noopener">lệnh xem mức dùng</a>) hiện <a href="#usage">mức dùng và giới hạn của nhà cung cấp</a>.</li>
+  <li><code>/improvements</code> (trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/issues/527" rel="noopener">đề xuất cải thiện</a>) liệt kê <a href="#improvements">việc gì hay trục trặc và nên đổi gì</a>.</li>
   <li><code>/capabilities &lt;từ khoá&gt;</code> (trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/pull/1277" rel="noopener">các lệnh về khả năng</a>) liệt kê <a href="#capabilities">những thứ đang có có thể giúp</a>. Năm lệnh tiếp theo cũng cần bản dựng này.</li>
   <li><code>/processes</code> liệt kê việc đang chạy hoặc đang chờ, kèm nút <strong>Dừng</strong>. <code>/sessions</code> cũng có thêm nút <strong>Dừng</strong>.</li>
   <li><code>/automations</code> liệt kê những việc tự diễn ra và lần chạy gần nhất của từng việc, kèm nút <strong>Tạm dừng</strong>, <strong>Chạy lại</strong> và <strong>Xoá</strong>. Việc sửa dự án theo lịch sẽ không có nút <strong>Chạy lại</strong> khi không còn đọc được tin nhắn đã yêu cầu việc đó; hãy nhờ Clark đặt lại.</li>
@@ -376,6 +377,25 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 </ul>
 <p>Số giới hạn chỉ được giữ trong bộ nhớ. Sau khi khởi động lại, hoặc sau khi đăng nhập hay đăng xuất một nhà cung cấp, chúng ở trạng thái chưa rõ cho tới khi nhà cung cấp đó trả lời lại.</p>
 
+<h3 id="improvements">Việc gì có thể làm tốt hơn</h3>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/issues/527" rel="noopener">đề xuất cải thiện</a>, hãy gõ <code>/improvements</code>, gõ hoặc nói “xem đề xuất cải thiện”, hoặc chạy <a href="cli.html#commands"><code>clarkcant improvements</code></a>. Clark xem bản ghi của chính nó trong 30 ngày gần nhất và liệt kê việc gì hay trục trặc, bao lâu một lần, và nên đổi gì. Không hỏi model AI nào.</p>
+<p>Có năm điều có thể được nêu:</p>
+<ul>
+  <li>các lần chạy của một trợ lý lập trình thường kết thúc thất bại;</li>
+  <li>các lần chạy của một trợ lý lập trình thường cần bạn dặn thêm trong lúc đang làm;</li>
+  <li>job của một công cụ thường bị lỗi;</li>
+  <li>thường không rõ thay đổi bên ngoài của một công cụ đã xảy ra hay chưa;</li>
+  <li>bạn cứ đồng ý cho cùng một công cụ dù thẻ đã cho chọn <a href="#saved-permissions">ghi nhớ</a>.</li>
+</ul>
+<p>Giới hạn:</p>
+<ul>
+  <li>Một lần hỏng đơn lẻ không bao giờ được nêu. Bốn điều đầu cần ít nhất 3 trường hợp như vậy trong tối thiểu 5 lần, và chiếm từ 30%. Đề xuất về phê duyệt cần ít nhất 5 lần đồng ý, chiếm từ 80% số lần được hỏi. Câu hỏi bạn để hết hạn, hoặc bị rút cùng tác vụ của nó, vẫn tính là đã hỏi.</li>
+  <li>Lần chạy bạn đã dừng, và lần chạy không rõ kết quả, không được tính. Đề xuất về phê duyệt không xét lệnh, cũng không xét công cụ đã có quyền được nhớ.</li>
+  <li>Tối đa 10 đề xuất. Công cụ được gọi theo định danh của nó.</li>
+  <li>Đây chỉ là đề xuất. Không có gì bị đổi, được cài hay được cấp quyền, thẻ không có nút nào, và bạn chưa bỏ qua được một đề xuất.</li>
+  <li>Cuộc trò chuyện không lưu danh sách. Thẻ đọc lại mỗi lần được hiển thị, nên khác với các thẻ lệnh khác, nó cho thấy bản ghi hiện tại của Clark.</li>
+  <li>Chưa xét: khả năng còn thiếu, việc chuyển sang model hay công cụ khác, ngữ cảnh bị thiếu, chi phí, tốc độ và định tuyến, cũng như ngữ cảnh dùng chung giữa các trợ lý lập trình.</li>
+</ul>
 <h2 id="automations">Lịch chạy và phạm vi của việc tự động</h2>
 <p id="calendar-schedules">Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1278" rel="noopener">lịch theo ngày giờ</a>, ngoài hẹn sau vài phút, hẹn một lần hoặc lặp theo khoảng thời gian, bạn còn có thể hẹn theo giờ trong ngày. Hãy thử “8 giờ sáng các ngày trong tuần, nhắc mình kiểm tra bản build.” Clark lưu quy tắc kèm múi giờ của bạn và hỏi lại nếu chưa biết múi giờ.</p>
 <ul>
