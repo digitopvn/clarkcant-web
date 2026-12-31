@@ -363,6 +363,26 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 </ul>
 <p>Limit readings are kept in memory only. After a restart, or signing in or out of a provider, they stay unknown until that provider answers again.</p>
 
+<h2 id="automations">Schedules and what an automation may touch</h2>
+<p id="calendar-schedules">In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1278" rel="noopener">calendar schedules</a>, you can ask for times of day as well as a delay, a single time or an interval. Try “Every weekday at 8, remind me to check the build.” Clark saves the rule with your time zone, and asks for the zone if it doesn’t know it.</p>
+<ul>
+  <li><strong>Repeats:</strong> daily, weekly on chosen weekdays, or monthly on chosen days of the month (−1 is the last day), at set hours and minutes, and every second, third (up to 99th) day, week or month. A month without the chosen day is passed over. There is no “stop after N times”; give an end date.</li>
+  <li><strong>Start and end:</strong> optional. A date or time without an offset is read in the schedule’s zone. An end date alone includes that whole day.</li>
+  <li><strong>Time zones:</strong> use a named zone such as <code>Europe/Berlin</code> or <code>Asia/Ho_Chi_Minh</code>. An offset such as <code>+07:00</code> is refused because it says nothing about daylight saving.</li>
+  <li><strong>Daylight saving:</strong> a time the clocks skip fires later by the size of the jump (02:30 becomes 03:30 for a one-hour jump). A time that happens twice fires only the first time.</li>
+  <li><strong>Missed times:</strong> if Clark was not running, it runs once for what it missed and then waits for the next time. If you ask it to skip missed times, a time more than 5 minutes late is dropped. It never runs every missed time.</li>
+</ul>
+<p>A calendar schedule can’t be used for a <a href="#schedule-local-edit">scheduled local file edit</a>; those take a delay, a single time or an interval.</p>
+<h3 id="automation-limits">What a run may touch</h3>
+<p>In the same builds, a new automation records its folders and repositories, the kinds of effect it was given and the computer that runs it. Each run is checked against that before it starts. One that would reach further is not started: the conversation and the inbox say why.</p>
+<ul>
+  <li>Folders on this computer are saved as their real paths, with symbolic links and junctions followed, and the task uses those paths. A link that leads nowhere, or a real path that is too long, is refused when you set the automation up. A run is also refused if a checked folder has since been replaced by a link.</li>
+  <li>An edit may narrow these limits, not widen them. To give an automation more, remove it and set up a new one.</li>
+  <li>Automations made before this update have no saved limits and run as before.</li>
+  <li><strong>Not enforced yet:</strong> limits on capabilities, connections, budgets and delivery targets. Folders on a paired computer are compared as written, not followed to their real location.</li>
+</ul>
+<p>After this update, an older build can’t open your data. See <a href="backups.html">backups and updates</a> before you upgrade.</p>
+
 <h2 id="inbox">Inbox and notifications</h2>
 <p id="background-provider-error">In source builds with the <a href="https://github.com/digitopvn/clarkcant/pull/933">background error update</a>, if the model provider reports an error during a <code>/background</code> request, Clark marks the job as failed. The conversation and inbox show an error without the provider’s raw message or the unfinished reply. Retry the request or choose another model with <code>/model</code>.</p>
 <p>When the start screen offers <strong>Reopen the last session</strong>, choose it to return to that conversation. This works without a model and sends no new message. Finish your draft or voice session first. If the suggestion has changed, Clark stays on the start screen. Open the inbox to choose a conversation from its notices.</p>

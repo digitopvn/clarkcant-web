@@ -364,6 +364,26 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 </ul>
 <p>Số giới hạn chỉ được giữ trong bộ nhớ. Sau khi khởi động lại, hoặc sau khi đăng nhập hay đăng xuất một nhà cung cấp, chúng ở trạng thái chưa rõ cho tới khi nhà cung cấp đó trả lời lại.</p>
 
+<h2 id="automations">Lịch chạy và phạm vi của việc tự động</h2>
+<p id="calendar-schedules">Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1278" rel="noopener">lịch theo ngày giờ</a>, ngoài hẹn sau vài phút, hẹn một lần hoặc lặp theo khoảng thời gian, bạn còn có thể hẹn theo giờ trong ngày. Hãy thử “8 giờ sáng các ngày trong tuần, nhắc mình kiểm tra bản build.” Clark lưu quy tắc kèm múi giờ của bạn và hỏi lại nếu chưa biết múi giờ.</p>
+<ul>
+  <li><strong>Lặp lại:</strong> hằng ngày, hằng tuần vào các thứ đã chọn, hoặc hằng tháng vào các ngày đã chọn (−1 là ngày cuối tháng), đúng giờ và phút đã định; cũng có thể cách 2, 3 (tối đa 99) ngày, tuần hoặc tháng. Tháng không có ngày đã chọn thì được bỏ qua. Chưa có kiểu “dừng sau N lần”; hãy đặt ngày kết thúc.</li>
+  <li><strong>Bắt đầu và kết thúc:</strong> không bắt buộc. Ngày giờ không ghi độ lệch được hiểu theo múi giờ của lịch. Ngày kết thúc chỉ ghi ngày thì tính trọn ngày đó.</li>
+  <li><strong>Múi giờ:</strong> dùng tên múi giờ như <code>Asia/Ho_Chi_Minh</code> hoặc <code>Europe/Berlin</code>. Độ lệch như <code>+07:00</code> bị từ chối vì không cho biết quy tắc giờ mùa hè.</li>
+  <li><strong>Giờ mùa hè:</strong> giờ bị đồng hồ nhảy qua sẽ chạy muộn đúng bằng khoảng nhảy (02:30 thành 03:30 nếu nhảy một giờ). Giờ lặp lại hai lần chỉ chạy ở lần đầu.</li>
+  <li><strong>Giờ bị lỡ:</strong> nếu lúc đó Clark không chạy, nó chạy bù một lần rồi chờ lần kế tiếp. Nếu bạn yêu cầu bỏ qua giờ bị lỡ, giờ nào trễ quá 5 phút sẽ bị bỏ. Clark không bao giờ chạy bù tất cả các lần đã lỡ.</li>
+</ul>
+<p>Không dùng được lịch kiểu này cho <a href="#schedule-local-edit">hẹn giờ sửa tệp cục bộ</a>; loại đó chỉ nhận hẹn sau vài phút, hẹn một lần hoặc lặp theo khoảng thời gian.</p>
+<h3 id="automation-limits">Một lượt chạy được đụng tới những gì</h3>
+<p>Cũng trong các bản dựng này, việc tự động mới ghi lại thư mục và kho mã, loại tác động được cấp và máy sẽ chạy nó. Mỗi lượt được đối chiếu với các giới hạn đó trước khi bắt đầu. Lượt nào vượt quá thì không chạy: cuộc trò chuyện và hộp thư cho biết lý do.</p>
+<ul>
+  <li>Thư mục trên máy này được lưu bằng đường dẫn thật, đã lần theo liên kết tượng trưng (symbolic link) và junction, và tác vụ dùng đúng các đường dẫn đó. Liên kết không trỏ tới đâu, hoặc đường dẫn thật quá dài, bị từ chối ngay khi bạn thiết lập. Lượt chạy cũng bị từ chối nếu một thư mục đã kiểm tra sau đó bị thay bằng liên kết.</li>
+  <li>Khi sửa, bạn có thể thu hẹp các giới hạn này nhưng không mở rộng được. Muốn cấp thêm, hãy xoá việc tự động rồi thiết lập cái mới.</li>
+  <li>Việc tự động tạo trước bản cập nhật này không có giới hạn đã lưu và vẫn chạy như trước.</li>
+  <li><strong>Chưa được áp dụng:</strong> giới hạn về khả năng, kết nối, ngân sách và nơi nhận kết quả. Thư mục trên máy đã ghép cặp được so sánh đúng như đã ghi, không lần tới vị trí thật.</li>
+</ul>
+<p>Sau bản cập nhật này, bản cũ hơn không mở được dữ liệu của bạn nữa. Hãy xem <a href="backups.html">sao lưu và cập nhật</a> trước khi nâng cấp.</p>
+
 <h2 id="inbox">Hộp thư và thông báo</h2>
 <p id="background-provider-error">Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/933">bản sửa lỗi việc nền</a>, nếu nhà cung cấp mô hình báo lỗi khi xử lý yêu cầu <code>/background</code>, Clark đánh dấu việc đó là thất bại. Cuộc trò chuyện và hộp thư hiển thị thông báo lỗi mà không kèm nội dung gốc từ nhà cung cấp hay câu trả lời dở dang. Hãy thử lại hoặc chọn mô hình khác bằng <code>/model</code>.</p>
 <p>Nếu màn hình bắt đầu có nút <strong>Mở lại phiên gần nhất</strong>, hãy chọn nút đó để quay lại đúng cuộc trò chuyện. Bạn không cần cài đặt mô hình và Clark không gửi thêm tin nhắn. Hãy hoàn tất bản nháp hoặc kết thúc phiên thoại trước. Nếu gợi ý đã thay đổi, Clark giữ nguyên màn hình hiện tại. Bạn có thể mở cuộc trò chuyện từ thông báo trong hộp thư.</p>
