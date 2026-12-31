@@ -79,6 +79,7 @@
 <p>Parts of this page need ClarkCant 0.3.0-beta.6 or later.</p>
 
 <h2 id="before">Before you start</h2>
+<p class="note" id="data-folder">In source builds with the data folder update, setup (<code>node tools/setup.mjs</code>) offers <code>~/.clarkcant</code>, the folder the node and the command line use by default. If your data is there, leave <code>--data-dir ./.data</code> out of the commands on this page. If your node already keeps its data in <code>./.data</code>, keep adding it. If you chose another folder, name that one.</p>
 <p>Install Clark on both computers, each with its own data. Never copy the data folder from one to the other. Each has to reach the other over a network you trust, such as a VPN. From a checkout, start Clark on each with a name and its own address on that network:</p>
 <div class="code" data-code>
 <button class="code__copy" type="button" data-copy data-copied-label="Copied" data-failed-label="Select and copy">Copy</button>
