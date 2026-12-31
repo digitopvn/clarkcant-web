@@ -96,6 +96,7 @@ export CLARKCANT_TOKEN="&lt;token&gt;"   # localToken from &lt;data-dir&gt;/iden
     <tr><td><code>GET /.well-known/clarkcant.json</code></td><td>Discovery document listing every surface (api, mcp, websocket, cli) and their endpoints.</td></tr>
     <tr><td><code>GET /openapi.json</code></td><td>OpenAPI 3.1 description of the gateway’s routes (<a href="#openapi">details</a>).</td></tr>
     <tr><td><code>GET /connections/callback/{packageId}</code></td><td>Where a provider sends your browser back after you <a href="#package-connections">connect a package's account</a>. The single-use <code>state</code> your node issued authenticates it. Answers a short page that never repeats the code or the state.</td></tr>
+    <tr><td><code>POST /signals/package/{packageId}/{source}</code></td><td>Source builds: a signed delivery to a <a href="#package-signal-sources">package signal source</a>. The signature stands in for the token.</td></tr>
   </tbody>
 </table></div>
 
@@ -120,7 +121,7 @@ export CLARKCANT_TOKEN="&lt;token&gt;"   # localToken from &lt;data-dir&gt;/iden
     <tr><td>GET</td><td><code>/stop</code></td><td>–</td><td>Source builds: whether an emergency stop is still holding new work back.</td></tr>
     <tr><td>POST</td><td><code>/stop/resume</code></td><td>–</td><td>Source builds: allow new work again. Person only.</td></tr>
     <tr><td>GET</td><td><code>/capabilities/graph?need=&amp;limit=&amp;furthest=</code></td><td>–</td><td>Source builds: <a href="#capability-graph">what could help with a need</a>. Read-only.</td></tr>
-    <tr><td>GET</td><td><code>/automations</code></td><td>–</td><td>The standing requests set up in conversation, each with its recent runs. In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1278" rel="noopener">calendar schedules</a>, a request may carry <code>schedule.calendar</code> (<code>rrule</code>, <code>timezone</code>, <code>startAt?</code>, <code>endAt?</code>, <code>misfire</code>: <code>run-once</code> or <code>skip</code>) and <code>envelope</code> (<code>resources</code>, <code>allowedEffects</code>, <code>executor.nodeIds</code>). See <a href="index.html#automations">schedules and limits</a>.</td></tr>
+    <tr><td>GET</td><td><code>/automations</code></td><td>–</td><td>The standing requests set up in conversation, each with its recent runs. In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1278" rel="noopener">calendar schedules</a>, a request may carry <code>schedule.calendar</code> (<code>rrule</code>, <code>timezone</code>, <code>startAt?</code>, <code>endAt?</code>, <code>misfire</code>: <code>run-once</code> or <code>skip</code>) and <code>envelope</code> (<code>resources</code>, <code>allowedEffects</code>, <code>executor.nodeIds</code>). With <a href="https://github.com/digitopvn/clarkcant/pull/1279" rel="noopener">channel and signal source support</a>, the envelope may also carry <code>connections</code> and channel <code>deliveryTargets</code> (<a href="index.html#channel-outcomes">channel messages</a>). See <a href="index.html#automations">schedules and limits</a>.</td></tr>
     <tr><td>POST</td><td><code>/automations/{id}/state</code></td><td><code>{ state: "active" | "paused" | "removed" }</code></td><td>Source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1277" rel="noopener">the capability commands</a>. Person only: MCP, the WebSocket relay and <code>clarkcant api</code> get <code>403 PERSON_ONLY</code>. <code>404 AUTOMATION_NOT_FOUND</code>, <code>409 AUTOMATION_UNCHANGED</code>.</td></tr>
   </tbody>
 </table></div>
@@ -569,10 +570,11 @@ api.lifecycle.onDispose(unbind);</code></pre>
 <ul>
   <li><code>need</code> (up to 500 characters) is matched by words, ignoring case and Vietnamese accents. It is not semantic search. Without it, everything is listed.</li>
   <li><code>limit</code> is 1 to 100, 40 by default. <code>matched</code> counts every match, including those cut off.</li>
-  <li><code>furthest</code> stops at <code>granted</code>, <code>local</code>, <code>runtime</code>, <code>peer</code> or <code>package</code>. A search is bounded to 8 seconds, and <code>providers</code> reports which sources answered, failed, timed out or were skipped.</li>
+  <li><code>furthest</code> stops at <code>granted</code>, <code>local</code>, <code>runtime</code>, <code>peer</code> or <code>package</code>, and with <a href="https://github.com/digitopvn/clarkcant/pull/1279" rel="noopener">channel and signal source support</a> also <code>directory</code> (then the default: all of them). A search is bounded to 8 seconds, and <code>providers</code> reports which sources answered, failed, timed out or were skipped.</li>
   <li>Each candidate carries its availability and provenance (origin and trust: <code>verified</code>, <code>publisher-claimed</code> or <code>unverified</code>). It grants and installs nothing. Credentials and setting values are not read into it, projects appear by name only, and secret-shaped text and machine paths are redacted.</li>
   <li>This is the owner’s view. A paired computer cannot read it; it gets only what its allowance covers.</li>
-  <li>Relationships between entries are not returned beyond <code>provides</code> and <code>location</code>. Directories, the Marketplace, the Internet, local command-line tools and the inventories of other agent runtimes are not searched.</li>
+  <li>Relationships between entries are not returned beyond <code>provides</code> and <code>location</code>. Without the update below, directories and the Marketplace are not searched. The Internet, known MCP/WebMCP endpoints, OpenAPI documents, command-line package registries, local command-line tools and the inventories of other agent runtimes are not searched.</li>
+  <li>With <a href="https://github.com/digitopvn/clarkcant/pull/1279" rel="noopener">channel and signal source support</a>, listings from the configured package directories appear (the Marketplace, <code>CC_DIRECTORY_MARKETPLACES</code> feeds and the <code>CC_DIRECTORY_INDEX</code> file), one per package that is not installed, as <code>publisher-claimed</code>. The query reads only saved copies and never fetches; the provider report counts sources it could not read. <code>acquisition</code> is set only for an exact npm version or an https git commit. A branch, range or incompatible host is <code>unavailable</code> with the reason, as are, from a feed, a git tag or a private address literal; host names are not resolved. Folder listings and version tags in your own index file are left to <code>search_directory</code>. Git tags and branches are not resolved to commits.</li>
 </ul>
 
 <h2 id="cancel-work">Cancel one item of work</h2>
@@ -902,6 +904,34 @@ const stop = api.jobs.subscribe(jobId, (job) =&gt; render(job));</code></pre>
 <p>A node reads a directory entry with fields it does not know by leaving those fields out rather than refusing the entry. The directory card then says how many details this version of Clark could not read, and names those whose names are plain identifiers; a newer Clark shows them.</p>
 <p>An artifact whose manifest declares a different reach than its listing showed is refused with <code>409 DECLARED_REACH_MISMATCH</code> before anything is recorded, so what you agreed to is what you get. The resource profile is shown in package details once the package is installed.</p>
 <p><strong>What an update shows.</strong> A package update notice, and the install question an update raises when the execution mode asks first, compare the new version's listing with the installed version's manifest and carry <code>reachChange</code>: each origin, key, browser-token scope, account scope and account endpoint the new version adds or drops; each origin a key is now or no longer sent to; a GPU request, which this node never grants; each bounded resource limit that changes, with both values; and the offscreen behaviour when it changes. The verdict is <code>wider</code> when anything is added, any limit goes up or the offscreen behaviour moves from <code>suspend</code> to <code>authorized-playback</code>, <code>narrower</code> when something is only dropped or lowered, and <code>unchanged</code> otherwise. It is absent when the package is not installed, and <code>{ verdict: "unknown" }</code>, shown as a note that it could not be compared with the installed version, when the installed manifest or the new listing cannot be read. Each list holds at most 32 items and counts the rest. It informs the decision and decides nothing: an update is still decided by the execution policy like any install.</p>
+
+<h2 id="package-signal-sources">Package signal sources</h2>
+<p>In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1279" rel="noopener">channel and signal source support</a>, an installed package can declare a <code>signal-source</code> facet. Its entry is a JSON document saying how your node verifies and reads a provider’s webhook. No package code runs.</p>
+<pre><code>{ "kind": "signal-source", "id": "monitor", "entry": "signals/monitor.json",
+  "isolation": "declarative", "ingress": "webhook" }</code></pre>
+<pre><code>{
+  "schemaVersion": 1,
+  "verify": { "scheme": "hmac-sha256", "header": "X-Monitor-Signature", "prefix": "v1=" },
+  "event": {
+    "id": "alert.uid",
+    "name": "kind",
+    "events": ["alert_raised"],
+    "occurredAt": "alert.at",
+    "subject": { "type": "alert", "id": "alert.uid", "refs": { "service": "alert.service" } },
+    "payload": { "severity": "alert.severity" },
+    "selfGenerated": { "path": "actor", "equals": ["clark"] }
+  }
+}</code></pre>
+<p>The provider sends its own JSON to <code>POST /signals/package/{packageId}/{source}</code>, signed with HMAC-SHA256 of the exact body in the declared header and prefix (default <code>sha256=</code>). The secret is the one you stored for that source. It is tied to where the package came from (its folder, for a local package), so another source under the same id doesn’t inherit it.</p>
+<p>The node copies only declared fields and records <code>package.&lt;packageId&gt;.&lt;source&gt;.&lt;event&gt;</code>, once per event id from the signed body.</p>
+<ul>
+  <li><code>202</code> recorded; <code>200</code> for a resend or an event the source doesn’t yield.</li>
+  <li><code>400</code> the body doesn’t match the declaration (including a numeric id too large to read exactly: send it as a string); <code>401</code> bad signature; <code>404</code> no such source installed, or no secret set; <code>413</code> over 256&nbsp;KiB; <code>503</code> the node can’t use the stored secret.</li>
+  <li><code>429</code> after 30 refusals (<code>401</code> or <code>404</code>) from one address in a minute. Senders behind one proxy or tunnel share that address.</li>
+  <li>Limits: the document is at most 16&nbsp;KiB, with up to 32 events, 32 payload fields and 8 references. Long strings are cut at 4,000 characters, objects and lists are not copied, and a subject id or reference is kept only if it has no spaces or line breaks.</li>
+  <li>The package id is a lowercase reverse-DNS name; the source id and each event are one lowercase word of up to 32 characters.</li>
+  <li>Only <code>webhook</code> with HMAC-SHA256 is hosted. Other <code>ingress</code> modes install but are not hosted, and <code>clark widget test</code> fails them. Timestamped signatures are not supported.</li>
+</ul>
 
 <h2 id="paired-nodes">Paired nodes</h2>
 <p>Two ClarkCant nodes can be paired, for example your laptop and a server. A paired node can tell the other what happened, put a notice in the other owner's inbox, and hand it a task, each only as far as the owner of the receiving node allowed.</p>
