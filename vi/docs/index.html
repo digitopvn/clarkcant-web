@@ -341,8 +341,18 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li><code>/tools</code> (Beta) mở <a href="mini-apps.html#reuse">các công cụ đã lưu</a>, <code>/tools &lt;tên&gt;</code> mở một công cụ, còn <code>/tools save</code> lưu mini-app đang mở, hoặc mini-app mới nhất, thành công cụ.</li>
   <li><code>/tray</code> (Beta) dùng cho <a href="orb-tray.html#change">những gì đi cùng tin nhắn tiếp theo</a>: <code>/tray attach</code>, <code>/tray remove 2</code>, <code>/tray pin 1</code> hoặc <code>/tray clear</code>.</li>
   <li><code>/policy</code> (trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/issues/1254">tính năng nhớ quyền</a>) liệt kê các <a href="#saved-permissions">quyền đã nhớ</a>, mỗi quyền có nút <strong>Thu hồi</strong>.</li>
+  <li><code>/usage</code> (trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/issues/713" rel="noopener">lệnh xem mức dùng</a>) hiện <a href="#usage">mức dùng và giới hạn của nhà cung cấp</a>.</li>
 </ul>
 <p>Lệnh gõ ở giữa câu chỉ là chữ thường. Lệnh không được gửi tới model. Xem <a href="api.html#provider-sign-in">các route đăng nhập provider</a>.</p>
+
+<h3 id="usage">Mức dùng và giới hạn của nhà cung cấp</h3>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/issues/713" rel="noopener">lệnh xem mức dùng</a>, hãy gõ <code>/usage</code>. Clark trả lời bằng một thẻ mà không hỏi mô hình AI. Gõ lại để đọc số mới.</p>
+<ul>
+  <li><strong>Cuộc trò chuyện này:</strong> token vào, ra và cache, chi phí ước tính, ngữ cảnh đang dùng và số lượt đã trả lời. Thẻ cho biết số liệu lấy từ phiên model hiện tại hay từ câu trả lời gần nhất có ghi lại, và vào lúc nào. Việc chạy nền không được tính. Chi phí và ngữ cảnh là số ước tính, không phải hóa đơn.</li>
+  <li><strong>Giới hạn gói thuê bao:</strong> giới hạn 5 giờ và giới hạn tuần, chỉ khi Anthropic hoặc OpenAI Codex báo cho tài khoản đăng nhập bằng gói thuê bao. Chúng tính cho cả tài khoản. Mỗi số kèm nguồn, giờ cập nhật và giờ đặt lại nếu được báo. Số được đánh dấu là cũ sau 15 phút hoặc khi giới hạn đã đặt lại.</li>
+  <li><strong>Số còn thiếu</strong> được ghi là chưa rõ hoặc không đọc được, không bao giờ ghi là 0. Đăng nhập tính phí theo API và nhà cung cấp không báo các giới hạn này được ghi là không có giới hạn 5 giờ hay tuần. Đăng nhập bị từ chối, bị giới hạn tốc độ hoặc lỗi từ nhà cung cấp được nêu trên thẻ.</li>
+</ul>
+<p>Số giới hạn chỉ được giữ trong bộ nhớ. Sau khi khởi động lại, hoặc sau khi đăng nhập hay đăng xuất một nhà cung cấp, chúng ở trạng thái chưa rõ cho tới khi nhà cung cấp đó trả lời lại.</p>
 
 <h2 id="inbox">Hộp thư và thông báo</h2>
 <p id="background-provider-error">Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/933">bản sửa lỗi việc nền</a>, nếu nhà cung cấp mô hình báo lỗi khi xử lý yêu cầu <code>/background</code>, Clark đánh dấu việc đó là thất bại. Cuộc trò chuyện và hộp thư hiển thị thông báo lỗi mà không kèm nội dung gốc từ nhà cung cấp hay câu trả lời dở dang. Hãy thử lại hoặc chọn mô hình khác bằng <code>/model</code>.</p>
