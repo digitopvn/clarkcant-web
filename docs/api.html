@@ -119,6 +119,9 @@ export CLARKCANT_TOKEN="&lt;token&gt;"   # localToken from &lt;data-dir&gt;/iden
     <tr><td>POST</td><td><code>/stop</code></td><td>–</td><td>Emergency stop: kills running commands, interrupts turns, stops background work.</td></tr>
     <tr><td>GET</td><td><code>/stop</code></td><td>–</td><td>Source builds: whether an emergency stop is still holding new work back.</td></tr>
     <tr><td>POST</td><td><code>/stop/resume</code></td><td>–</td><td>Source builds: allow new work again. Person only.</td></tr>
+    <tr><td>GET</td><td><code>/capabilities/graph?need=&amp;limit=&amp;furthest=</code></td><td>–</td><td>Source builds: <a href="#capability-graph">what could help with a need</a>. Read-only.</td></tr>
+    <tr><td>GET</td><td><code>/automations</code></td><td>–</td><td>The standing requests set up in conversation, each with its recent runs.</td></tr>
+    <tr><td>POST</td><td><code>/automations/{id}/state</code></td><td><code>{ state: "active" | "paused" | "removed" }</code></td><td>Source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1277" rel="noopener">the capability commands</a>. Person only: MCP, the WebSocket relay and <code>clarkcant api</code> get <code>403 PERSON_ONLY</code>. <code>404 AUTOMATION_NOT_FOUND</code>, <code>409 AUTOMATION_UNCHANGED</code>.</td></tr>
   </tbody>
 </table></div>
 
@@ -560,6 +563,17 @@ api.lifecycle.onDispose(unbind);</code></pre>
   <li>Reports are kept in memory only. After 15 seconds without one, a screen no longer counts as the one the person is at. After 75 seconds it is forgotten.</li>
 </ul>
 <p>A report starts no work, approves nothing and doesn’t say where on the canvas someone is looking. These routes are not part of the stable surface, and MCP, the WebSocket relay and <code>clarkcant api</code> refuse them with <code>403 PERSON_ONLY</code>.</p>
+
+<h2 id="capability-graph">What could help: the capability graph</h2>
+<p>In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1277" rel="noopener">the capability commands</a>, <code>GET /capabilities/graph</code> answers <code>{ version, need?, candidates, matched, providers }</code>. Clark’s <code>find_capabilities</code> tool, <a href="index.html#capabilities"><code>/capabilities</code></a> and <a href="cli.html#commands"><code>clarkcant capabilities</code></a> ask the same query.</p>
+<ul>
+  <li><code>need</code> (up to 500 characters) is matched by words, ignoring case and Vietnamese accents. It is not semantic search. Without it, everything is listed.</li>
+  <li><code>limit</code> is 1 to 100, 40 by default. <code>matched</code> counts every match, including those cut off.</li>
+  <li><code>furthest</code> stops at <code>granted</code>, <code>local</code>, <code>runtime</code>, <code>peer</code> or <code>package</code>. A search is bounded to 8 seconds, and <code>providers</code> reports which sources answered, failed, timed out or were skipped.</li>
+  <li>Each candidate carries its availability and provenance (origin and trust: <code>verified</code>, <code>publisher-claimed</code> or <code>unverified</code>). It grants and installs nothing. Credentials and setting values are not read into it, projects appear by name only, and secret-shaped text and machine paths are redacted.</li>
+  <li>This is the owner’s view. A paired computer cannot read it; it gets only what its allowance covers.</li>
+  <li>Relationships between entries are not returned beyond <code>provides</code> and <code>location</code>. Directories, the Marketplace, the Internet, local command-line tools and the inventories of other agent runtimes are not searched.</li>
+</ul>
 
 <h2 id="cancel-work">Cancel one item of work</h2>
 <p>Call <code>GET /work</code> on the node running the work. Use the exact <code>workId</code> from the list as <code>{id}</code> in <code>POST /work/{id}/cancel</code> on that node. Both are application routes that may change. In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">the open-interface update</a>, <code>/openapi.json</code> lists them, and <a href="cli.html#commands"><code>clarkcant work</code></a> and MCP’s <a href="mcp.html#tools"><code>list_work</code> and <code>stop_work</code></a> use them.</p>

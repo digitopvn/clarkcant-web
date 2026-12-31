@@ -119,6 +119,9 @@ export CLARKCANT_TOKEN="&lt;token&gt;"   # localToken from &lt;data-dir&gt;/iden
     <tr><td>POST</td><td><code>/stop</code></td><td>–</td><td>Dừng khẩn cấp: huỷ các lệnh đang chạy, ngắt lượt trả lời, dừng việc chạy nền.</td></tr>
     <tr><td>GET</td><td><code>/stop</code></td><td>–</td><td>Bản dựng từ mã nguồn: dừng khẩn cấp có còn đang giữ việc mới hay không.</td></tr>
     <tr><td>POST</td><td><code>/stop/resume</code></td><td>–</td><td>Bản dựng từ mã nguồn: cho việc mới chạy lại. Chỉ người dùng gọi được.</td></tr>
+    <tr><td>GET</td><td><code>/capabilities/graph?need=&amp;limit=&amp;furthest=</code></td><td>–</td><td>Bản dựng từ mã nguồn: <a href="#capability-graph">thứ gì có thể giúp cho một nhu cầu</a>. Chỉ đọc.</td></tr>
+    <tr><td>GET</td><td><code>/automations</code></td><td>–</td><td>Các yêu cầu thường trực đã đặt trong trò chuyện, kèm các lần chạy gần đây.</td></tr>
+    <tr><td>POST</td><td><code>/automations/{id}/state</code></td><td><code>{ state: "active" | "paused" | "removed" }</code></td><td>Bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1277" rel="noopener">các lệnh về khả năng</a>. Chỉ người dùng gọi được: MCP, WebSocket relay và <code>clarkcant api</code> nhận <code>403 PERSON_ONLY</code>. <code>404 AUTOMATION_NOT_FOUND</code>, <code>409 AUTOMATION_UNCHANGED</code>.</td></tr>
   </tbody>
 </table></div>
 
@@ -560,6 +563,17 @@ api.lifecycle.onDispose(unbind);</code></pre>
   <li>Các lần báo chỉ được giữ trong bộ nhớ. Sau 15 giây không báo, màn hình không còn được coi là nơi người dùng đang ở. Sau 75 giây, nó bị quên.</li>
 </ul>
 <p>Một lần báo không bắt đầu việc nào, không duyệt gì và không cho biết người dùng đang xem chỗ nào trên canvas. Các route này không thuộc bề mặt ổn định, và MCP, relay WebSocket cùng <code>clarkcant api</code> từ chối chúng với <code>403 PERSON_ONLY</code>.</p>
+
+<h2 id="capability-graph">Thứ có thể giúp: đồ thị khả năng</h2>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1277" rel="noopener">các lệnh về khả năng</a>, <code>GET /capabilities/graph</code> trả về <code>{ version, need?, candidates, matched, providers }</code>. Tool <code>find_capabilities</code> của Clark, lệnh <a href="index.html#capabilities"><code>/capabilities</code></a> và <a href="cli.html#commands"><code>clarkcant capabilities</code></a> dùng cùng một truy vấn này.</p>
+<ul>
+  <li><code>need</code> (tối đa 500 ký tự) được khớp theo từ, bỏ qua chữ hoa thường và dấu tiếng Việt. Đây không phải tìm kiếm theo ngữ nghĩa. Không có <code>need</code> thì liệt kê tất cả.</li>
+  <li><code>limit</code> từ 1 đến 100, mặc định 40. <code>matched</code> đếm mọi mục khớp, kể cả các mục bị cắt bớt.</li>
+  <li><code>furthest</code> dừng ở <code>granted</code>, <code>local</code>, <code>runtime</code>, <code>peer</code> hoặc <code>package</code>. Mỗi lần tìm bị giới hạn trong 8 giây, và <code>providers</code> cho biết nguồn nào đã trả lời, lỗi, quá thời gian hoặc bị bỏ qua.</li>
+  <li>Mỗi ứng viên mang theo tình trạng sẵn sàng và nguồn gốc (nơi đến và mức tin cậy: <code>verified</code>, <code>publisher-claimed</code> hoặc <code>unverified</code>). Nó không cấp quyền và không cài gì. Thông tin đăng nhập và giá trị cài đặt không được đọc vào, dự án chỉ hiện tên, còn đoạn văn bản giống bí mật và đường dẫn trên máy bị che đi.</li>
+  <li>Đây là góc nhìn của chủ máy. Máy đã ghép cặp không đọc được; nó chỉ nhận những gì được cho phép.</li>
+  <li>Quan hệ giữa các mục không được trả về ngoài <code>provides</code> và <code>location</code>. Danh bạ, Marketplace, Internet, công cụ dòng lệnh trên máy và danh mục của các runtime agent khác đều không được tìm.</li>
+</ul>
 
 <h2 id="cancel-work">Hủy một công việc</h2>
 <p>Gọi <code>GET /work</code> trên node đang chạy công việc. Dùng chính xác <code>workId</code> trong danh sách để thay cho <code>{id}</code> khi gọi <code>POST /work/{id}/cancel</code> trên cùng node. Cả hai là route của ứng dụng và có thể thay đổi. Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1272" rel="noopener">bản cập nhật giao diện mở</a>, <code>/openapi.json</code> liệt kê chúng, còn <a href="cli.html#commands"><code>clarkcant work</code></a> cùng <a href="mcp.html#tools"><code>list_work</code> và <code>stop_work</code></a> của MCP dùng chính chúng.</p>
