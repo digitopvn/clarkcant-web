@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Give work to Claude Code or Codex · ClarkCant docs</title>
-  <meta name="description" content="Hand a coding task to Claude Code or Codex from Clark, choose how freely it works, stop it, review the exact change and clear the copies it leaves.">
+  <title>Give work to Claude Code, Codex or Antigravity · ClarkCant docs</title>
+  <meta name="description" content="Hand a coding task to Claude Code, Codex or Antigravity from Clark, choose how freely it works, stop it, review the exact change and clear the copies it leaves.">
   <meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0C0D11" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://clarkcant.cc/docs/coding-agents">
@@ -12,8 +12,8 @@
   <link rel="alternate" hreflang="vi" href="https://clarkcant.cc/vi/docs/coding-agents">
   <link rel="alternate" hreflang="x-default" href="https://clarkcant.cc/docs/coding-agents">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Give work to Claude Code or Codex · ClarkCant docs">
-  <meta property="og:description" content="Hand a coding task to Claude Code or Codex from Clark, choose how freely it works, stop it, review the exact change and clear the copies it leaves.">
+  <meta property="og:title" content="Give work to Claude Code, Codex or Antigravity · ClarkCant docs">
+  <meta property="og:description" content="Hand a coding task to Claude Code, Codex or Antigravity from Clark, choose how freely it works, stop it, review the exact change and clear the copies it leaves.">
   <meta property="og:image" content="https://clarkcant.cc/assets/img/og-image.png">
   <meta property="og:locale" content="en_US">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -75,14 +75,14 @@
 
     <main id="main" class="prose">
 <p class="eyebrow">Guide (Beta)</p>
-<h1>Give work to Claude Code or Codex</h1>
+<h1>Give work to Claude Code, Codex or Antigravity</h1>
 <p class="lede">Ask Clark to hand a coding task to an agent you already have installed. It works in a separate copy of your project, and you decide what comes back.</p>
 <p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1069" rel="noopener">coding agents</a>, <a href="https://github.com/digitopvn/clarkcant/pull/1083" rel="noopener">agents kept in their copy</a> and <a href="https://github.com/digitopvn/clarkcant/pull/1099" rel="noopener">starting on the branch you name</a>. It isn’t in a stable release yet, and details can still change.</p>
-<p>Parts of this page need ClarkCant 0.3.0-beta.6 or later.</p>
+<p>Parts of this page need ClarkCant 0.3.0-beta.6 or later, and Antigravity needs 0.3.0-beta.7 or later.</p>
 
 <h2 id="start">Hand over a task</h2>
 <ol>
-  <li>Install Claude Code or Codex on the computer that runs Clark, and sign in to it once in a terminal. On Windows, an install made with npm or pnpm works too.</li>
+  <li>Install Claude Code, Codex or Antigravity (<code>agy</code>, release 1.5.30 or newer) on the computer that runs Clark, and sign in to it once in a terminal. On Windows, Claude Code or Codex installed with npm or pnpm works too.</li>
   <li>Open Settings → Control and find <strong>Coding agents on this machine</strong>. The agent should show <strong>Ready</strong>.</li>
   <li>Name the agent and the project in your message: “Have Codex fix the failing date test in Atlas.”</li>
 </ol>
@@ -105,12 +105,12 @@
 <div class="table-wrap" tabindex="0"><table>
   <thead><tr><th>Choice</th><th>What it means</th></tr></thead>
   <tbody>
-    <tr><td><strong>Limited</strong></td><td>The agent changes files only in its copy. Claude Code can’t run commands or tests. Codex can, without internet, and Clark asks you each time it needs more.</td></tr>
+    <tr><td><strong>Limited</strong></td><td>The agent changes files only in its copy. Claude Code can’t run commands or tests. Codex can, without internet, and Clark asks you each time it needs more. Antigravity asks you before it runs a command, unless its own settings already allow that one.</td></tr>
     <tr><td><strong>Free in its own copy</strong></td><td>The agent runs commands and tests without asking. The operating system keeps it out of your other projects and saved keys. It can still use the internet and its own sign-in, and on a Mac your Keychain. It can’t commit.</td></tr>
     <tr><td><strong>Full access to this machine</strong> (the default)</td><td>The agent can run anything and change files anywhere, with your rights and without asking. It starts in its own copy, but nothing keeps it there.</td></tr>
   </tbody>
 </table></div>
-<p><strong>Free in its own copy</strong> isn’t available on Windows, or on a Linux computer that can’t keep a program in one folder. There the agent doesn’t start, and Settings says why. In <strong>Limited</strong>, check the line under each agent: on some computers it can still read your other files.</p>
+<p><strong>Free in its own copy</strong> isn’t available on Windows, or on a Linux computer that can’t keep a program in one folder. There the agent doesn’t start, and Settings says why. Antigravity needs the same for <strong>Limited</strong> and for reviews, so on those computers it only does tasks with full access. In <strong>Limited</strong>, check the line under each agent: on some computers it can still read your other files.</p>
 
 <h2 id="stop">Stop it, or go on later</h2>
 <p>Stop the task as you stop any other work in Clark. “Stop requested” means Clark has asked. “Stopped” means the agent and the commands it started have ended. When two agents are at work and you say only “stop”, Clark asks which one. Answer with its number or its name, and the other goes on.</p>
@@ -142,7 +142,7 @@
 <ol>
   <li>On the result, choose <strong>Compare Git revisions</strong>. Clark checks that the copy still matches what the agent finished with.</li>
   <li>Choose <strong>Show current patch</strong> to read every changed line. A patch over 32 KiB doesn’t open here. Open the copy’s folder and read it there.</li>
-  <li>For a second opinion, ask the other agent: “Have Claude review what Codex did.”</li>
+  <li>For a second opinion, ask another agent: “Have Claude review what Codex did.”</li>
 </ol>
 <p>A review covers one exact change, up to 128 KiB. If the files change afterwards, the review is marked as being about the earlier version. Reviewing never changes your project.</p>
 
@@ -182,7 +182,8 @@
 
 <h2 id="limits">Good to know</h2>
 <ul>
-  <li>This was tested with stand-ins for the two agents and with written-down speech. No task has yet been run in the tests with a signed-in Claude Code or Codex, and the tests don’t cover Windows.</li>
+  <li>This was tested with stand-ins for the agents and with written-down speech. No task has yet been run in the tests with a signed-in Claude Code, Codex or Antigravity, and the tests don’t cover Windows.</li>
+  <li>Antigravity’s own MCP servers and plugins stay on at every level of freedom. Below full access, a sign-in it keeps only in the Linux system keyring can’t be reached, and on a Mac its commands can fail until you have run one with <code>agy</code> yourself. It hasn’t been tried on a Mac.</li>
   <li>The agent uses its own account, so its usage counts there.</li>
   <li>A change you confirmed with “this line” has not yet been tried against a real model: the tests use a scripted stand-in.</li>
 </ul>

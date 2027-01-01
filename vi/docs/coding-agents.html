@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Giao việc cho Claude Code hoặc Codex · Tài liệu ClarkCant</title>
-  <meta name="description" content="Giao việc lập trình cho Claude Code hoặc Codex từ Clark, chọn mức tự do, dừng, xem đúng phần thay đổi và dọn các bản sao còn lại.">
+  <title>Giao việc cho Claude Code, Codex hoặc Antigravity · Tài liệu ClarkCant</title>
+  <meta name="description" content="Giao việc lập trình cho Claude Code, Codex hoặc Antigravity từ Clark, chọn mức tự do, dừng, xem đúng phần thay đổi và dọn các bản sao còn lại.">
   <meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0C0D11" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://clarkcant.cc/vi/docs/coding-agents">
@@ -12,8 +12,8 @@
   <link rel="alternate" hreflang="vi" href="https://clarkcant.cc/vi/docs/coding-agents">
   <link rel="alternate" hreflang="x-default" href="https://clarkcant.cc/docs/coding-agents">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Giao việc cho Claude Code hoặc Codex · Tài liệu ClarkCant">
-  <meta property="og:description" content="Giao việc lập trình cho Claude Code hoặc Codex từ Clark, chọn mức tự do, dừng, xem đúng phần thay đổi và dọn các bản sao còn lại.">
+  <meta property="og:title" content="Giao việc cho Claude Code, Codex hoặc Antigravity · Tài liệu ClarkCant">
+  <meta property="og:description" content="Giao việc lập trình cho Claude Code, Codex hoặc Antigravity từ Clark, chọn mức tự do, dừng, xem đúng phần thay đổi và dọn các bản sao còn lại.">
   <meta property="og:image" content="https://clarkcant.cc/assets/img/og-image.png">
   <meta property="og:locale" content="vi_VN">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
@@ -75,14 +75,14 @@
 
     <main id="main" class="prose">
 <p class="eyebrow">Hướng dẫn (Beta)</p>
-<h1>Giao việc cho Claude Code hoặc Codex</h1>
+<h1>Giao việc cho Claude Code, Codex hoặc Antigravity</h1>
 <p class="lede">Nhờ Clark giao việc lập trình cho một agent bạn đã cài. Agent làm trong một bản sao riêng của dự án, còn bạn quyết định đưa gì về.</p>
 <p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1069" rel="noopener">agent lập trình</a>, <a href="https://github.com/digitopvn/clarkcant/pull/1083" rel="noopener">agent được giữ trong bản sao</a> và <a href="https://github.com/digitopvn/clarkcant/pull/1099" rel="noopener">bắt đầu từ nhánh bạn gọi tên</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
-<p>Một số phần trong trang này cần ClarkCant 0.3.0-beta.6 trở lên.</p>
+<p>Một số phần trong trang này cần ClarkCant 0.3.0-beta.6 trở lên, còn Antigravity cần 0.3.0-beta.7 trở lên.</p>
 
 <h2 id="start">Giao một việc</h2>
 <ol>
-  <li>Cài Claude Code hoặc Codex trên máy chạy Clark, rồi đăng nhập một lần trong terminal. Trên Windows, bản cài bằng npm hoặc pnpm cũng dùng được.</li>
+  <li>Cài Claude Code, Codex hoặc Antigravity (<code>agy</code>, bản 1.5.30 trở lên) trên máy chạy Clark, rồi đăng nhập một lần trong terminal. Trên Windows, Claude Code hoặc Codex cài bằng npm hoặc pnpm cũng dùng được.</li>
   <li>Mở Cài đặt → Kiểm soát, tìm phần <strong>Agent lập trình trên máy này</strong>. Agent phải hiện <strong>Sẵn sàng</strong>.</li>
   <li>Gọi tên agent và dự án trong tin nhắn: “Nhờ Codex sửa test ngày tháng đang lỗi trong Atlas.”</li>
 </ol>
@@ -105,12 +105,12 @@
 <div class="table-wrap" tabindex="0"><table>
   <thead><tr><th>Lựa chọn</th><th>Nghĩa là</th></tr></thead>
   <tbody>
-    <tr><td><strong>Có giới hạn</strong></td><td>Agent chỉ sửa tệp trong bản sao của nó. Claude Code không chạy được lệnh hay test. Codex thì chạy được, không có internet, và Clark hỏi bạn mỗi khi nó cần hơn thế.</td></tr>
+    <tr><td><strong>Có giới hạn</strong></td><td>Agent chỉ sửa tệp trong bản sao của nó. Claude Code không chạy được lệnh hay test. Codex thì chạy được, không có internet, và Clark hỏi bạn mỗi khi nó cần hơn thế. Antigravity hỏi bạn trước khi chạy lệnh, trừ lệnh mà cài đặt của chính nó đã cho phép.</td></tr>
     <tr><td><strong>Tự do trong bản sao của nó</strong></td><td>Agent chạy lệnh và test mà không hỏi. Hệ điều hành giữ nó ngoài các dự án khác và các khoá đã lưu của bạn. Nó vẫn dùng được internet, tài khoản đăng nhập của nó và, trên Mac, Keychain của bạn. Nó không commit được.</td></tr>
     <tr><td><strong>Toàn quyền trên máy này</strong> (mặc định)</td><td>Agent chạy được mọi thứ và sửa tệp ở bất cứ đâu, với quyền của bạn và không hỏi. Nó bắt đầu trong bản sao của nó, nhưng không có gì giữ nó ở đó.</td></tr>
   </tbody>
 </table></div>
-<p><strong>Tự do trong bản sao của nó</strong> không dùng được trên Windows, hoặc trên máy Linux không giữ được chương trình trong một thư mục. Khi đó agent không khởi động, và Cài đặt cho biết lý do. Ở mức <strong>Có giới hạn</strong>, hãy xem dòng chữ dưới từng agent: trên một số máy, nó vẫn đọc được các tệp khác của bạn.</p>
+<p><strong>Tự do trong bản sao của nó</strong> không dùng được trên Windows, hoặc trên máy Linux không giữ được chương trình trong một thư mục. Khi đó agent không khởi động, và Cài đặt cho biết lý do. Antigravity cũng cần điều kiện đó cho mức <strong>Có giới hạn</strong> và khi xem lại, nên trên các máy đó nó chỉ làm việc với toàn quyền. Ở mức <strong>Có giới hạn</strong>, hãy xem dòng chữ dưới từng agent: trên một số máy, nó vẫn đọc được các tệp khác của bạn.</p>
 
 <h2 id="stop">Dừng, hoặc làm tiếp sau</h2>
 <p>Dừng việc này như dừng mọi việc khác trong Clark. “Đã yêu cầu dừng” nghĩa là Clark đã gửi yêu cầu. “Đã dừng” nghĩa là agent và các lệnh nó chạy đã kết thúc. Khi có hai agent đang chạy mà bạn chỉ nói “dừng”, Clark hỏi dừng agent nào. Hãy trả lời bằng số hoặc tên của nó, agent còn lại vẫn làm tiếp.</p>
@@ -142,7 +142,7 @@
 <ol>
   <li>Ở kết quả, chọn <strong>Đối chiếu phiên bản Git</strong>. Clark kiểm tra bản sao còn khớp với lúc agent làm xong hay không.</li>
   <li>Chọn <strong>Xem bản vá hiện tại</strong> để đọc từng dòng thay đổi. Bản vá trên 32 KiB không mở được ở đây. Hãy mở thư mục của bản sao và đọc tại đó.</li>
-  <li>Muốn có thêm ý kiến, hãy nhờ agent còn lại: “Nhờ Claude xem lại phần Codex vừa làm.”</li>
+  <li>Muốn có thêm ý kiến, hãy nhờ một agent khác: “Nhờ Claude xem lại phần Codex vừa làm.”</li>
 </ol>
 <p>Mỗi lần xem lại gắn với đúng một thay đổi, tối đa 128 KiB. Nếu sau đó tệp đổi, nhận xét được ghi là dành cho bản trước. Việc xem lại không bao giờ sửa dự án của bạn.</p>
 
@@ -182,7 +182,8 @@
 
 <h2 id="limits">Nên biết</h2>
 <ul>
-  <li>Tính năng này được thử với bản giả lập của hai agent và lời nói đã chép thành chữ. Các bài thử chưa chạy việc nào bằng Claude Code hoặc Codex đã đăng nhập, và chưa bao gồm Windows.</li>
+  <li>Tính năng này được thử với bản giả lập của các agent và lời nói đã chép thành chữ. Các bài thử chưa chạy việc nào bằng Claude Code, Codex hoặc Antigravity đã đăng nhập, và chưa bao gồm Windows.</li>
+  <li>MCP server và plugin riêng của Antigravity vẫn bật ở mọi mức tự do. Dưới mức toàn quyền, nó không lấy được thông tin đăng nhập nếu thông tin đó chỉ nằm trong keyring hệ thống của Linux, còn trên Mac các lệnh của nó có thể lỗi cho tới khi bạn tự chạy một lệnh bằng <code>agy</code>. Điều này chưa được thử trên Mac.</li>
   <li>Agent dùng tài khoản của chính nó, nên mức dùng được tính ở đó.</li>
   <li>Thay đổi bạn xác nhận bằng “dòng này” chưa được thử với model thật: các bài thử dùng bản giả lập viết sẵn.</li>
 </ul>
