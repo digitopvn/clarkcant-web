@@ -136,6 +136,7 @@ pnpm clarkcant web revoke --all --data-dir ./.data</code></pre>
   <li>A signed-in browser can do everything you can do in Clark, terminals included. Sign in only on devices you trust.</li>
   <li>If Clark says a code was already used and it wasn’t you, sign out every browser from the server.</li>
   <li>If a stranger was signed in, signing out isn’t enough, because it can’t take back what they read. Follow <a href="https://github.com/digitopvn/clarkcant/blob/dev/docs/installation.md#signing-browsers-in-and-out" rel="noopener">these steps</a> and replace your keys.</li>
+  <li id="leaked-device-key">In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1294" rel="noopener">the follow-through update</a>, those steps also end the pairing with your other computers first and replace the device key, not only the token. Pair the computers again afterwards.</li>
   <li>After you restore the server from a full backup, sign out every browser.</li>
 </ul>
 
