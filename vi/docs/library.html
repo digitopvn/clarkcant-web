@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thư viện · Tài liệu ClarkCant</title>
+  <meta name="description" content="Tài liệu, bảng tính, canvas thiết kế, slide và dashboard ở một chỗ, các trình sửa đi kèm, và tệp SVG, Word đã lưu chứa được gì.">
+  <meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C0D11" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://clarkcant.cc/vi/docs/library">
+  <link rel="alternate" hreflang="en" href="https://clarkcant.cc/docs/library">
+  <link rel="alternate" hreflang="vi" href="https://clarkcant.cc/vi/docs/library">
+  <link rel="alternate" hreflang="x-default" href="https://clarkcant.cc/docs/library">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Thư viện · Tài liệu ClarkCant">
+  <meta property="og:description" content="Tài liệu, bảng tính, canvas thiết kế, slide và dashboard ở một chỗ, các trình sửa đi kèm, và tệp SVG, Word đã lưu chứa được gì.">
+  <meta property="og:image" content="https://clarkcant.cc/assets/img/og-image.png">
+  <meta property="og:locale" content="vi_VN">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap">
+  <script>
+    // Applied before first paint so a stored theme never flashes the other one.
+    try { const t = localStorage.getItem("cc-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/orb.css">
+  <link rel="stylesheet" href="../../assets/css/sections.css">
+  <link rel="stylesheet" href="../../assets/css/docs.css">
+  <script type="module" src="../../assets/js/docs.js"></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Bỏ qua, tới nội dung</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/" aria-label="ClarkCant, trang chủ"><span class="orb-mark" aria-hidden="true"></span><span class="brand__name">Clark<span>Cant</span></span></a>
+      <nav class="site-nav" aria-label="Trang"><a href="/#story" data-section>Câu chuyện</a><a href="/#simple" data-section>Đơn giản</a><a href="/#widgets" data-section>Widgets</a><a href="/#voice" data-section>Giọng nói</a><a href="/#open-source" data-section>Mã nguồn mở</a><a href="/vi/docs/" aria-current="page">Tài liệu</a><a href="/vi/blog/">Blog</a></nav>
+      <div class="site-header__actions"><a class="lang-switch" href="../../docs/library.html" hreflang="en" lang="en" aria-label="Read in English" title="English">EN</a><button class="icon-button" type="button" data-theme-toggle aria-label="Theme: system"><svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg><svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><a class="button button--quiet button--small" href="https://github.com/digitopvn/clarkcant" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="gh"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a></div>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <nav class="docs-menu" aria-label="Các trang tài liệu">
+      <p class="eyebrow docs-menu__title">Tài liệu cho nhà phát triển</p>
+      <ul>
+          <li><a href="./">Tổng quan</a></li>
+          <li><a href="api.html">REST &amp; SSE</a></li>
+          <li><a href="mcp.html">MCP</a></li>
+          <li><a href="websocket.html">WebSocket</a></li>
+          <li><a href="cli.html">CLI</a></li>
+      </ul>
+      <p class="eyebrow docs-menu__title">Hướng dẫn (Beta)</p>
+      <ul>
+          <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="stage.html">Bố cục sân khấu</a></li>
+          <li><a href="library.html" aria-current="page">Thư viện</a></li>
+          <li><a href="pointing.html">Chỉ vào và chọn theo số</a></li>
+          <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a></li>
+          <li><a href="paired-computers.html">Ghép hai máy</a></li>
+          <li><a href="memory.html">Những điều Clark nhớ</a></li>
+          <li><a href="coding-agents.html">Agent lập trình</a></li>
+          <li><a href="readme-screenshots.html">Ảnh chụp trong README</a></li>
+          <li><a href="project-commands.html">Lệnh và tệp của bạn</a></li>
+          <li><a href="browser-sign-in.html">Đăng nhập từ trình duyệt</a></li>
+          <li><a href="phone-tablet.html">Điện thoại và máy tính bảng</a></li>
+          <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
+          <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
+          <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
+          <li><a href="backups.html">Sao lưu và cập nhật</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" class="prose">
+<p class="eyebrow">Hướng dẫn (Beta)</p>
+<h1>Thư viện: tài liệu, bảng tính, thiết kế, slide và dashboard</h1>
+<p class="lede">Mọi thứ bạn và Clark tạo, ở một chỗ, với các trình sửa mà cả hai cùng dùng được. Ứng dụng đặt tiêu đề màn hình này là <strong>Artifact / Thư viện</strong>.</p>
+<p class="note"><strong>Beta.</strong> Tính năng này chỉ có trong bản chạy từ mã nguồn của nhánh <code>dev</code> đã gồm <a href="https://github.com/digitopvn/clarkcant/pull/1136" rel="noopener">Thư viện</a>. Bản ổn định chưa có, và chi tiết còn có thể thay đổi.</p>
+<p>Một số phần trong trang này cần ClarkCant 0.3.0-beta.7 trở lên. Những phần nhắc tới <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">bản cập nhật trình sửa có sẵn</a> cần bản dựng từ mã nguồn đã gồm nó. Thư viện dùng được ở cả hai bố cục.</p>
+
+<h2 id="open">Mở thư viện</h2>
+<ul>
+  <li>Gõ <code>/library</code>.</li>
+  <li>Hoặc nói hay gõ một câu ngắn, như “mở tài liệu của tôi”, “mở thư viện” hay “mở bảng tính của tôi”.</li>
+  <li>Ở <a href="stage.html">bố cục sân khấu</a>, bấm <strong>Thư viện</strong> trên thanh đầu.</li>
+</ul>
+<p>Đóng thư viện không dừng việc đang chạy.</p>
+
+<h2 id="find">Tìm một mục</h2>
+<ul>
+  <li>Chọn một loại để thu hẹp danh sách, hoặc tìm kiếm. Cách sắp xếp và tìm theo nội dung được mô tả ở <a href="index.html#library">mục Thư viện trong trang tổng quan</a>.</li>
+  <li>Tệp mở ra kèm bản xem trước, nút <strong>Tải xuống</strong> và <strong>Đến cuộc trò chuyện</strong>. Thứ làm bằng widget mở đúng chỗ của nó trong cuộc trò chuyện. Công cụ đã lưu thì được mở lên.</li>
+  <li>Nếu việc mở một mục phải chuyển sang cuộc trò chuyện khác, hãy gửi hoặc xoá bản nháp trước.</li>
+</ul>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th>Loại</th><th>Gồm những gì</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Tài liệu</strong></td><td>Kế hoạch, ghi chú và báo cáo, kể cả tệp Markdown, văn bản và PDF.</td></tr>
+    <tr><td><strong>Bảng tính</strong></td><td>Các bảng, kể cả tệp CSV và TSV.</td></tr>
+    <tr><td><strong>Canvas thiết kế</strong></td><td>Các trang khung như màn hình điện thoại, logo và poster.</td></tr>
+    <tr><td><strong>Slide</strong></td><td>Bộ slide.</td></tr>
+    <tr><td><strong>Dashboard</strong></td><td>Giao diện Clark ghép lại, có biểu đồ hoặc số liệu.</td></tr>
+    <tr><td><strong>Ứng dụng nhỏ</strong></td><td><a href="mini-apps.html#reuse">Công cụ bạn đã lưu</a>.</td></tr>
+    <tr><td><strong>Hình ảnh</strong> và <strong>Tệp khác</strong></td><td>Ảnh và mọi thứ còn lại.</td></tr>
+  </tbody>
+</table></div>
+<p>Gói bạn cài có thể thêm loại của riêng nó.</p>
+
+<h2 id="create">Tạo cái mới</h2>
+<p>Bấm một ô dưới <strong>Tạo mới</strong>, hoặc nói với Clark. Ô đó đặt phần đầu của một câu vào ô soạn tin để bạn viết tiếp rồi gửi. Ô cho tài liệu, bảng tính, canvas và slide chỉ hiện khi trình sửa tương ứng đã được cài.</p>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">bản cập nhật trình sửa có sẵn</a>, một thẻ ghi <strong>Clark đang tạo</strong> và cho thấy bước hiện tại. <strong>Huỷ</strong> dừng câu trả lời của Clark; những gì đã tạo vẫn được giữ.</p>
+
+<h2 id="editors">Các trình sửa đi kèm ClarkCant</h2>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">bản cập nhật trình sửa có sẵn</a>, trình sửa tài liệu và tệp văn bản, bảng tính, canvas thiết kế và slide đi kèm ClarkCant. Máy của bạn cài chúng khi Clark khởi động lần đầu, không cần mạng hay marketplace.</p>
+<ul>
+  <li>Gỡ bất kỳ trình nào trong <strong>Cài đặt → Tiện ích</strong>. Nó vẫn ở trạng thái đã gỡ sau khi khởi động lại và cập nhật, và bạn khôi phục được ngay tại đó.</li>
+  <li>Cập nhật ClarkCant sẽ cập nhật các trình bạn còn giữ, và những gì bạn đã làm vẫn còn.</li>
+  <li>Nếu <a href="index.html#approvals">thiết lập duyệt</a> của bạn yêu cầu hỏi trước mọi thao tác, việc cài hoặc cập nhật một trình sửa sẽ nằm trong hộp thư chờ bạn trả lời.</li>
+  <li>Để không cài trình nào, khởi động ClarkCant với <code>CC_BUILTIN_PACKAGES=off</code>. Trình đã cài vẫn còn cho tới khi bạn gỡ.</li>
+</ul>
+<p>Trước bản cập nhật đó, bạn phải tự cài gói của từng trình sửa.</p>
+
+<h2 id="documents">Tài liệu</h2>
+<ul>
+  <li>Sửa tiêu đề, đoạn văn, danh sách, bảng, trích dẫn và mã theo từng khối, có dàn ý ở bên cạnh. Mở được tệp tối đa 1 MiB.</li>
+  <li><strong>Phiên bản:</strong> lấy lại bản trước bằng <strong>Hoàn tác bản vừa rồi</strong> hoặc <strong>Khôi phục</strong> ở từng phiên bản. Tám bản gần nhất được liệt kê.</li>
+  <li><strong>Bình luận</strong> đi theo đoạn chữ được bình luận, và báo khi đoạn đó không còn. Bình luận chỉ là ghi chú; nó không cho Clark thêm quyền làm gì.</li>
+  <li><strong>Nhờ Clark</strong> viết lại, viết thêm hoặc bình luận. Thay đổi vào văn bản hiện chữ cũ bị gạch ngang cho tới khi bạn bấm <strong>Giữ bản mới</strong> hoặc <strong>Hoàn tác</strong>.</li>
+  <li><strong>Xuất</strong> ra Markdown hoặc văn bản thuần. Với <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">bản cập nhật trình sửa có sẵn</a>, xuất được cả PDF và Word. Chưa có đường dẫn chia sẻ.</li>
+  <li>Cũng trong bản cập nhật đó, <strong>Chèn bảng tính</strong> chép một tệp CSV hoặc TSV vào thành bảng, kèm một dòng ghi tên tệp. Đó là bản chép, không phải liên kết trực tiếp, tối đa 40 hàng và 8 cột. Bảng có số liệu hiện được thành biểu đồ rồi đổi lại.</li>
+</ul>
+<p>PDF khổ A4, tối đa 100 trang. Mỗi trang là một hình, bên trên có cùng nội dung chữ ở dạng ẩn để bạn vẫn chọn và tìm được.</p>
+
+<h2 id="sheets">Bảng tính</h2>
+<ul>
+  <li>Nhập CSV hoặc TSV rồi xuất lại. Không hỗ trợ XLSX của Excel.</li>
+  <li>Dùng công thức, tối đa tám trang tính, định dạng số và biểu đồ cột. Clark điền được một vùng, và bạn chọn giữ lại hoặc hoàn tác.</li>
+  <li>Với <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">bản cập nhật trình sửa có sẵn</a>, <strong>Lọc</strong> chỉ ẩn bớt hàng (tệp xuất và biểu đồ vẫn dùng mọi hàng), còn Clark để được một ghi chú ngắn cạnh bảng, kèm nút xem các ô và bỏ qua.</li>
+  <li>Tệp xuất chứa giá trị đã tính, không chứa công thức. Chữ mà ứng dụng bảng tính khác có thể chạy như công thức được ghi thành chữ thường.</li>
+  <li>Tải tối đa 25.000 ô, 64 cột và 5.000 hàng, từ tệp không quá 8 MiB.</li>
+</ul>
+
+<h2 id="designs">Canvas thiết kế và slide</h2>
+<ul>
+  <li><strong>Canvas thiết kế:</strong> các trang khung gồm hình chữ nhật, hình elip, chữ và nút, có biến thể, bình luận ghim và bảng thuộc tính. Trình chiếu, hoặc xuất một khung hay một trang ra PNG. Với <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">bản cập nhật trình sửa có sẵn</a>, xuất được cả SVG.</li>
+  <li><strong>Slide:</strong> bố cục tiêu đề, gạch đầu dòng và trích dẫn, ghi chú cho người trình bày, giao diện tối hoặc sáng. Trình chiếu, hoặc xuất PDF, một slide ra PNG, hay cả bộ ra Markdown. Trong PDF mỗi trang là một hình nên không chọn được chữ.</li>
+</ul>
+<p>Nhờ Clark, hoặc tự sửa bằng bàn phím, chuột hay cảm ứng. Các phiên bản là tệp trên máy của bạn, và hai trình sửa này không xin quyền mạng hay quyền nào khác.</p>
+
+<h2 id="dashboards">Dashboard</h2>
+<p>Dashboard do chính ứng dụng vẽ nên không cần cài gì. Bấm <strong>Trình chiếu</strong> để trình bày, <strong>Xuất số liệu (CSV)</strong> để lưu các con số, hoặc <strong>Cập nhật số liệu</strong> để đặt một yêu cầu lấy số mới vào ô soạn tin rồi bạn gửi.</p>
+
+<h2 id="exports">Tệp SVG hoặc Word đã lưu chứa được gì</h2>
+<p>Máy của bạn kiểm tra hai loại tệp này trước khi cho lưu, để việc mở tệp không chạy và không tải gì cả.</p>
+<ul>
+  <li><strong>SVG</strong> là hình vẽ tĩnh: hình khối, đường nét, chữ, dải màu, cắt xén và mặt nạ. Không có mã script, ảnh nhúng, liên kết hay thứ gì tải từ nơi khác. Tệp ghi tên phông chữ chứ không mang theo phông, nên trên máy không có phông đó hình có thể hơi khác.</li>
+  <li><strong>Word</strong> chứa tiêu đề, đoạn văn, danh sách, bảng và mỗi biểu đồ dưới dạng hình kèm số liệu của nó. Không có macro, trường (field) hay liên kết tới thứ gì bên ngoài tệp.</li>
+</ul>
+<p>Cả hai là bản sao để bạn lưu. Bạn không đính kèm lại chúng vào tin nhắn được, và Clark không đọc chúng. Muốn làm tiếp, hãy mở tài liệu hoặc canvas trong Thư viện.</p>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="brand" href="../../"><span class="orb-mark" aria-hidden="true"></span><span class="brand__name">Clark<span>Cant</span></span></a>
+      <nav aria-label="Footer">
+        <a href="../../">Trang chủ</a>
+        <a href="https://github.com/digitopvn/clarkcant" rel="noopener">GitHub</a>
+        <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/conformance-traceability.md" rel="noopener">Sổ trạng thái (tiếng Anh)</a>
+        <a href="https://github.com/digitopvn/clarkcant/blob/main/LICENSE" rel="noopener">Apache-2.0</a>
+      </nav>
+      <p class="site-footer__note">Xây trên chuẩn mở, để mọi ứng dụng hay công cụ AI đều nói chuyện được với cùng một Clark.</p>
+    </div>
+  </footer>
+</body>
+</html>

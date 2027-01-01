@@ -55,6 +55,8 @@
       <p class="eyebrow docs-menu__title">Hướng dẫn (Beta)</p>
       <ul>
           <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="stage.html">Bố cục sân khấu</a></li>
+          <li><a href="library.html">Thư viện</a></li>
           <li><a href="pointing.html">Chỉ vào và chọn theo số</a></li>
           <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a></li>
           <li><a href="paired-computers.html">Ghép hai máy</a></li>
@@ -67,7 +69,6 @@
           <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a></li>
           <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a></li>
           <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a></li>
-  <li><a href="backups.html">Sao lưu và cập nhật</a>: sao chép dữ liệu, khôi phục và cập nhật an toàn.</li>
           <li><a href="backups.html">Sao lưu và cập nhật</a></li>
       </ul>
     </nav>
@@ -98,11 +99,13 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p>Các trang ngắn về những việc bạn có thể thử trong bản chạy từ mã nguồn của nhánh <code>dev</code>. Bản ổn định chưa có các tính năng này.</p>
 <ul>
   <li><a href="canvas.html">Canvas</a>: đặt kết quả và ghi chú cạnh nhau, rồi tìm lại.</li>
+  <li><a href="stage.html">Bố cục sân khấu</a>: Orb ở giữa, kết quả xung quanh và chat ở bên cạnh.</li>
+  <li><a href="library.html">Thư viện</a>: tài liệu, bảng tính, thiết kế, slide, dashboard và trình sửa của chúng.</li>
   <li><a href="pointing.html">Chỉ vào và chọn theo số</a>: nói “cái bên trái”, hoặc đánh số mọi thứ trên màn hình.</li>
   <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a>: sửa bảng và phép tính, rồi dùng lại với dữ liệu khác.</li>
   <li><a href="paired-computers.html">Ghép hai máy</a>: chạy việc trên máy phù hợp.</li>
   <li><a href="memory.html">Những điều Clark nhớ</a>: xem, sửa và xoá, hoặc để Clark tự ghi nhớ.</li>
-  <li><a href="coding-agents.html">Agent lập trình</a>: giao việc cho Claude Code hoặc Codex và xem lại thay đổi.</li>
+  <li><a href="coding-agents.html">Agent lập trình</a>: giao việc cho Claude Code, Codex hoặc Antigravity và xem lại thay đổi.</li>
   <li><a href="readme-screenshots.html">Ảnh chụp trong README</a>: chụp trang web của dự án rồi xem lại dưới dạng bản nháp.</li>
   <li><a href="project-commands.html">Lệnh và tệp của bạn</a>: giữ lệnh trong thư mục dự án.</li>
   <li><a href="browser-sign-in.html">Đăng nhập từ trình duyệt</a>: dùng Clark trên máy chủ hoặc máy không có màn hình.</li>
@@ -110,6 +113,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li><a href="from-your-computer.html">Đưa nội dung từ máy vào</a>: phần đang chọn, tệp, ảnh chụp và một phần màn hình.</li>
   <li><a href="orb-tray.html">Khay trên Orb và tắt tiếng</a>: nói về tệp khi chat đang đóng, hoặc để Clark im lặng.</li>
   <li><a href="photo-service.html">Chỉnh ảnh bằng dịch vụ</a>: xóa vật thể trên ảnh phức tạp.</li>
+  <li><a href="backups.html">Sao lưu và cập nhật</a>: sao chép dữ liệu, khôi phục và cập nhật an toàn.</li>
 </ul>
 
 <h2 id="local-photo-drafts">Chỉnh ảnh PNG trước khi thiết lập (Beta)</h2>
@@ -341,6 +345,9 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li><code>/canvas</code> (Beta) mở <a href="canvas.html">canvas</a>. <code>/canvas beside</code> vẫn để chat bên cạnh, <code>/canvas add</code> đặt kết quả mới nhất lên canvas, còn <code>/canvas &lt;từ khoá&gt;</code> tìm một mục trên đó.</li>
   <li><code>/tools</code> (Beta) mở <a href="mini-apps.html#reuse">các công cụ đã lưu</a>, <code>/tools &lt;tên&gt;</code> mở một công cụ, còn <code>/tools save</code> lưu mini-app đang mở, hoặc mini-app mới nhất, thành công cụ.</li>
   <li><code>/tray</code> (Beta) dùng cho <a href="orb-tray.html#change">những gì đi cùng tin nhắn tiếp theo</a>: <code>/tray attach</code>, <code>/tray remove 2</code>, <code>/tray pin 1</code> hoặc <code>/tray clear</code>.</li>
+  <li><code>/layout</code> (Beta, ClarkCant 0.3.0-beta.7 trở lên) mở phần chọn bố cục, còn <code>/layout stage</code> hay <code>/layout classic</code> chuyển sang <a href="stage.html">bố cục đó</a>.</li>
+  <li><code>/library</code> (Beta, cùng các phiên bản đó) mở <a href="library.html">Thư viện</a>.</li>
+  <li><code>/agents</code> (trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">thẻ agent và xem từng dòng</a>) mở <a href="coding-agents.html#view">màn hình agent lập trình</a>.</li>
   <li><code>/policy</code> (trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/issues/1254">tính năng nhớ quyền</a>) liệt kê các <a href="#saved-permissions">quyền đã nhớ</a>, mỗi quyền có nút <strong>Thu hồi</strong>.</li>
   <li><code>/usage</code> (trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/issues/713" rel="noopener">lệnh xem mức dùng</a>) hiện <a href="#usage">mức dùng và giới hạn của nhà cung cấp</a>.</li>
   <li><code>/improvements</code> (trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/issues/527" rel="noopener">đề xuất cải thiện</a>) liệt kê <a href="#improvements">việc gì hay trục trặc và nên đổi gì</a>.</li>
@@ -355,7 +362,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li><code>/skills</code> (trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/pull/1288" rel="noopener">phiên bản kỹ năng</a>) liệt kê <a href="#skill-versions">các kỹ năng bạn đang giữ phiên bản</a>.</li>
 </ul>
 <p>Lệnh gõ ở giữa câu chỉ là chữ thường. Lệnh không được gửi tới model. Xem <a href="api.html#provider-sign-in">các route đăng nhập provider</a>.</p>
-<p>Trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/pull/1277" rel="noopener">các lệnh về khả năng</a>, một câu trọn vẹn như “xem việc đang chạy”, “xem việc tự động” hoặc “mở dự án”, gõ hay nói, sẽ lấy đúng danh sách đó mà không hỏi model AI. Với lệnh terminal, câu “mở terminal” đứng một mình làm đúng việc của <code>/terminal</code>. Câu dài hơn, hoặc có tệp đính kèm, được gửi cho Clark như bình thường. Thẻ cho thấy tình trạng tại lúc bạn hỏi; hãy hỏi lại để có thẻ mới.</p>
+<p>Trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/pull/1277" rel="noopener">các lệnh về khả năng</a>, một câu trọn vẹn như “xem việc đang chạy”, “xem việc tự động” hoặc “mở dự án”, gõ hay nói, sẽ lấy đúng danh sách đó mà không hỏi model AI. Với lệnh terminal, câu “mở terminal” đứng một mình làm đúng việc của <code>/terminal</code>. Câu dài hơn, hoặc có tệp đính kèm, được gửi cho Clark như bình thường. Thẻ cho thấy tình trạng tại lúc bạn hỏi; hãy hỏi lại để có thẻ mới. Từ ClarkCant 0.3.0-beta.7, “mở tài liệu của tôi” và “đổi sang bố cục sân khấu” cũng hoạt động như vậy; trong bản dựng có thẻ agent và xem từng dòng thì cả “xem agent” cũng thế.</p>
 <h3 id="capabilities">Thứ có thể giúp</h3>
 <p>Gõ <code>/capabilities calendar</code>, hoặc <code>/capabilities</code> để liệt kê những gì đang biết. Trong terminal, dùng <a href="cli.html#commands"><code>clarkcant capabilities</code></a>. Clark cũng có thể tự hỏi câu này. Câu trả lời gồm các khả năng đã đăng ký, công cụ sẵn có của Clark, gói đã cài và dịch vụ chúng chạy, kỹ năng và tiện ích mở rộng đã cài, dự án đã lập chỉ mục trong thư mục được phép, trợ lý lập trình đã cài trên máy này, và những gì máy đã ghép cặp cho biết sẽ chạy giúp bạn. Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1279" rel="noopener">hỗ trợ kênh và nguồn tín hiệu</a>, câu trả lời còn gồm các gói chưa cài mà thư mục gói đã cấu hình của bạn liệt kê. Mỗi mục ghi rõ đã sẵn sàng hay chưa. Danh sách này không cấp quyền, không bật, không kết nối và không cài đặt gì.</p>
 <p>Giới hạn: việc khớp dựa trên từ. Nó bỏ qua chữ hoa thường và dấu tiếng Việt, nhưng không dịch và không hiểu nghĩa. Thẻ hiện tối đa 40 mục và cho biết còn bao nhiêu mục nữa. Thẻ cũng báo khi một nguồn không trả lời kịp, nên danh sách có thể thiếu. Nếu không có bản cập nhật đó, Marketplace và các danh bạ khác không được tìm. Internet, các công cụ dòng lệnh khác, cũng như plugin hay skill bên trong một agent khác đều không được tìm.</p>
@@ -699,7 +706,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
 <p id="package-source-on-approval">Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/issues/1254">bản cập nhật nguồn gói</a>, yêu cầu duyệt cài đặt trong hộp thư cho biết nguồn thư mục nào liệt kê gói (<strong>Nguồn liệt kê</strong>). Nếu gói đã cài nhưng một số quyền nó xin còn đang chờ, kết quả có nút <strong>Xem lại quyền</strong> để mở các quyền đó trong hộp thư. Trước khi bạn duyệt, gói chạy mà không có chúng.</p>
 
 <h2 id="library">Thư viện</h2>
-<p>Chọn <strong>Thư viện</strong> để xem những gì bạn và Clark đã tạo hoặc thêm vào, như công cụ đã lưu, tệp và widget.</p>
+<p>Thư viện cho thấy những gì bạn và Clark đã tạo hoặc thêm vào, như tài liệu, bảng tính, công cụ đã lưu, tệp và widget. Mở bằng <code>/library</code> hoặc nói “mở thư viện”. Ở bố cục sân khấu, thanh đầu còn có nút <strong>Thư viện</strong>. Xem <a href="library.html">hướng dẫn Thư viện</a> (Beta).</p>
 <p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1274" rel="noopener">tính năng sắp xếp và tìm theo nội dung</a>:</p>
 <ul>
   <li><strong>Sắp xếp</strong> theo <strong>Mới sửa trước</strong> hoặc <strong>Theo tên</strong>.</li>
