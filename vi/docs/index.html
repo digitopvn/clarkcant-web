@@ -351,6 +351,7 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li><code>/memory</code> mở phần Bộ nhớ trong Cài đặt.</li>
   <li><code>/terminal</code> (trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/pull/1286" rel="noopener">lệnh terminal và giọng nói</a>) mở <a href="#terminal">shell ngay trong cuộc trò chuyện</a> tại thư mục cá nhân (home), còn <code>/terminal &lt;thư mục&gt;</code> mở tại thư mục đó. Đường dẫn tương đối được tính từ thư mục cá nhân. Chỉ lệnh do chính bạn gõ hoặc nói mới mở được; chương trình hay client khác bị từ chối.</li>
   <li><code>/voice</code> (trong cùng bản dựng) bật giọng nói.</li>
+  <li><code>/skills</code> (trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/pull/1288" rel="noopener">phiên bản kỹ năng</a>) liệt kê <a href="#skill-versions">các kỹ năng bạn đang giữ phiên bản</a>.</li>
 </ul>
 <p>Lệnh gõ ở giữa câu chỉ là chữ thường. Lệnh không được gửi tới model. Xem <a href="api.html#provider-sign-in">các route đăng nhập provider</a>.</p>
 <p>Trong bản dựng có <a href="https://github.com/digitopvn/clarkcant/pull/1277" rel="noopener">các lệnh về khả năng</a>, một câu trọn vẹn như “xem việc đang chạy”, “xem việc tự động” hoặc “mở dự án”, gõ hay nói, sẽ lấy đúng danh sách đó mà không hỏi model AI. Với lệnh terminal, câu “mở terminal” đứng một mình làm đúng việc của <code>/terminal</code>. Câu dài hơn, hoặc có tệp đính kèm, được gửi cho Clark như bình thường. Thẻ cho thấy tình trạng tại lúc bạn hỏi; hãy hỏi lại để có thẻ mới.</p>
@@ -395,9 +396,37 @@ node apps/cli/src/main.ts ask "how do I connect Cursor to you?"</code></pre>
   <li>Một lần hỏng đơn lẻ không bao giờ được nêu. Bốn điều đầu cần ít nhất 3 trường hợp như vậy trong tối thiểu 5 lần, và chiếm từ 30%. Đề xuất về phê duyệt cần ít nhất 5 lần đồng ý, chiếm từ 80% số lần được hỏi. Câu hỏi bạn để hết hạn, hoặc bị rút cùng tác vụ của nó, vẫn tính là đã hỏi.</li>
   <li>Lần chạy bạn đã dừng, và lần chạy không rõ kết quả, không được tính. Đề xuất về phê duyệt không xét lệnh, cũng không xét công cụ đã có quyền được nhớ.</li>
   <li>Tối đa 10 đề xuất. Công cụ được gọi theo định danh của nó.</li>
-  <li>Đây chỉ là đề xuất. Không có gì bị đổi, được cài hay được cấp quyền, thẻ không có nút nào, và bạn chưa bỏ qua được một đề xuất.</li>
+  <li>Đây chỉ là đề xuất. Việc đọc danh sách không đổi, không cài và không cấp quyền gì, thẻ không có nút nào, và bạn chưa bỏ qua được một đề xuất. Ở một số bản dựng, bạn có thể <a href="#improvements-work">nhờ Clark làm một mục</a>.</li>
   <li>Cuộc trò chuyện không lưu danh sách. Thẻ đọc lại mỗi lần được hiển thị, nên khác với các thẻ lệnh khác, nó cho thấy bản ghi hiện tại của Clark.</li>
   <li>Chưa xét: khả năng còn thiếu, việc chuyển sang model hay công cụ khác, ngữ cảnh bị thiếu, chi phí, tốc độ và định tuyến, cũng như ngữ cảnh dùng chung giữa các trợ lý lập trình.</li>
+</ul>
+<h3 id="improvements-work">Nhờ Clark làm một đề xuất (bản thử nghiệm)</h3>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1288" rel="noopener">việc làm theo đề xuất</a>, mỗi mục trên thẻ <code>/improvements</code> ghi sẵn dòng cần gõ: <code>/improvements work &lt;id&gt;</code>. Lệnh này tạo một task trên chính mã của ClarkCant. Worker nền của Clark làm trên bản sao và nhánh riêng từ bản clone của bạn, được dặn sửa kèm test rồi mở <strong>pull request nháp</strong>, và báo kết quả trong cuộc trò chuyện. Con người xem lại và merge.</p>
+<ul>
+  <li>Chỉ bạn mới bắt đầu được, bằng tin nhắn của chính mình. Chương trình hay client khác đọc được danh sách nhưng không làm gì được với nó.</li>
+  <li>Cần đúng một bản clone của <code>digitopvn/clarkcant</code>, đã được lập chỉ mục và nằm trong thư mục được phép. Mỗi đề xuất có tối đa một task đang mở.</li>
+  <li>Lệnh của task theo chính sách thực thi của bạn. Lệnh <code>git</code> và <code>gh</code> bị giới hạn: commit và đọc cục bộ, push nhánh của chính nó, và mở pull request nháp có nêu tên đề xuất. Việc đổi cấu hình hoặc remote và chạy lệnh qua shell hay wrapper bị từ chối.</li>
+  <li>Nếu chính sách hoặc thông tin đăng nhập GitHub của bạn không cho push thì không có pull request, và lần chạy nói rõ điều đó.</li>
+</ul>
+<p class="note"><strong>Rào chắn lệnh không phải sandbox.</strong> Script hay test do agent viết có thể chạy bất cứ gì, nên hãy bật branch protection cho repository. Chính nó mới chặn được việc merge hay phát hành.</p>
+<p>Chưa có: nút trên thẻ, giao việc cho công cụ viết mã đã cài, Clark tự kiểm chứng pull request tồn tại và có kết quả test, theo dõi CI và review, và phát hành.</p>
+<h3 id="skill-versions">Giữ các phiên bản của một kỹ năng (bản thử nghiệm)</h3>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1288" rel="noopener">phiên bản kỹ năng</a>, bạn có thể dùng thử nội dung mới cho một kỹ năng và quay lại nếu nó kém hơn. Tệp của kỹ năng không bao giờ bị ghi đè: Clark đọc bản dùng thử hoặc bản đã áp dụng từ một bản sao. Nếu bạn tự sửa tệp, Clark dùng đúng tệp của bạn cho tới khi bạn theo dõi lại nó.</p>
+<p>Bắt đầu từ terminal của chính bạn bằng <a href="cli.html#commands"><code>clarkcant skills</code></a>:</p>
+<ol>
+  <li><code>clarkcant skills track &lt;tên&gt;</code> ghi lại nội dung đang dùng.</li>
+  <li><code>clarkcant skills propose &lt;tên&gt; &lt;tệp&gt;</code> thêm nội dung mới của bạn thành một bản ứng viên. Clark không tự viết bản ứng viên.</li>
+  <li><code>clarkcant skills evaluate &lt;tên&gt; &lt;bản&gt; &lt;suite.json&gt;</code> chạy <a href="api.html#skill-revisions">các trường hợp kiểm thử</a> của bạn trên cả hai nội dung bằng model của node, không dùng công cụ. Việc này tốn token, và tổng mức dùng được hiện theo từng kỹ năng.</li>
+  <li>Khi ít nhất một trường hợp tốt hơn và không trường hợp nào kém đi, hãy dùng thử bản ứng viên. Sau khi đã dùng đủ, hãy áp dụng nó.</li>
+</ol>
+<p><code>/skills</code> hiện từng kỹ năng đang theo dõi cùng các nút dùng được lúc đó: <strong>Dùng thử</strong>, <strong>Áp dụng</strong>, <strong>Dừng thử</strong>, <strong>Quay lại bản trước</strong> và <strong>Vừa bị sai</strong>.</p>
+<ul>
+  <li>Chỉ bạn đổi được phiên bản đang dùng. Ngoại lệ duy nhất là hoàn lại bản bị lỗi.</li>
+  <li>Bản dùng thử cần ít nhất 5 lần dùng, với không quá 20% bị lỗi, thì bạn mới áp dụng được.</li>
+  <li>Một câu trả lời hoàn tất có dùng kỹ năng được tính là một lần dùng. Nó chỉ bị tính là lỗi khi bạn bấm <strong>Vừa bị sai</strong>. Từ 2 lỗi trở lên và chiếm hơn 20% trong 20 lần dùng gần nhất thì bản dùng thử bị dừng, hoặc bản đã áp dụng được đổi về bản bạn duyệt trước đó, và Clark báo cho bạn.</li>
+  <li>Bản ứng viên nhắc tới công cụ, máy chủ web hay đường dẫn tệp mới thì danh sách đó được hiện ra. Bấm <strong>Dùng thử</strong> hoặc <strong>Áp dụng</strong> là bạn đồng ý đúng những mục ấy; trong terminal, thêm <code>--allow-new-reach</code>. Khi danh sách quá dài để hiện trên thẻ, hãy dùng terminal. Clark đọc các mục này từ nội dung, nên đây không phải sandbox.</li>
+  <li>Sau khi <strong>Quay lại bản trước</strong>, bản vừa bỏ không được đề nghị lại.</li>
+  <li>Lần dùng trong việc nền, và tệp kỹ năng được đọc qua lệnh shell, không được tính.</li>
 </ul>
 <h2 id="automations">Lịch chạy và phạm vi của việc tự động</h2>
 <p id="calendar-schedules">Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1278" rel="noopener">lịch theo ngày giờ</a>, ngoài hẹn sau vài phút, hẹn một lần hoặc lặp theo khoảng thời gian, bạn còn có thể hẹn theo giờ trong ngày. Hãy thử “8 giờ sáng các ngày trong tuần, nhắc mình kiểm tra bản build.” Clark lưu quy tắc kèm múi giờ của bạn và hỏi lại nếu chưa biết múi giờ.</p>
