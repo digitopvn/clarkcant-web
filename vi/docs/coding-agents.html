@@ -55,6 +55,8 @@
       <p class="eyebrow docs-menu__title">Hướng dẫn (Beta)</p>
       <ul>
           <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="stage.html">Bố cục sân khấu</a></li>
+          <li><a href="library.html">Thư viện</a></li>
           <li><a href="pointing.html">Chỉ vào và chọn theo số</a></li>
           <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a></li>
           <li><a href="paired-computers.html">Ghép hai máy</a></li>
@@ -117,6 +119,25 @@
 <p>Khi agent đang làm, danh sách việc đang chạy, thẻ của nó trên canvas và điện thoại hiện dòng cuối nó viết, đặt trong dấu trích kèm tên agent. Đó là lời của agent, không phải của Clark.</p>
 <p id="read-runs">Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1293" rel="noopener">bản cập nhật điều khiển và an toàn</a>, bạn có thể hỏi Clark một agent lập trình do Clark chạy đã được giao gì, làm gì, nói gì hay đổi gì. Clark trả lời từ bản ghi của chính nó về các lần chạy đó, nêu lần chạy, che bí mật và trình bày đó là báo cáo của agent, chưa được kiểm chứng. Phiên không do Clark khởi động không được đọc. Từ danh sách việc đang chạy trên thanh đầu, bạn mở được cuộc trò chuyện nơi việc đó được yêu cầu.</p>
 
+<h2 id="cards">Theo dõi agent đang làm</h2>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">thẻ agent và xem từng dòng</a>, <a href="stage.html">bố cục sân khấu</a> hiện cạnh Orb một thẻ cho mỗi agent lập trình đang làm hoặc đang chờ.</p>
+<ul>
+  <li>Thẻ ghi tên agent, dự án và nhánh, trạng thái, việc bạn đã giao, và chỉ những gì agent báo lại: số bước đã xong, các tệp đã đổi trong bản sao, và lệnh đang chạy hoặc dòng cuối nó viết.</li>
+  <li><strong>Dừng</strong> trên thẻ chỉ kết thúc đúng việc đó. Nút Dừng ở thanh lệnh là một nút khác: nó dừng việc của cuộc trò chuyện.</li>
+  <li><strong>Nhắn riêng</strong> đặt phần đầu của một câu vào ô soạn tin. Bạn viết tiếp rồi gửi.</li>
+  <li>Một dòng dưới Orb cho biết có bao nhiêu agent đang làm và, khi có việc phải chờ, việc nào làm trước. Một bảng liệt kê các agent có trên máy và mức tự do của lượt tiếp theo.</li>
+  <li>Thẻ biến mất khi việc kết thúc, và cuộc trò chuyện cho biết việc kết thúc thế nào. Ở cửa sổ hẹp, một nút <strong>Xem agent</strong> thay cho các thẻ.</li>
+</ul>
+
+<h2 id="view">Mở màn hình chi tiết của agent</h2>
+<p>Cũng trong các bản dựng đó, chọn <strong>Chi tiết</strong> trên thẻ, gõ <code>/agents</code>, hoặc nói “xem agent”. Màn hình này mở được ở cả hai bố cục.</p>
+<ul>
+  <li>Màn hình cho biết bạn đã yêu cầu gì và lúc nào, dự án và nhánh bắt đầu, agent đã chạy bao lâu, được phép làm gì, và các bước của nó.</li>
+  <li><strong>Hoạt động</strong> liệt kê những gì agent đã làm và viết. <strong>Thay đổi</strong> liệt kê các tệp đã đổi kèm số dòng thêm và bớt. <strong>Kết quả lệnh</strong> cho thấy các lệnh in ra gì. Để đọc từng dòng đã đổi, dùng <a href="#line">màn xem từng dòng</a>.</li>
+  <li>Bạn mở được thư mục của bản sao, nhắn cho agent của cuộc trò chuyện này khi nó còn chạy, hoặc dừng nó. Đóng màn hình không dừng gì cả.</li>
+  <li>Màn hình chỉ cho thấy những gì agent báo lại. Claude Code chỉ báo kết quả của một lệnh khi lệnh kết thúc, và ở mức <strong>Có giới hạn</strong> thì không báo lệnh hay bước nào. Mỗi lần chạy giữ 400 mục gần nhất.</li>
+</ul>
+
 <h2 id="review">Xem đúng phần thay đổi</h2>
 <ol>
   <li>Ở kết quả, chọn <strong>Đối chiếu phiên bản Git</strong>. Clark kiểm tra bản sao còn khớp với lúc agent làm xong hay không.</li>
@@ -126,6 +147,21 @@
 <p>Mỗi lần xem lại gắn với đúng một thay đổi, tối đa 128 KiB. Nếu sau đó tệp đổi, nhận xét được ghi là dành cho bản trước. Việc xem lại không bao giờ sửa dự án của bạn.</p>
 
 <p id="review-additions">Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1255">bản cập nhật phần bổ sung khi review</a>, agent review còn được cho biết những gì bạn đã bổ sung trong lúc công việc đang chạy, chẳng hạn “Thêm cả unit test”, để nó không coi phần đó là việc không ai yêu cầu. Agent review nhận nội dung này theo cách Clark diễn đạt, không phải nguyên văn lời bạn, và được biết phần nào agent làm việc đã xác nhận, phần nào mới chỉ được gửi đi. Chỉ dẫn bị từ chối, hoặc bị giữ lại vì chứa bí mật, không được chuyển tiếp.</p>
+
+<h2 id="line">Chỉ vào một dòng rồi nói bạn muốn gì</h2>
+<p>Trong bản dựng từ mã nguồn có <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">thẻ agent và xem từng dòng</a>, sau khi <strong>Đối chiếu phiên bản Git</strong>, chọn <strong>Xem và chỉ từng dòng</strong>.</p>
+<ol>
+  <li>Thay đổi mở ra ở dạng <strong>Song song</strong> hoặc <strong>Gộp một cột</strong>. Cửa sổ hẹp bắt đầu bằng dạng gộp.</li>
+  <li>Chỉ một dòng bằng chuột, hoặc bằng phím mũi tên rồi <kbd>Enter</kbd>.</li>
+  <li>Nói hoặc gõ một câu có chữ “dòng này”, như “dòng này làm gì?” hay “đổi tên biến ở dòng này”.</li>
+  <li>Một vài câu hỏi đơn giản, như “dòng này làm gì?”, được gửi thẳng cho Clark. Với câu khác, trước hết Clark nhắc lại nó hiểu bạn đang chỉ dòng nào và muốn gì. Chọn <strong>Đúng, sửa đi</strong> hoặc <strong>Không phải dòng này</strong>, hoặc nói đúng hay không. Yêu cầu chỉ tới Clark sau khi bạn đồng ý.</li>
+</ol>
+<ul>
+  <li>Câu hỏi chờ khoảng hai phút, và chỉ khi nó vẫn là mục cuối trong cuộc trò chuyện. Những chữ như “dừng” hay “thôi” không bao giờ được coi là câu trả lời.</li>
+  <li>Muốn đổi dòng đó, hãy chỉ gửi lời. Yêu cầu sửa có đính kèm tệp, hoặc gửi bằng <code>/background</code>, sẽ bị từ chối.</li>
+  <li>Dòng được chỉ thuộc về đúng một phiên bản của thay đổi. Nếu thay đổi đã khác lúc bạn mở, không có gì được làm: chọn <strong>Tải lại</strong> rồi chỉ lại. Đóng màn hình thì Clark quên dòng đó.</li>
+  <li>Chỉ bạn mới chỉ được dòng; chương trình khác bị từ chối. Giới hạn 32 KiB của bản vá cũng áp dụng ở đây.</li>
+</ul>
 
 <h2 id="bring">Đưa thay đổi vào dự án</h2>
 <p>Những gì agent làm chưa nằm trong thư mục của bạn cho tới khi bạn đưa vào. Hãy nhờ Clark, hoặc ở kết quả chọn <strong>Dùng thay đổi này trong dự án</strong>. Bạn thấy từng tệp đã đổi và bỏ bớt được.</p>
@@ -148,6 +184,7 @@
 <ul>
   <li>Tính năng này được thử với bản giả lập của hai agent và lời nói đã chép thành chữ. Các bài thử chưa chạy việc nào bằng Claude Code hoặc Codex đã đăng nhập, và chưa bao gồm Windows.</li>
   <li>Agent dùng tài khoản của chính nó, nên mức dùng được tính ở đó.</li>
+  <li>Thay đổi bạn xác nhận bằng “dòng này” chưa được thử với model thật: các bài thử dùng bản giả lập viết sẵn.</li>
 </ul>
     </main>
   </div>

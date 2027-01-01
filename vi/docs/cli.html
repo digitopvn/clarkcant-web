@@ -55,6 +55,8 @@
       <p class="eyebrow docs-menu__title">Hướng dẫn (Beta)</p>
       <ul>
           <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="stage.html">Bố cục sân khấu</a></li>
+          <li><a href="library.html">Thư viện</a></li>
           <li><a href="pointing.html">Chỉ vào và chọn theo số</a></li>
           <li><a href="mini-apps.html">Mini-app và công cụ đã lưu</a></li>
           <li><a href="paired-computers.html">Ghép hai máy</a></li>
@@ -216,6 +218,8 @@ npm publish ./my-widget/dist/my-widget-0.1.0.tgz</code></pre>
 node packages/widget-cli/src/cli.ts widget pack examples/reference-apps/text-editor</code></pre>
 </div>
 
+<p id="document-editor">Các bản dựng mới từ mã nguồn thêm vào gói này một widget thứ hai, <a href="library.html#documents">trình sửa tài liệu</a> viết bằng Markdown, có bình luận và phiên bản. Với <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">bản cập nhật trình sửa có sẵn</a>, gói <a href="library.html#editors">đi kèm ClarkCant</a> và trình sửa tài liệu xuất được cả PDF và Word.</p>
+
 <h2 id="reference-spreadsheet">Ứng dụng mẫu: bảng tính</h2>
 <p><code>examples/reference-apps/spreadsheet</code> là widget hoàn chỉnh thứ hai chỉ dựng trên các hợp đồng widget công khai: một facet UI cách ly và không có service. Nó làm việc với một tệp, giữ một bảng lớn trong giới hạn, tự mô tả cho Clark và áp dụng một thay đổi do Clark chọn.</p>
 <ul>
@@ -235,6 +239,15 @@ node packages/widget-cli/src/cli.ts widget pack examples/reference-apps/text-edi
 <button class="code__copy" type="button" data-copy data-copied-label="Đã chép" data-failed-label="Hãy chọn và chép">Sao chép</button>
 <pre><code>node packages/widget-cli/src/cli.ts widget test examples/reference-apps/spreadsheet
 node packages/widget-cli/src/cli.ts widget pack examples/reference-apps/spreadsheet</code></pre>
+</div>
+
+<p id="sheet-additions">Các bản dựng mới từ mã nguồn bổ sung vào danh sách trên: <code>ROUND</code>, tham chiếu sang trang tính khác, tối đa tám trang tính, thao tác điền Clark đề xuất được và biểu đồ. Với <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">bản cập nhật trình sửa có sẵn</a>, có thêm bộ lọc và ghi chú ngắn Clark để lại được, và gói đi kèm ClarkCant với id <code>com.clarkcant.reference.spreadsheet</code>.</p>
+
+<h2 id="reference-studio">Ứng dụng mẫu: canvas thiết kế và slide</h2>
+<p><code>examples/reference-apps/studio</code> có hai trình sửa, <a href="library.html#designs">canvas thiết kế và slide</a>. Cả hai giữ phiên bản dưới dạng tệp trên node của bạn, không dùng mạng và không xin quyền nào. Với <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">bản cập nhật trình sửa có sẵn</a>, gói đi kèm ClarkCant và canvas xuất được cả SVG.</p>
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Đã chép" data-failed-label="Hãy chọn và chép">Sao chép</button>
+<pre><code>node packages/widget-cli/src/cli.ts widget test examples/reference-apps/studio</code></pre>
 </div>
 
 <h2 id="reference-image-generator">Ứng dụng mẫu: trình tạo ảnh</h2>

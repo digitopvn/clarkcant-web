@@ -55,6 +55,8 @@
       <p class="eyebrow docs-menu__title">Guides (Beta)</p>
       <ul>
           <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="stage.html">Stage layout</a></li>
+          <li><a href="library.html">Library</a></li>
           <li><a href="pointing.html">Point and choose by number</a></li>
           <li><a href="mini-apps.html">Mini-apps and saved tools</a></li>
           <li><a href="paired-computers.html">Paired computers</a></li>
@@ -216,6 +218,8 @@ npm publish ./my-widget/dist/my-widget-0.1.0.tgz</code></pre>
 node packages/widget-cli/src/cli.ts widget pack examples/reference-apps/text-editor</code></pre>
 </div>
 
+<p id="document-editor">Newer source builds give this package a second widget, a <a href="library.html#documents">document editor</a> in Markdown with comments and versions. With <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">the built-in editors update</a>, the package <a href="library.html#editors">ships with ClarkCant</a> and the document editor also exports PDF and Word.</p>
+
 <h2 id="reference-spreadsheet">Reference app: a spreadsheet</h2>
 <p><code>examples/reference-apps/spreadsheet</code> is a second whole widget built only on the public widget contracts: one isolated UI facet and no service. It works on a file, keeps a large sheet within bounds, describes itself to Clark and applies a change Clark chose.</p>
 <ul>
@@ -235,6 +239,15 @@ node packages/widget-cli/src/cli.ts widget pack examples/reference-apps/text-edi
 <button class="code__copy" type="button" data-copy data-copied-label="Copied" data-failed-label="Select and copy">Copy</button>
 <pre><code>node packages/widget-cli/src/cli.ts widget test examples/reference-apps/spreadsheet
 node packages/widget-cli/src/cli.ts widget pack examples/reference-apps/spreadsheet</code></pre>
+</div>
+
+<p id="sheet-additions">Newer source builds add to the list above: <code>ROUND</code>, references to another sheet, up to eight sheets, a fill Clark can offer and a chart. With <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">the built-in editors update</a>, there is also a filter and a short note Clark can leave, and the package ships with ClarkCant under the id <code>com.clarkcant.reference.spreadsheet</code>.</p>
+
+<h2 id="reference-studio">Reference app: design canvas and slides</h2>
+<p><code>examples/reference-apps/studio</code> holds two editors, a <a href="library.html#designs">design canvas and slides</a>. Both keep their versions as files on your node, use no network and ask for no permission. With <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">the built-in editors update</a>, the package ships with ClarkCant and the canvas also exports SVG.</p>
+<div class="code" data-code>
+<button class="code__copy" type="button" data-copy data-copied-label="Copied" data-failed-label="Select and copy">Copy</button>
+<pre><code>node packages/widget-cli/src/cli.ts widget test examples/reference-apps/studio</code></pre>
 </div>
 
 <h2 id="reference-image-generator">Reference app: an image generator</h2>

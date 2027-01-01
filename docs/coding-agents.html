@@ -55,6 +55,8 @@
       <p class="eyebrow docs-menu__title">Guides (Beta)</p>
       <ul>
           <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="stage.html">Stage layout</a></li>
+          <li><a href="library.html">Library</a></li>
           <li><a href="pointing.html">Point and choose by number</a></li>
           <li><a href="mini-apps.html">Mini-apps and saved tools</a></li>
           <li><a href="paired-computers.html">Paired computers</a></li>
@@ -117,6 +119,25 @@
 <p>While an agent works, the list of running work, its canvas card and your phone show the last line it wrote, quoted with its name, such as “Claude Code wrote: …”. That is the agent talking, not Clark.</p>
 <p id="read-runs">In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1293" rel="noopener">the control and safety update</a>, you can ask Clark what a coding agent it ran was asked, did, said or changed. Clark answers from its own record of those runs, names the run, hides secrets and presents it as the agent’s report, not as checked fact. Sessions Clark didn’t start aren’t read. From the list of running work in the header, you can open the conversation a task was asked in.</p>
 
+<h2 id="cards">Watch agents at work</h2>
+<p>In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">agent cards and line review</a>, the <a href="stage.html">stage layout</a> shows a card beside the Orb for each coding agent that is working or waiting.</p>
+<ul>
+  <li>A card shows the agent’s name, the project and branch, its state, what you asked, and only what the agent reported: steps done, files changed in its copy, and the command running now or the last words it wrote.</li>
+  <li><strong>Stop</strong> on a card ends that one piece of work. The Stop in the command bar is a different control: it stops the work of the conversation.</li>
+  <li><strong>Message</strong> puts the start of a sentence in the message box. You finish it and send it.</li>
+  <li>A line under the Orb says how many agents are at work and, when some wait, what comes first. A panel lists the agents found on the computer and how freely the next one may work.</li>
+  <li>A card goes when its work ends, and the conversation says how it ended. In a narrow window, one <strong>View agents</strong> button takes the place of the cards.</li>
+</ul>
+
+<h2 id="view">Open an agent’s detail view</h2>
+<p>In the same builds, choose <strong>Details</strong> on a card, type <code>/agents</code>, or say “show my agents”. The view opens in both layouts.</p>
+<ul>
+  <li>It shows what was asked and when, the project and starting branch, how long the agent ran, what it was allowed to do, and its steps.</li>
+  <li><strong>Activity</strong> lists what the agent did and wrote. <strong>Changes</strong> lists the changed files with the number of lines added and removed. <strong>Output</strong> shows what commands printed. To read the changed lines, use <a href="#line">the line-by-line view</a>.</li>
+  <li>You can open the copy’s folder, message an agent of this conversation that is still running, or stop it. Closing the view stops nothing.</li>
+  <li>The view shows only what the agent reports. Claude Code reports a command’s output only when it ends, and in <strong>Limited</strong> it reports no commands or steps. A run keeps its last 400 entries.</li>
+</ul>
+
 <h2 id="review">Review the exact change</h2>
 <ol>
   <li>On the result, choose <strong>Compare Git revisions</strong>. Clark checks that the copy still matches what the agent finished with.</li>
@@ -126,6 +147,21 @@
 <p>A review covers one exact change, up to 128 KiB. If the files change afterwards, the review is marked as being about the earlier version. Reviewing never changes your project.</p>
 
 <p id="review-additions">In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1255">the review additions update</a>, the reviewer is also told what you added while the work ran, such as “Add unit tests too”, so it doesn’t take that work for something nobody asked for. The reviewer gets this as Clark’s wording, not your exact words, and is told which additions the agent confirmed and which were only sent. Guidance that was refused, or held back because it contained a secret, is not passed on.</p>
+
+<h2 id="line">Point at a line and say what you want</h2>
+<p>In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">agent cards and line review</a>, after <strong>Compare Git revisions</strong>, choose <strong>Review line by line</strong>.</p>
+<ol>
+  <li>The change opens <strong>Side by side</strong> or <strong>Unified</strong>. A narrow window starts with Unified.</li>
+  <li>Point at a line with the mouse, or with the arrow keys and <kbd>Enter</kbd>.</li>
+  <li>Say or type a sentence with “this line” in it, such as “what does this line do?” or “rename the variable in this line”.</li>
+  <li>A few plain questions, such as “what does this line do?”, go straight to Clark. For anything else, Clark first repeats which line it understood and what you asked. Choose <strong>Yes, edit it</strong> or <strong>Not this line</strong>, or say yes or no. Your request reaches Clark only after yes.</li>
+</ol>
+<ul>
+  <li>The question waits about two minutes, and only while it is the last thing in the conversation. A word such as “stop” or “cancel” is never taken as an answer.</li>
+  <li>To ask for a change to the line, send words only. A change request with files attached, or sent with <code>/background</code>, is turned down.</li>
+  <li>The line belongs to one version of the change. If the change is no longer what you opened, nothing is done: choose <strong>Reload</strong> and point again. Closing the view forgets the line.</li>
+  <li>Only you can point at a line; other programs are refused. The 32 KiB patch limit applies here too.</li>
+</ul>
 
 <h2 id="bring">Put the changes into your project</h2>
 <p>Nothing the agent did is in your own folder until you put it there. Ask Clark, or on the result choose <strong>Use these changes in the project</strong>. You see every changed file and can leave some out.</p>
@@ -148,6 +184,7 @@
 <ul>
   <li>This was tested with stand-ins for the two agents and with written-down speech. No task has yet been run in the tests with a signed-in Claude Code or Codex, and the tests don’t cover Windows.</li>
   <li>The agent uses its own account, so its usage counts there.</li>
+  <li>A change you confirmed with “this line” has not yet been tried against a real model: the tests use a scripted stand-in.</li>
 </ul>
     </main>
   </div>
