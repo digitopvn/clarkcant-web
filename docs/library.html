@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Library · ClarkCant docs</title>
+  <meta name="description" content="Documents, spreadsheets, design canvases, slides and dashboards in one place, their built-in editors, and what saved SVG and Word files hold.">
+  <meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C0D11" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://clarkcant.cc/docs/library">
+  <link rel="alternate" hreflang="en" href="https://clarkcant.cc/docs/library">
+  <link rel="alternate" hreflang="vi" href="https://clarkcant.cc/vi/docs/library">
+  <link rel="alternate" hreflang="x-default" href="https://clarkcant.cc/docs/library">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Library · ClarkCant docs">
+  <meta property="og:description" content="Documents, spreadsheets, design canvases, slides and dashboards in one place, their built-in editors, and what saved SVG and Word files hold.">
+  <meta property="og:image" content="https://clarkcant.cc/assets/img/og-image.png">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap">
+  <script>
+    // Applied before first paint so a stored theme never flashes the other one.
+    try { const t = localStorage.getItem("cc-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/orb.css">
+  <link rel="stylesheet" href="../assets/css/sections.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script type="module" src="../assets/js/docs.js"></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/" aria-label="ClarkCant, home"><span class="orb-mark" aria-hidden="true"></span><span class="brand__name">Clark<span>Cant</span></span></a>
+      <nav class="site-nav" aria-label="Site"><a href="/#story" data-section>Story</a><a href="/#simple" data-section>Simplicity</a><a href="/#widgets" data-section>Widgets</a><a href="/#voice" data-section>Voice</a><a href="/#open-source" data-section>Open source</a><a href="/docs/" aria-current="page">Docs</a><a href="/blog/">Blog</a></nav>
+      <div class="site-header__actions"><a class="lang-switch" href="../vi/docs/library.html" hreflang="vi" lang="vi" aria-label="Đọc bằng tiếng Việt" title="Tiếng Việt">VI</a><button class="icon-button" type="button" data-theme-toggle aria-label="Theme: system"><svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg><svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><a class="button button--quiet button--small" href="https://github.com/digitopvn/clarkcant" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="gh"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a></div>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <nav class="docs-menu" aria-label="Docs pages">
+      <p class="eyebrow docs-menu__title">Developer docs</p>
+      <ul>
+          <li><a href="./">Overview</a></li>
+          <li><a href="api.html">REST &amp; SSE</a></li>
+          <li><a href="mcp.html">MCP</a></li>
+          <li><a href="websocket.html">WebSocket</a></li>
+          <li><a href="cli.html">CLI</a></li>
+      </ul>
+      <p class="eyebrow docs-menu__title">Guides (Beta)</p>
+      <ul>
+          <li><a href="canvas.html">Canvas</a></li>
+          <li><a href="stage.html">Stage layout</a></li>
+          <li><a href="library.html" aria-current="page">Library</a></li>
+          <li><a href="pointing.html">Point and choose by number</a></li>
+          <li><a href="mini-apps.html">Mini-apps and saved tools</a></li>
+          <li><a href="paired-computers.html">Paired computers</a></li>
+          <li><a href="memory.html">What Clark remembers</a></li>
+          <li><a href="coding-agents.html">Coding agents</a></li>
+          <li><a href="readme-screenshots.html">Screenshots in a README</a></li>
+          <li><a href="project-commands.html">Commands and your files</a></li>
+          <li><a href="browser-sign-in.html">Sign in from a browser</a></li>
+          <li><a href="phone-tablet.html">Phone and tablet</a></li>
+          <li><a href="from-your-computer.html">Bring things in from your desktop</a></li>
+          <li><a href="orb-tray.html">The Orb’s tray and quiet mode</a></li>
+          <li><a href="photo-service.html">Photo edits with a service</a></li>
+          <li><a href="backups.html">Backups and updates</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" class="prose">
+<p class="eyebrow">Guide (Beta)</p>
+<h1>The Library: documents, sheets, designs, slides and dashboards</h1>
+<p class="lede">Everything you and Clark made, in one place, with editors that both of you can use. The app heads this screen <strong>Artifact / Library</strong>.</p>
+<p class="note"><strong>Beta.</strong> This is in source builds of the <code>dev</code> branch that include <a href="https://github.com/digitopvn/clarkcant/pull/1136" rel="noopener">the Library</a>. It isn’t in a stable release yet, and details can still change.</p>
+<p>Parts of this page need ClarkCant 0.3.0-beta.7 or later. The parts that name <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">the built-in editors update</a> need a source build that includes it. The Library works in both layouts.</p>
+
+<h2 id="open">Open it</h2>
+<ul>
+  <li>Type <code>/library</code>.</li>
+  <li>Or say or type a short sentence, such as “open my documents”, “open my library”, “show my spreadsheets” or “show what we made”.</li>
+  <li>In the <a href="stage.html">stage layout</a>, press <strong>Library</strong> in the header.</li>
+</ul>
+<p>Closing the Library doesn’t stop running work.</p>
+
+<h2 id="find">Find something</h2>
+<ul>
+  <li>Choose a kind to narrow the list, or search. Sorting and searching inside content are described under <a href="index.html#library">the Library in the overview</a>.</li>
+  <li>A file opens with a preview, <strong>Download</strong> and <strong>Go to the conversation</strong>. Something made with a widget opens where it is in its conversation. A saved tool opens.</li>
+  <li>If opening something means going to another conversation, send or clear your draft first.</li>
+</ul>
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr><th>Kind</th><th>What is in it</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Document</strong></td><td>Plans, notes and reports, including Markdown, text and PDF files.</td></tr>
+    <tr><td><strong>Spreadsheet</strong></td><td>Sheets, including CSV and TSV files.</td></tr>
+    <tr><td><strong>Design canvas</strong></td><td>Pages of frames such as phone screens, logos and posters.</td></tr>
+    <tr><td><strong>Slides</strong></td><td>Decks.</td></tr>
+    <tr><td><strong>Dashboard</strong></td><td>A view Clark put together that holds charts or figures.</td></tr>
+    <tr><td><strong>Mini app</strong></td><td><a href="mini-apps.html#reuse">Tools you saved</a>.</td></tr>
+    <tr><td><strong>Image</strong> and <strong>File</strong></td><td>Pictures and everything else.</td></tr>
+  </tbody>
+</table></div>
+<p>A package you install can add its own kinds.</p>
+
+<h2 id="create">Make something new</h2>
+<p>Press a tile under <strong>Create</strong>, or tell Clark. A tile puts the start of a sentence in the message box, such as “Create a document about”. You finish it and send it. The tiles for documents, spreadsheets, canvases and slides are there only when their editor is installed.</p>
+<p>In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">the built-in editors update</a>, a card says <strong>Clark is making it</strong> and shows the current step. <strong>Cancel</strong> stops Clark’s reply; anything already made is kept.</p>
+
+<h2 id="editors">Editors that come with ClarkCant</h2>
+<p>In source builds with <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">the built-in editors update</a>, the editors for documents and text files, spreadsheets, design canvases and slides come with ClarkCant. Your computer installs them when Clark first starts, without a network or a marketplace.</p>
+<ul>
+  <li>Remove any of them in <strong>Settings → Extensions</strong>. It stays removed after restarts and updates, and you can restore it there.</li>
+  <li>Updating ClarkCant updates the ones you kept, and what you made stays.</li>
+  <li>If your <a href="index.html#approvals">approval settings</a> ask before every action, installing or updating an editor waits in the inbox for your answer.</li>
+  <li>To install none, start ClarkCant with <code>CC_BUILTIN_PACKAGES=off</code>. Editors already installed stay until you remove them.</li>
+</ul>
+<p>Before that update, you install an editor’s package yourself.</p>
+
+<h2 id="documents">Documents</h2>
+<ul>
+  <li>Edit headings, paragraphs, lists, tables, quotes and code one block at a time, with an outline beside them. A file up to 1 MiB can be opened.</li>
+  <li><strong>Versions:</strong> bring an earlier one back with <strong>Undo last version</strong> or a version’s <strong>Restore</strong>. The last eight are listed.</li>
+  <li><strong>Comments</strong> stay with the text they are about, and say so when that text is gone. A comment is only a note; it gives Clark no permission to do anything.</li>
+  <li><strong>Ask Clark</strong> to rewrite, write or comment. A change to the text shows the old words struck through until you press <strong>Keep new text</strong> or <strong>Undo</strong>.</li>
+  <li><strong>Export</strong> as Markdown or plain text. With <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">the built-in editors update</a>, also as PDF or Word. There is no share link.</li>
+  <li>With the same update, <strong>Insert a sheet</strong> copies a CSV or TSV file in as a table, with a line naming the file. It is a copy, not a live link, of at most 40 rows and 8 columns. A table with figures can be shown as a chart and back.</li>
+</ul>
+<p>A PDF is A4 and at most 100 pages. Each page is a picture, with the same words laid over it invisibly so that you can still select and search them.</p>
+
+<h2 id="sheets">Spreadsheets</h2>
+<ul>
+  <li>Import CSV or TSV and export them again. Excel’s XLSX isn’t supported.</li>
+  <li>Use formulas, up to eight sheets, number formats and a bar chart. Clark can fill a range, and you press <strong>Keep</strong> or <strong>Undo</strong>.</li>
+  <li>With <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">the built-in editors update</a>, <strong>Filter</strong> only hides rows (exports and charts still use every row), and Clark can leave one short note beside the sheet, with <strong>Show cells</strong> and <strong>Dismiss</strong>.</li>
+  <li>An export holds computed values, not formulas. Text that another spreadsheet app could run as a formula is written as plain text.</li>
+  <li>At most 25,000 cells, 64 columns and 5,000 rows are loaded, from at most 8 MiB.</li>
+</ul>
+
+<h2 id="designs">Design canvas and slides</h2>
+<ul>
+  <li><strong>Design canvas:</strong> pages of frames made of rectangles, ellipses, text and buttons, with variants, pinned comments and a properties panel. Present it, or export a frame or a page as PNG. With <a href="https://github.com/digitopvn/clarkcant/pull/1156" rel="noopener">the built-in editors update</a>, also as SVG.</li>
+  <li><strong>Slides:</strong> title, bullet and quote layouts, speaker notes and a dark or light theme. Present it, or export a PDF, one slide as PNG, or the deck as Markdown. In the PDF each page is a picture, so its text can’t be selected.</li>
+</ul>
+<p>Ask Clark, or edit by hand with the keyboard, pointer or touch. Versions are files on your own computer, and these editors ask for no network and no permission.</p>
+
+<h2 id="dashboards">Dashboards</h2>
+<p>A dashboard is drawn by the app itself, so there is nothing to install. Press <strong>Present</strong> to show it, <strong>Export figures (CSV)</strong> to save its numbers, or <strong>Update figures</strong> to put a request for fresh ones in the message box, which you then send.</p>
+
+<h2 id="exports">What a saved SVG or Word file can hold</h2>
+<p>Your computer checks these two kinds before you can save them, so that opening one runs and loads nothing.</p>
+<ul>
+  <li><strong>SVG</strong> is a still drawing: shapes, lines, text, gradients, clipping and masks. It holds no script, no embedded picture, no link and nothing fetched from elsewhere. It names its font instead of carrying it, so it can look a little different on a computer without that font.</li>
+  <li><strong>Word</strong> holds headings, paragraphs, lists, tables and each chart as a picture followed by its figures. It holds no macro, no field and no link to anything outside the file.</li>
+</ul>
+<p>Both are copies for you to save. You can’t attach them back to a message, and Clark doesn’t read them. To go on working, open the document or canvas in the Library.</p>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="brand" href="../"><span class="orb-mark" aria-hidden="true"></span><span class="brand__name">Clark<span>Cant</span></span></a>
+      <nav aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="https://github.com/digitopvn/clarkcant" rel="noopener">GitHub</a>
+        <a href="https://github.com/digitopvn/clarkcant/blob/main/docs/conformance-traceability.md" rel="noopener">Status ledger</a>
+        <a href="https://github.com/digitopvn/clarkcant/blob/main/LICENSE" rel="noopener">Apache-2.0</a>
+      </nav>
+      <p class="site-footer__note">Built on open standards, so any app or AI tool can talk to the same Clark.</p>
+    </div>
+  </footer>
+</body>
+</html>
